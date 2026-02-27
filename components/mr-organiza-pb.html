@@ -13,7 +13,7 @@
   <a href="../index.html" class="header-logo">
     <img src="../assets/images/logo.png" alt="MR"><span>Menu Radial</span>
   </a>
-  <span class="header-version">v0.9.64</span>
+  <span class="header-version">v0.9.70</span>
   <nav class="header-nav">
     <a href="https://github.com/emerytheec/MenuRadial">GitHub</a>
     <a href="https://emerytheec.github.io/vpm-listing/">VPM</a>
@@ -75,26 +75,36 @@
   <!-- Interfaz del Inspector -->
   <h2>Interfaz del Inspector</h2>
 
-  <div class="screenshot-area">
-    <div class="placeholder-icon">&#128247;</div>
-    <p>Captura del inspector de MROrganizaPB</p>
+  <div class="screenshot-container">
+    <img src="../assets/images/screenshots/mr-organiza-pb.png" alt="Inspector MROrganizaPB">
   </div>
 
   <div class="annotation-list">
     <span class="annotation-number">1</span>
-    <span class="annotation-text"><strong>Campo Avatar</strong> &mdash; Referencia al avatar raiz. Se propaga automaticamente desde MRMenuRadial.</span>
+    <span class="annotation-text"><strong>Campo Avatar</strong> &mdash; propagado desde MRMenuRadial</span>
     <span class="annotation-number">2</span>
-    <span class="annotation-text"><strong>Boton Escanear</strong> &mdash; Detecta todos los VRCPhysBone y VRCPhysBoneCollider del avatar y sus prendas.</span>
+    <span class="annotation-text"><strong>VRChat SDK</strong> &mdash; estado de deteccion del SDK de VRChat</span>
     <span class="annotation-number">3</span>
-    <span class="annotation-text"><strong>Lista de componentes</strong> &mdash; Muestra los PhysBones y Colliders agrupados por contexto (avatar, cada prenda de ropa).</span>
+    <span class="annotation-text"><strong>Boton "Escanear Avatar"</strong> &mdash; detecta todos los VRCPhysBone y VRCPhysBoneCollider</span>
     <span class="annotation-number">4</span>
-    <span class="annotation-text"><strong>Checkboxes de seleccion</strong> &mdash; Permiten seleccionar que grupos organizar.</span>
+    <span class="annotation-text"><strong>Contador de deteccion</strong> &mdash; cantidad de PhysBones y Colliders encontrados</span>
     <span class="annotation-number">5</span>
-    <span class="annotation-text"><strong>Boton Organizar</strong> &mdash; Mueve los componentes seleccionados a contenedores. Pide confirmacion.</span>
+    <span class="annotation-text"><strong>Estado</strong> &mdash; indicador de color: No escaneado (gris), Escaneado (azul), Organizado (verde)</span>
     <span class="annotation-number">6</span>
-    <span class="annotation-text"><strong>Boton Revertir</strong> &mdash; Devuelve los componentes organizados a sus posiciones originales en el armature.</span>
+    <span class="annotation-text"><strong>Boton "Organizar PhysBones"</strong> &mdash; mueve los componentes a contenedores independientes</span>
     <span class="annotation-number">7</span>
-    <span class="annotation-text"><strong>Indicador de estado</strong> &mdash; Muestra si el grupo ya esta organizado (verde), pendiente (azul) o no escaneado (gris).</span>
+    <span class="annotation-text"><strong>Boton "Revertir"</strong> &mdash; devuelve todos los componentes a sus posiciones originales en el armature</span>
+    <span class="annotation-number">8</span>
+    <span class="annotation-text"><strong>Componentes por contexto</strong> &mdash; lista agrupada por pieza de ropa o avatar</span>
+    <span class="annotation-number">9</span>
+    <span class="annotation-text"><strong>Contadores PB/Col</strong> &mdash; cantidad de PhysBones y Colliders por grupo</span>
+    <span class="annotation-number">10</span>
+    <span class="annotation-text"><strong>Indicador OK</strong> &mdash; marca verde cuando el grupo ya esta organizado (incluye pre-organizados desde v0.9.70)</span>
+  </div>
+
+  <div class="info-box tip">
+    <span class="icon">&#9432;</span>
+    <span>Desde v0.9.70, si todas las piezas ya tienen sus PhysBones organizados por el creador de la ropa, el sistema los reconoce automaticamente como organizados (semaforo verde) sin necesidad de accion manual.</span>
   </div>
 
   <!-- Problema que Resuelve -->

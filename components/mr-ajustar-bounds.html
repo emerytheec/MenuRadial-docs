@@ -13,7 +13,7 @@
   <a href="../index.html" class="header-logo">
     <img src="../assets/images/logo.png" alt="MR"><span>Menu Radial</span>
   </a>
-  <span class="header-version">v0.9.64</span>
+  <span class="header-version">v0.9.70</span>
   <nav class="header-nav">
     <a href="https://github.com/emerytheec/MenuRadial">GitHub</a>
     <a href="https://emerytheec.github.io/vpm-listing/">VPM</a>
@@ -75,28 +75,35 @@
   <!-- Interfaz del Inspector -->
   <h2>Interfaz del Inspector</h2>
 
-  <div class="screenshot-area">
-    <div class="placeholder-icon">&#128247;</div>
-    <p>Captura del inspector de MRAjustarBounds</p>
+  <div class="screenshot-container">
+    <img src="../assets/images/screenshots/mr-ajustar-bounds.png" alt="Inspector MRAjustarBounds">
   </div>
 
   <div class="annotation-list">
     <span class="annotation-number">1</span>
-    <span class="annotation-text"><strong>Campo Avatar</strong> &mdash; Referencia al avatar raiz. Se propaga automaticamente desde MRMenuRadial.</span>
+    <span class="annotation-text"><strong>Campo Avatar</strong> &mdash; avatar con VRCAvatarDescriptor</span>
     <span class="annotation-number">2</span>
-    <span class="annotation-text"><strong>Slider Margen Extra</strong> &mdash; Controla el padding adicional alrededor del bounding box calculado (0% a 50%).</span>
+    <span class="annotation-text"><strong>Meshes detectados</strong> &mdash; cantidad de SkinnedMeshRenderer encontrados</span>
     <span class="annotation-number">3</span>
-    <span class="annotation-text"><strong>Boton Escanear</strong> &mdash; Detecta todos los SkinnedMeshRenderer y calcula el bounding box unificado.</span>
+    <span class="annotation-text"><strong>Slider Margen Extra</strong> &mdash; porcentaje de margen adicional para los bounds (0%-50%, default 10%)</span>
     <span class="annotation-number">4</span>
-    <span class="annotation-text"><strong>Resultado con dimensiones</strong> &mdash; Muestra el centro, tamaño y rango de altura del bounding box calculado.</span>
+    <span class="annotation-text"><strong>Auto-aplicar</strong> &mdash; aplica bounds automaticamente al escanear</span>
     <span class="annotation-number">5</span>
-    <span class="annotation-text"><strong>Boton Aplicar Bounds</strong> &mdash; Aplica el bounding box calculado a todos los meshes del avatar.</span>
+    <span class="annotation-text"><strong>Seccion Anchor Override</strong> &mdash; unifica la iluminacion entre cuerpo y ropa usando un punto de referencia comun</span>
     <span class="annotation-number">6</span>
-    <span class="annotation-text"><strong>Seccion Anchor Override</strong> &mdash; Configuracion del punto de anclaje de iluminacion unificado.</span>
+    <span class="annotation-text"><strong>Seccion Resultado</strong> &mdash; muestra dimensiones del bounding box unificado, centro, limites verticales</span>
     <span class="annotation-number">7</span>
-    <span class="annotation-text"><strong>Seccion Particulas</strong> &mdash; Opciones para incluir ParticleSystems en el calculo de bounds.</span>
+    <span class="annotation-text"><strong>Boton "Escanear"</strong> &mdash; detecta meshes y calcula bounds unificados usando BakeMesh</span>
     <span class="annotation-number">8</span>
-    <span class="annotation-text"><strong>Lista de meshes</strong> &mdash; Muestra todos los SkinnedMeshRenderer detectados con su estado actual.</span>
+    <span class="annotation-text"><strong>Boton "Aplicar Bounds"</strong> &mdash; aplica los bounds calculados a todos los meshes</span>
+    <span class="annotation-number">9</span>
+    <span class="annotation-text"><strong>Boton "Restaurar"</strong> &mdash; devuelve los bounds originales de cada mesh</span>
+    <span class="annotation-number">10</span>
+    <span class="annotation-text"><strong>Meshes Detectados</strong> &mdash; lista desplegable con todos los meshes procesados</span>
+    <span class="annotation-number">11</span>
+    <span class="annotation-text"><strong>Seccion Particulas</strong> &mdash; opcion para incluir ParticleSystem en el calculo de bounds</span>
+    <span class="annotation-number">12</span>
+    <span class="annotation-text"><strong>Resumen de estado</strong> &mdash; indica si bounds estan aplicados, cantidad de meshes, estado del anchor</span>
   </div>
 
   <!-- Por que es Necesario -->

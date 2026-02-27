@@ -11,7 +11,7 @@
 
 <header class="header">
   <a href="../index.html" class="header-logo"><img src="../assets/images/logo.png" alt="MR"><span>Menu Radial</span></a>
-  <span class="header-version">v0.9.64</span>
+  <span class="header-version">v0.9.70</span>
   <nav class="header-nav">
     <a href="https://github.com/emerytheec/MenuRadial">GitHub</a>
     <a href="https://emerytheec.github.io/vpm-listing/">VPM</a>
@@ -74,24 +74,29 @@
   <!-- Interfaz del Inspector -->
   <h2>Interfaz del Inspector</h2>
 
-  <div class="screenshot-area">
-    <div class="placeholder-icon">&#128247;</div>
-    <p>Captura del inspector de MRUnificarObjetos (proximamente)</p>
+  <div class="screenshot-container">
+    <img src="../assets/images/screenshots/mr-unificar-objetos.png" alt="Inspector MRUnificarObjetos">
   </div>
 
   <div class="annotation-list">
     <span class="annotation-number">1</span>
-    <span class="annotation-text">Nombre de animacion (identificador unico)</span>
+    <span class="annotation-text">Frame Activo &mdash; slider para navegar y previsualizar cada frame en la escena</span>
     <span class="annotation-number">2</span>
-    <span class="annotation-text">Lista de frames (MRAgruparObjetos)</span>
+    <span class="annotation-text">Auto-actualizar Rutas &mdash; mantiene las rutas de animacion actualizadas al mover objetos</span>
     <span class="annotation-number">3</span>
-    <span class="annotation-text">Preview del frame activo en la escena</span>
+    <span class="annotation-text">Frame por Defecto en VRChat &mdash; selecciona que frame estara activo por defecto al cargar el avatar</span>
     <span class="annotation-number">4</span>
-    <span class="annotation-text">Boton agregar frame (+)</span>
+    <span class="annotation-text">Seccion Frames &mdash; encabezado con cantidad de frames</span>
     <span class="annotation-number">5</span>
-    <span class="annotation-text">Toggle Default State IsOn (solo para OnOff)</span>
+    <span class="annotation-text">Lista de Frames &mdash; lista reordenable por arrastre. Cada frame es un MRAgruparObjetos</span>
     <span class="annotation-number">6</span>
-    <span class="annotation-text">Tipo de animacion detectado automaticamente</span>
+    <span class="annotation-text">Boton "+ Crear Agrupar Objetos" &mdash; crea un nuevo frame como hijo</span>
+    <span class="annotation-number">7</span>
+    <span class="annotation-text">Nombre de Animacion &mdash; identificador unico usado como nombre de parametro VRChat</span>
+    <span class="annotation-number">8</span>
+    <span class="annotation-text">Boton "Generar Animaciones" &mdash; genera los archivos .anim basados en los frames</span>
+    <span class="annotation-number">9</span>
+    <span class="annotation-text">Informacion del Sistema &mdash; muestra tipo de animacion, frames, bits de parametro</span>
   </div>
 
   <!-- Tipos de Animacion -->
@@ -109,6 +114,7 @@
           <th>Parametro VRChat</th>
           <th>Archivos Generados</th>
           <th>Control en VRChat</th>
+          <th>Frame por Defecto</th>
         </tr>
       </thead>
       <tbody>
@@ -118,6 +124,7 @@
           <td>Bool (1 bit)</td>
           <td><code>nombre_on.anim</code> + <code>nombre_off.anim</code></td>
           <td>Boton toggle (encender/apagar)</td>
+          <td>Toggle: activar o no el frame al cargar</td>
         </tr>
         <tr>
           <td><strong>2</strong></td>
@@ -125,6 +132,7 @@
           <td>Bool (1 bit)</td>
           <td><code>nombre_A.anim</code> + <code>nombre_B.anim</code></td>
           <td>Boton que alterna entre dos estados</td>
+          <td>Popup: elegir Frame A o Frame B</td>
         </tr>
         <tr>
           <td><strong>3+</strong></td>
@@ -132,6 +140,7 @@
           <td>Float (8 bits)</td>
           <td><code>nombre_lin.anim</code> (255 frames)</td>
           <td>Slider / dial continuo</td>
+          <td>Popup: lista de todos los frames</td>
         </tr>
       </tbody>
     </table>
@@ -159,16 +168,16 @@
           <td>Nombre del archivo de animacion generado. Se usa tambien como nombre del parametro en VRChat y como etiqueta del control en el menu radial. Debe ser unico dentro del mismo <a href="./mr-menu-control.html">MRMenuControl</a>.</td>
         </tr>
         <tr>
-          <td><code>Auto Update Paths</code></td>
+          <td><code>Frame Activo</code></td>
+          <td>Slider para navegar entre los frames del radial. Al cambiar este valor, el editor previsualiza el estado correspondiente en la escena de Unity.</td>
+        </tr>
+        <tr>
+          <td><code>Auto-actualizar Rutas</code></td>
           <td>Cuando esta activado, las rutas de los objetos referenciados en los frames se actualizan automaticamente si mueves objetos en la jerarquia. Activado por defecto.</td>
         </tr>
         <tr>
-          <td><code>Default State IsOn</code></td>
-          <td>Solo disponible para tipo <strong>OnOff</strong> (1 frame). Define si el toggle empieza activado o desactivado cuando el avatar se carga en VRChat.</td>
-        </tr>
-        <tr>
-          <td><code>Active Frame Index</code></td>
-          <td>Indice del frame actualmente seleccionado para preview. Al cambiar este valor, el editor previsualiza el estado correspondiente en la escena.</td>
+          <td><code>Frame por Defecto</code></td>
+          <td>Define que frame estara activo por defecto cuando el avatar se carga en VRChat. Disponible para <strong>todos</strong> los tipos de animacion: en <strong>OnOff</strong> es un toggle (activar/desactivar), en <strong>AB</strong> es un popup para elegir Frame A o Frame B, y en <strong>Linear</strong> es un popup con la lista de todos los frames (numeracion base 1). Al seleccionar un frame, se muestra el valor del parametro por defecto que se enviara a VRChat.</td>
         </tr>
       </tbody>
     </table>

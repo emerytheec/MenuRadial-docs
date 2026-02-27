@@ -13,7 +13,7 @@
   <a href="../index.html" class="header-logo">
     <img src="../assets/images/logo.png" alt="MR"><span>Menu Radial</span>
   </a>
-  <span class="header-version">v0.9.64</span>
+  <span class="header-version">v0.9.70</span>
   <nav class="header-nav">
     <a href="https://github.com/emerytheec/MenuRadial">GitHub</a>
     <a href="https://emerytheec.github.io/vpm-listing/">VPM</a>
@@ -79,28 +79,33 @@
   <!-- Interfaz del Inspector -->
   <h2>Interfaz del Inspector</h2>
 
-  <div class="screenshot-area">
-    <div class="placeholder-icon">&#128247;</div>
-    <p>Captura del inspector de MRCoserRopa (proximamente)</p>
+  <div class="screenshot-container">
+    <img src="../assets/images/screenshots/mr-coser-ropa.png" alt="Inspector MRCoserRopa">
   </div>
 
   <div class="annotation-list">
     <span class="annotation-number">1</span>
-    <span class="annotation-text">Campo Avatar</span>
+    <span class="annotation-text"><strong>Campo Avatar</strong> &mdash; arrastra tu avatar con VRCAvatarDescriptor</span>
     <span class="annotation-number">2</span>
-    <span class="annotation-text">Modo de cosido (Stitch/Merge)</span>
+    <span class="annotation-text"><strong>Indicador Humanoid/Generic</strong> &mdash; tipo de rig del avatar detectado</span>
     <span class="annotation-number">3</span>
-    <span class="annotation-text">Boton Escanear</span>
+    <span class="annotation-text"><strong>Boton "Escanear"</strong> &mdash; detecta ropas, pelucas y accesorios en el avatar</span>
     <span class="annotation-number">4</span>
-    <span class="annotation-text">Lista de piezas detectadas</span>
+    <span class="annotation-text"><strong>Columna Tipo</strong> &mdash; clasificacion de la pieza (Ropa=azul, Pelo=rosa, Pieza=gris) con numeracion secuencial</span>
     <span class="annotation-number">5</span>
-    <span class="annotation-text">Columna Tipo (Ropa/Pelo/Pieza)</span>
+    <span class="annotation-text"><strong>Columna MA</strong> &mdash; indicador de Modular Avatar (MA=MergeArmature, BP=BoneProxy, BP!=BoneProxy mal ubicado)</span>
     <span class="annotation-number">6</span>
-    <span class="annotation-text">Columna MA (MergeArmature/BoneProxy)</span>
+    <span class="annotation-text"><strong>Columna Target</strong> &mdash; destino de conexion de la pieza (Armature, Head, etc.)</span>
     <span class="annotation-number">7</span>
-    <span class="annotation-text">Columna Zona</span>
+    <span class="annotation-text"><strong>Boton Fix</strong> &mdash; reubica BoneProxy mal ubicado al Armature correcto (solo aparece con BP!)</span>
     <span class="annotation-number">8</span>
-    <span class="annotation-text">Panel de detalles de pieza seleccionada</span>
+    <span class="annotation-text"><strong>Columna Zona</strong> &mdash; zona del cuerpo asignada, dropdown editable (Auto + 12 zonas)</span>
+    <span class="annotation-number">9</span>
+    <span class="annotation-text"><strong>Panel de Detalles</strong> &mdash; informacion detallada de la pieza seleccionada</span>
+    <span class="annotation-number">10</span>
+    <span class="annotation-text"><strong>Dropdown Tipo</strong> &mdash; permite cambiar manualmente el tipo de pieza (Ropa/Pelo/Pieza)</span>
+    <span class="annotation-number">11</span>
+    <span class="annotation-text"><strong>Seccion MA</strong> &mdash; informacion del componente Modular Avatar, toggle para desactivar MA por pieza</span>
   </div>
 
   <!-- Configuracion Principal -->

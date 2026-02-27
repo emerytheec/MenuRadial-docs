@@ -11,7 +11,7 @@
 
 <header class="header">
   <a href="../index.html" class="header-logo"><img src="../assets/images/logo.png" alt="MR"><span>Menu Radial</span></a>
-  <span class="header-version">v0.9.64</span>
+  <span class="header-version">v0.9.70</span>
   <nav class="header-nav">
     <a href="https://github.com/emerytheec/MenuRadial">GitHub</a>
     <a href="https://emerytheec.github.io/vpm-listing/">VPM</a>
@@ -74,28 +74,25 @@
   <!-- Interfaz del Inspector -->
   <h2>Interfaz del Inspector</h2>
 
-  <div class="screenshot-area">
-    <div class="placeholder-icon">&#128247;</div>
-    <p>Captura del inspector de MRIluminacionRadial (proximamente)</p>
+  <div class="screenshot-container">
+    <img src="../assets/images/screenshots/mr-iluminacion-radial.png" alt="Inspector MRIluminacionRadial">
   </div>
 
   <div class="annotation-list">
     <span class="annotation-number">1</span>
-    <span class="annotation-text"><strong>Root Object</strong> &mdash; GameObject raiz desde donde se buscan materiales lilToon.</span>
+    <span class="annotation-text">Objeto Raiz &mdash; GameObject raiz donde buscar materiales lilToon</span>
     <span class="annotation-number">2</span>
-    <span class="annotation-text"><strong>Boton Buscar Materiales</strong> &mdash; Escanea el Root Object y detecta todos los materiales con shader lilToon.</span>
+    <span class="annotation-text">Auto-actualizar Rutas &mdash; mantiene rutas de animacion actualizadas</span>
     <span class="annotation-number">3</span>
-    <span class="annotation-text"><strong>Slider As Unlit</strong> &mdash; Controla que tan "sin iluminacion" se ve el avatar (0 = normal, 1 = completamente unlit).</span>
+    <span class="annotation-text">Materiales lilToon detectados &mdash; cantidad de materiales compatibles encontrados</span>
     <span class="annotation-number">4</span>
-    <span class="annotation-text"><strong>Slider Light Max Limit</strong> &mdash; Limite maximo de brillo de la luz recibida.</span>
+    <span class="annotation-text">Frame Activo &mdash; slider para previsualizar la transicion de iluminacion (0-255)</span>
     <span class="annotation-number">5</span>
-    <span class="annotation-text"><strong>Slider Shadow Border</strong> &mdash; Dureza del borde de las sombras.</span>
+    <span class="annotation-text">Nombre de Animacion &mdash; identificador unico para el archivo .anim generado</span>
     <span class="annotation-number">6</span>
-    <span class="annotation-text"><strong>Slider Shadow Strength</strong> &mdash; Intensidad de las sombras.</span>
+    <span class="annotation-text">Boton "Generar Animacion de Iluminacion (lilToon)" &mdash; genera la animacion Linear de iluminacion</span>
     <span class="annotation-number">7</span>
-    <span class="annotation-text"><strong>Nombre de animacion</strong> &mdash; Nombre del archivo de animacion generado.</span>
-    <span class="annotation-number">8</span>
-    <span class="annotation-text"><strong>Navegacion de frame</strong> &mdash; Botones Previous/Next y slider para hacer preview de los frames 0-255.</span>
+    <span class="annotation-text">Configuracion Avanzada &mdash; foldout colapsable con los 4 sliders de propiedades lilToon (AsUnlit, LightMaxLimit, ShadowBorder, ShadowStrength)</span>
   </div>
 
   <!-- Requisitos -->

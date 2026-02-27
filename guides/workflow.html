@@ -11,7 +11,7 @@
 
 <header class="header">
   <a href="../index.html" class="header-logo"><img src="../assets/images/logo.png" alt="MR"><span>Menu Radial</span></a>
-  <span class="header-version">v0.9.64</span>
+  <span class="header-version">v0.9.70</span>
   <nav class="header-nav">
     <a href="https://github.com/emerytheec/MenuRadial">GitHub</a>
     <a href="https://emerytheec.github.io/vpm-listing/">VPM</a>
@@ -86,12 +86,11 @@
   <!-- Paso 1 -->
   <h2>Paso 1: Crear MRMenuRadial</h2>
   <p>
-    Crea un objeto vacio en la jerarquia de Unity que servira como orquestador del sistema:
+    Crea el orquestador del sistema de una de estas formas:
   </p>
   <ul>
-    <li>Haz clic derecho en la jerarquia &gt; <strong>Create Empty</strong>.</li>
-    <li>Agregale el componente <strong>MRMenuRadial</strong> desde el inspector.</li>
-    <li>Alternativamente, puedes usar el menu <strong>Tools &gt; Menu Radial</strong> que crea el objeto con el componente ya asignado.</li>
+    <li><strong>Menu contextual (recomendado):</strong> haz clic derecho sobre tu avatar en la Hierarchy y selecciona <strong>MR Menu Radial</strong>. Esto crea el objeto con el componente ya configurado.</li>
+    <li><strong>Manualmente:</strong> crea un objeto vacio (<strong>Create Empty</strong>), colocalo como hijo del avatar y agregale el componente <strong>MRMenuRadial</strong> desde el inspector.</li>
   </ul>
   <p>
     Al agregar el componente, MR crea automaticamente los componentes hijos necesarios: <a href="../components/mr-coser-ropa.html">MRCoserRopa</a>, <a href="../components/mr-organiza-pb.html">MROrganizaPB</a>, <a href="../components/mr-ajustar-bounds.html">MRAjustarBounds</a>, <a href="../components/mr-analisis-colision.html">MRAnalisisColision</a> y <a href="../components/mr-peso-texturas.html">MRPesoTexturas</a>.
@@ -145,7 +144,7 @@
     <li>Se genera un <a href="../components/mr-iluminacion-radial.html">MRIluminacionRadial</a> si hay materiales lilToon en el avatar.</li>
   </ul>
   <p>
-    Si la opcion <strong>"Auto-generar"</strong> esta desactivada, puedes hacer clic en <strong>"Generar Estructura"</strong> manualmente en el inspector de MRMenuRadial.
+    Si la opcion <strong>"Auto-generar"</strong> esta desactivada, puedes hacer clic en <strong>"Sincronizar"</strong> manualmente en el inspector de MRMenuRadial. Este boton detecta las piezas, genera la estructura del menu y vincula los PhysBones en un solo paso.
   </p>
 
   <!-- Paso 6 -->
@@ -193,7 +192,7 @@
       <strong>Haz clic en "Escanear"</strong> en el componente <a href="../components/mr-coser-ropa.html">MRCoserRopa</a> para que detecte las nuevas piezas.
     </li>
     <li>
-      <strong>Haz clic en "Sincronizar Estructura"</strong> en <a href="../components/mr-menu-radial.html">MRMenuRadial</a>. El sistema agrega las nuevas piezas al menu existente <strong>sin perder</strong> la configuracion de las piezas anteriores.
+      <strong>Haz clic en "Sincronizar"</strong> en <a href="../components/mr-menu-radial.html">MRMenuRadial</a>. El sistema agrega las nuevas piezas al menu existente <strong>sin perder</strong> la configuracion de las piezas anteriores.
     </li>
     <li>
       <strong>Revisa y ajusta</strong> los frames nuevos si lo necesitas.

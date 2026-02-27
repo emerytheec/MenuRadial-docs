@@ -13,7 +13,7 @@
   <a href="../index.html" class="header-logo">
     <img src="../assets/images/logo.png" alt="MR"><span>Menu Radial</span>
   </a>
-  <span class="header-version">v0.9.64</span>
+  <span class="header-version">v0.9.70</span>
   <nav class="header-nav">
     <a href="https://github.com/emerytheec/MenuRadial">GitHub</a>
     <a href="https://emerytheec.github.io/vpm-listing/">VPM</a>
@@ -76,26 +76,76 @@
   <!-- Interfaz del Inspector -->
   <h2>Interfaz del Inspector</h2>
 
-  <div class="screenshot-area">
-    <div class="placeholder-icon">&#128247;</div>
-    <p>Captura del inspector de MRAgruparMateriales (proximamente)</p>
+  <h3>Slots y Grupos</h3>
+  <div class="screenshot-container">
+    <img src="../assets/images/screenshots/mr-agrupar-materiales-01.png" alt="Inspector MRAgruparMateriales - Slots y Grupos">
   </div>
 
   <div class="annotation-list">
     <span class="annotation-number">1</span>
-    <span class="annotation-text">Nombre del componente</span>
+    <span class="annotation-text">Nombre del componente &mdash; nombre editable de la prenda</span>
     <span class="annotation-number">2</span>
-    <span class="annotation-text">Area de arrastre (Mesh)</span>
+    <span class="annotation-text">Frame Activo &mdash; slider para previsualizar materiales en tiempo real</span>
     <span class="annotation-number">3</span>
-    <span class="annotation-text">Seccion de Slots</span>
+    <span class="annotation-text">Captura de Meshes &mdash; arrastra GameObjects o Renderers para escanear sus slots de material</span>
     <span class="annotation-number">4</span>
-    <span class="annotation-text">Seccion de Grupos</span>
+    <span class="annotation-text">Seccion Slots de Material &mdash; lista de slots detectados con botones Actualizar Rutas, Limpiar Invalidos, Limpiar Todos</span>
     <span class="annotation-number">5</span>
-    <span class="annotation-text">Vinculacion Slot &rarr; Grupo</span>
+    <span class="annotation-text">Lista de slots &mdash; cada slot muestra Renderer, indice, material original y grupo vinculado (dropdown)</span>
     <span class="annotation-number">6</span>
-    <span class="annotation-text">Boton Detectar y Vincular</span>
+    <span class="annotation-text">Area de arrastre de materiales &mdash; arrastra materiales para crear nuevos grupos</span>
     <span class="annotation-number">7</span>
-    <span class="annotation-text">Navegacion de frame para preview</span>
+    <span class="annotation-text">Seccion Grupos de Materiales &mdash; lista de grupos con cantidad de materiales</span>
+    <span class="annotation-number">8</span>
+    <span class="annotation-text">Grupo expandido &mdash; muestra materiales individuales con botones de reordenar (flechas) y eliminar</span>
+  </div>
+
+  <h3>Sugerencias de Materiales</h3>
+  <div class="screenshot-container">
+    <img src="../assets/images/screenshots/mr-agrupar-materiales-02.png" alt="Inspector MRAgruparMateriales - Sugerencias">
+  </div>
+
+  <div class="annotation-list">
+    <span class="annotation-number">1</span>
+    <span class="annotation-text">Grupos de Materiales (continuacion) &mdash; vista colapsada de todos los grupos creados</span>
+    <span class="annotation-number">2</span>
+    <span class="annotation-text">Color de grupo &mdash; cada grupo tiene un color identificador</span>
+    <span class="annotation-number">3</span>
+    <span class="annotation-text">Info del sistema &mdash; descripcion del detector automatico de materiales alternativos</span>
+    <span class="annotation-number">4</span>
+    <span class="annotation-text">Seccion Sugerencias &mdash; encabezado de sugerencias de materiales alternativos</span>
+    <span class="annotation-number">5</span>
+    <span class="annotation-text">Modo de deteccion &mdash; dropdown para seleccionar el metodo de busqueda (Estilo en carpeta, etc.)</span>
+    <span class="annotation-number">6</span>
+    <span class="annotation-text">Boton "Detectar Alternativas" &mdash; ejecuta la busqueda automatica de materiales similares</span>
+    <span class="annotation-number">7</span>
+    <span class="annotation-text">Botones de accion &mdash; "Aceptar Todo (Alta Confianza)" acepta sugerencias con alta probabilidad; "Limpiar Sugerencias" borra resultados</span>
+    <span class="annotation-number">8</span>
+    <span class="annotation-text">Sugerencias por slot &mdash; cada slot muestra cantidad de sugerencias, porcentaje de confianza y boton "Crear Grupo"</span>
+    <span class="annotation-number">9</span>
+    <span class="annotation-text">Estructura de Carpetas &mdash; muestra la jerarquia de carpetas donde se detectaron los materiales con checkboxes de inclusion</span>
+  </div>
+
+  <h3>Detalle de Sugerencias</h3>
+  <div class="screenshot-container">
+    <img src="../assets/images/screenshots/mr-agrupar-materiales-03.png" alt="Inspector MRAgruparMateriales - Detalle de Sugerencias">
+  </div>
+
+  <div class="annotation-list">
+    <span class="annotation-number">1</span>
+    <span class="annotation-text">Sugerencia expandida &mdash; vista detallada de una sugerencia con material actual y alternativas</span>
+    <span class="annotation-number">2</span>
+    <span class="annotation-text">Porcentaje de confianza &mdash; nivel de certeza de cada material sugerido (95%, etc.)</span>
+    <span class="annotation-number">3</span>
+    <span class="annotation-text">Informacion de deteccion &mdash; carpeta, diferenciador exacto y material asociado</span>
+    <span class="annotation-number">4</span>
+    <span class="annotation-text">Botones Seleccionar/Deseleccionar Todo &mdash; seleccion masiva de materiales sugeridos</span>
+    <span class="annotation-number">5</span>
+    <span class="annotation-text">Boton "Crear Grupo" &mdash; crea un grupo con los materiales seleccionados de esta sugerencia</span>
+    <span class="annotation-number">6</span>
+    <span class="annotation-text">Estructura de Carpetas (detalle) &mdash; carpetas con cantidad de materiales y estado de vinculacion</span>
+    <span class="annotation-number">7</span>
+    <span class="annotation-text">Checkboxes de inclusion &mdash; incluir o excluir carpetas especificas en la busqueda de sugerencias</span>
   </div>
 
   <!-- Conceptos Clave -->

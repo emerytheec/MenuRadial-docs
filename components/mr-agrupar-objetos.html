@@ -13,7 +13,7 @@
   <a href="../index.html" class="header-logo">
     <img src="../assets/images/logo.png" alt="MR"><span>Menu Radial</span>
   </a>
-  <span class="header-version">v0.9.64</span>
+  <span class="header-version">v0.9.70</span>
   <nav class="header-nav">
     <a href="https://github.com/emerytheec/MenuRadial">GitHub</a>
     <a href="https://emerytheec.github.io/vpm-listing/">VPM</a>
@@ -76,26 +76,31 @@
   <!-- Interfaz del Inspector -->
   <h2>Interfaz del Inspector</h2>
 
-  <div class="screenshot-area">
-    <div class="placeholder-icon">&#128247;</div>
-    <p>Captura del inspector de MRAgruparObjetos (proximamente)</p>
+  <div class="screenshot-container">
+    <img src="../assets/images/screenshots/mr-agrupar-objetos.png" alt="Inspector MRAgruparObjetos">
   </div>
 
   <div class="annotation-list">
     <span class="annotation-number">1</span>
-    <span class="annotation-text">Nombre del frame</span>
+    <span class="annotation-text">Auto-actualizar Rutas &mdash; mantiene rutas de animacion actualizadas al mover objetos</span>
     <span class="annotation-number">2</span>
-    <span class="annotation-text">Seccion de Objetos</span>
+    <span class="annotation-text">Boton "Previsualizar Este Frame" &mdash; activa la preview no-destructiva en la escena (verde cuando activa)</span>
     <span class="annotation-number">3</span>
-    <span class="annotation-text">Toggle activo/inactivo por objeto</span>
+    <span class="annotation-text">Boton "Duplicar Frame" &mdash; crea una copia exacta del frame con todas sus referencias</span>
     <span class="annotation-number">4</span>
-    <span class="annotation-text">Seccion de Materiales</span>
+    <span class="annotation-text">Seccion Objetos del Frame &mdash; drag area para anadir GameObjects al frame</span>
     <span class="annotation-number">5</span>
-    <span class="annotation-text">Seccion de Blendshapes</span>
+    <span class="annotation-text">Botones Seleccionar/Deseleccionar/Eliminar Todos &mdash; gestion masiva de objetos</span>
     <span class="annotation-number">6</span>
-    <span class="annotation-text">Boton Preview Frame</span>
+    <span class="annotation-text">Lista de objetos &mdash; cada objeto con toggle Activo (estado deseado para la animacion, NO el estado actual de la escena)</span>
     <span class="annotation-number">7</span>
-    <span class="annotation-text">Boton Duplicar Frame</span>
+    <span class="annotation-text">Seccion Materiales del Frame &mdash; materiales alternativos con Renderer, indice, material base y material activo</span>
+    <span class="annotation-number">8</span>
+    <span class="annotation-text">Lista de materiales &mdash; cada entrada muestra el renderer, slot index, material original y alternativo</span>
+    <span class="annotation-number">9</span>
+    <span class="annotation-text">Seccion Blendshapes del Frame &mdash; blendshapes con valores objetivo (0-100)</span>
+    <span class="annotation-number">10</span>
+    <span class="annotation-text">Lista de blendshapes &mdash; cada entrada con Renderer, nombre del blendshape, valor Base y valor Activo</span>
   </div>
 
   <!-- Tres Tipos de Referencias -->

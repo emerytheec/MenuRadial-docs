@@ -13,7 +13,7 @@
   <a href="./index.html" class="header-logo">
     <img src="./assets/images/logo.png" alt="MR"><span>Menu Radial</span>
   </a>
-  <span class="header-version">v0.9.64</span>
+  <span class="header-version">v0.9.70</span>
   <nav class="header-nav">
     <a href="https://github.com/emerytheec/MenuRadial">GitHub</a>
     <a href="https://emerytheec.github.io/vpm-listing/">VPM</a>
@@ -108,7 +108,11 @@
   <ol class="steps">
     <li>
       <strong>Crea el objeto orquestador.</strong>
-      Haz clic derecho en la jerarquia de Unity &gt; <strong>Create Empty</strong>. Nombra el objeto <code>MR Menu Radial</code> y agregale el componente <strong>MRMenuRadial</strong> desde el inspector.
+      Haz clic derecho sobre tu avatar en la Hierarchy y selecciona <strong>MR Menu Radial</strong> directamente desde el menu contextual. Esto crea el objeto con el componente ya configurado.
+      <div class="screenshot-container">
+        <img src="./assets/images/screenshots/anadir-componente.png" alt="Menu contextual para agregar MR Menu Radial">
+      </div>
+      <p>Tambien puedes crear un objeto vacio (<strong>Create Empty</strong>), agregarlo como hijo del avatar y anadirle el componente <strong>MRMenuRadial</strong> manualmente desde el inspector.</p>
     </li>
     <li>
       <strong>Asigna tu avatar.</strong>
@@ -120,7 +124,7 @@
     </li>
     <li>
       <strong>La estructura del menu se genera automaticamente.</strong>
-      MR crea la estructura necesaria: un radial de <strong>Outfits</strong> para la ropa, un radial de <strong>Pelucas</strong> si se detectan pelucas, <strong>Materiales</strong> para intercambio de materiales e <strong>Iluminacion</strong> para control de shaders.
+      MR crea la estructura necesaria: un radial de <strong>Outfits</strong> para la ropa, un radial de <strong>Pelucas</strong> si se detectan pelucas, <strong>Materiales Outfits</strong> y <strong>Materiales Pelucas</strong> para intercambio de materiales, e <strong>Iluminacion</strong> para control de shaders.
     </li>
     <li>
       <strong>Configura los frames si lo necesitas.</strong>
