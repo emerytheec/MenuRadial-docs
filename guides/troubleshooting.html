@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Solucion de Problemas - Menu Radial Docs</title>
+  <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+
+<header class="header">
+  <a href="../index.html" class="header-logo"><span>Menu Radial</span></a>
+  <span class="header-version">v0.9.64</span>
+  <nav class="header-nav">
+    <a href="https://github.com/emerytheec/MenuRadial">GitHub</a>
+    <a href="https://emerytheec.github.io/vpm-listing/">VPM</a>
+  </nav>
+  <button class="menu-toggle">&#9776;</button>
+</header>
+
+<div class="sidebar-overlay"></div>
+
+<aside class="sidebar">
+  <div class="sidebar-section">
+    <div class="sidebar-title">Inicio</div>
+    <a href="../index.html" class="sidebar-link"><span class="dot dot-cyan"></span> Introduccion</a>
+    <a href="../getting-started.html" class="sidebar-link"><span class="dot dot-green"></span> Primeros Pasos</a>
+  </div>
+  <div class="sidebar-section">
+    <div class="sidebar-title">Orquestador</div>
+    <a href="../components/mr-menu-radial.html" class="sidebar-link"><span class="dot dot-cyan"></span> MRMenuRadial</a>
+  </div>
+  <div class="sidebar-section">
+    <div class="sidebar-title">Preparacion del Avatar</div>
+    <a href="../components/mr-coser-ropa.html" class="sidebar-link"><span class="dot dot-green"></span> MRCoserRopa</a>
+    <a href="../components/mr-organiza-pb.html" class="sidebar-link"><span class="dot dot-green"></span> MROrganizaPB</a>
+    <a href="../components/mr-ajustar-bounds.html" class="sidebar-link"><span class="dot dot-green"></span> MRAjustarBounds</a>
+    <a href="../components/mr-analisis-colision.html" class="sidebar-link"><span class="dot dot-yellow"></span> MRAnalisisColision</a>
+    <a href="../components/mr-peso-texturas.html" class="sidebar-link"><span class="dot dot-yellow"></span> MRPesoTexturas</a>
+  </div>
+  <div class="sidebar-section">
+    <div class="sidebar-title">Sistema de Menu</div>
+    <a href="../components/mr-menu-control.html" class="sidebar-link"><span class="dot dot-purple"></span> MRMenuControl</a>
+    <a href="../components/mr-unificar-objetos.html" class="sidebar-link"><span class="dot dot-purple"></span> MRUnificarObjetos</a>
+    <a href="../components/mr-agrupar-objetos.html" class="sidebar-link"><span class="dot dot-purple"></span> MRAgruparObjetos</a>
+    <a href="../components/mr-unificar-materiales.html" class="sidebar-link"><span class="dot dot-magenta"></span> MRUnificarMateriales</a>
+    <a href="../components/mr-agrupar-materiales.html" class="sidebar-link"><span class="dot dot-magenta"></span> MRAgruparMateriales</a>
+    <a href="../components/mr-iluminacion-radial.html" class="sidebar-link"><span class="dot dot-orange"></span> MRIluminacionRadial</a>
+  </div>
+  <div class="sidebar-section">
+    <div class="sidebar-title">Guias</div>
+    <a href="./workflow.html" class="sidebar-link"><span class="dot dot-blue"></span> Flujo de Trabajo</a>
+    <a href="./relationships.html" class="sidebar-link"><span class="dot dot-blue"></span> Relacion entre Componentes</a>
+    <a href="./troubleshooting.html" class="sidebar-link active"><span class="dot dot-red"></span> Solucion de Problemas</a>
+  </div>
+</aside>
+
+<main class="main">
+
+  <h1>Solucion de Problemas</h1>
+  <p class="page-subtitle">Respuestas a los problemas mas comunes al usar Menu Radial.</p>
+
+  <!-- Ropa no se Detecta -->
+  <h2>Ropa no se Detecta</h2>
+  <h4>Problema</h4>
+  <p>
+    <a href="../components/mr-coser-ropa.html">MRCoserRopa</a> no encuentra piezas de ropa al escanear el avatar.
+  </p>
+  <h4>Soluciones</h4>
+  <ul>
+    <li><strong>Verifica la jerarquia:</strong> la ropa debe ser un hijo directo o indirecto del avatar en la jerarquia de Unity.</li>
+    <li><strong>Verifica los componentes:</strong> cada pieza de ropa necesita al menos un <code>SkinnedMeshRenderer</code> y su propio armature (esqueleto).</li>
+    <li><strong>Haz clic en "Escanear"</strong> para forzar una nueva deteccion. El escaneo automatico solo ocurre al asignar el avatar.</li>
+    <li><strong>Verifica que la raiz de la ropa este activa</strong> en la jerarquia. Los objetos desactivados pueden no ser detectados en algunos casos.</li>
+  </ul>
+
+  <!-- Peluca Clasificada como Ropa -->
+  <h2>Peluca Clasificada como Ropa</h2>
+  <h4>Problema</h4>
+  <p>
+    Una peluca aparece como tipo "Ropa" en vez de "Pelo" en la lista de MRCoserRopa.
+  </p>
+  <h4>Soluciones</h4>
+  <ul>
+    <li><strong>Verifica el score de WigDetector:</strong> el umbral es 7 puntos. Si la peluca no alcanza suficientes senales, se clasifica como ropa.</li>
+    <li><strong>Verifica el analisis de bone weights:</strong> mas del 60% del peso de los vertices de <em>todos</em> los meshes de la peluca debe estar en huesos de la cabeza.</li>
+    <li><strong>Verifica el nombre:</strong> el nombre del GameObject deberia contener patrones como "hair", "wig", "pelo", "bangs", "ponytail", etc.</li>
+    <li><strong>Cambia el tipo manualmente:</strong> haz clic en el boton de tipo junto a la pieza para cambiar entre Ropa, Pelo y Pieza.</li>
+  </ul>
+
+  <!-- Ropa no se Cose Correctamente -->
+  <h2>Ropa no se Cose Correctamente</h2>
+  <h4>Problema</h4>
+  <p>
+    Los huesos no coinciden entre la ropa y el avatar. La ropa se deforma o queda en posiciones incorrectas.
+  </p>
+  <h4>Soluciones</h4>
+  <ul>
+    <li><strong>Verifica la estructura del armature:</strong> la base de datos de huesos contiene 230+ patrones de nombres (Blender, MMD, VRM, Unity). Los huesos deben tener nombres reconocibles.</li>
+    <li><strong>Revisa las advertencias:</strong> MRCoserRopa muestra advertencias cuando no puede mapear un hueso.</li>
+    <li><strong>Huesos ignorados:</strong> LeftEye, RightEye y Jaw se ignoran intencionalmente porque cosidosromperian las expresiones faciales del avatar.</li>
+    <li><strong>Modular Avatar:</strong> si la ropa usa MergeArmature de Modular Avatar, MR lo detecta automaticamente y coopera con el en vez de intentar coser esos huesos.</li>
+  </ul>
+
+  <!-- PhysBones no se Organizan -->
+  <h2>PhysBones no se Organizan</h2>
+  <h4>Problema</h4>
+  <p>
+    <a href="../components/mr-organiza-pb.html">MROrganizaPB</a> no puede organizar los PhysBones o no detecta ningun componente.
+  </p>
+  <h4>Soluciones</h4>
+  <ul>
+    <li><strong>Verifica que VRChat SDK este instalado:</strong> MROrganizaPB necesita los componentes de VRChat para detectar PhysBones y Colliders.</li>
+    <li><strong>Haz clic en "Escanear" primero:</strong> el sistema necesita un escaneo antes de poder organizar.</li>
+    <li><strong>Verifica el estado:</strong> si ya muestra "OK", los PhysBones ya estan organizados correctamente.</li>
+  </ul>
+
+  <!-- Partes del Avatar Desaparecen -->
+  <h2>Partes del Avatar Desaparecen</h2>
+  <h4>Problema</h4>
+  <p>
+    Meshes del avatar desaparecen cuando mueves la camara en Unity o en VRChat.
+  </p>
+  <h4>Soluciones</h4>
+  <ul>
+    <li><strong>Esto es un problema de bounds/culling.</strong> Unity deja de renderizar meshes cuyo bounding box queda fuera del campo de vision de la camara.</li>
+    <li>Ve a <a href="../components/mr-ajustar-bounds.html"><strong>MRAjustarBounds</strong></a> y haz clic en <strong>"Escanear"</strong> y luego <strong>"Aplicar Bounds"</strong>.</li>
+    <li>Si las partes siguen desapareciendo, aumenta el slider de <strong>"Margen Extra"</strong> (default 10%, intenta 20-30%).</li>
+    <li>Verifica que no haya componentes <strong>MA Mesh Settings</strong> que sobrescriban los bounds (MR los destruye automaticamente, pero podrian haberse agregado despues).</li>
+  </ul>
+
+  <!-- Iluminacion Diferente -->
+  <h2>Iluminacion Diferente entre Cuerpo y Ropa</h2>
+  <h4>Problema</h4>
+  <p>
+    El cuerpo y la ropa se iluminan de forma diferente, creando costuras visibles entre las piezas.
+  </p>
+  <h4>Soluciones</h4>
+  <ul>
+    <li>Ve a <a href="../components/mr-ajustar-bounds.html"><strong>MRAjustarBounds</strong></a>.</li>
+    <li>Activa <strong>"Unificar Iluminacion"</strong>.</li>
+    <li>Haz clic en <strong>"Aplicar Anchor"</strong>.</li>
+    <li>Esto usa el hueso <strong>Chest</strong> como punto de anclaje de iluminacion comun para todos los meshes, asegurando que reciban la misma iluminacion.</li>
+  </ul>
+
+  <!-- Menu no Aparece -->
+  <h2>Menu no Aparece en VRChat</h2>
+  <h4>Problema</h4>
+  <p>
+    Despues de subir el avatar, el menu de MR no aparece en VRChat.
+  </p>
+  <h4>Soluciones</h4>
+  <ul>
+    <li><strong>Verifica que NDMF este instalado:</strong> NDMF es obligatorio. Sin el, los plugins de MR no se ejecutan durante el build.</li>
+    <li><strong>Revisa el log de build:</strong> busca errores o advertencias relacionados con Menu Radial en la consola de Unity.</li>
+    <li><strong>Verifica que MRMenuControl tenga al menos 1 slot configurado:</strong> un MRMenuControl vacio no genera archivos.</li>
+    <li><strong>Verifica el toggle en MRMenuRadial:</strong> asegurate de que <strong>"Desactivar merge VRChat NDMF"</strong> este <em>desactivado</em> (OFF). Si esta activado, NDMF no mezcla los archivos generados con los del avatar.</li>
+  </ul>
+
+  <!-- Materiales no Cambian -->
+  <h2>Materiales no Cambian</h2>
+  <h4>Problema</h4>
+  <p>
+    El slider de materiales no cambia los materiales en VRChat, o los materiales se ven incorrectos.
+  </p>
+  <h4>Soluciones</h4>
+  <ul>
+    <li><strong>Los grupos necesitan 2+ materiales:</strong> un <a href="../components/mr-agrupar-materiales.html">MRAgruparMateriales</a> con solo 1 material no genera animacion.</li>
+    <li><strong>Los slots deben estar vinculados:</strong> verifica que <code>HasLinkedGroup = true</code> en cada slot. Un slot sin grupo vinculado no se anima.</li>
+    <li><strong>Verifica el binding path:</strong> el path de animacion debe ser <code>m_Materials.Array.data[index]</code> donde <code>index</code> es la posicion del material en el renderer.</li>
+    <li><strong>Revisa el tipo de animacion:</strong> <a href="../components/mr-unificar-materiales.html">MRUnificarMateriales</a> siempre genera Linear. Si no hay suficientes grupos, no se genera nada.</li>
+  </ul>
+
+  <!-- Conflictos con MA -->
+  <h2>Conflictos con Modular Avatar</h2>
+  <h4>Problema</h4>
+  <p>
+    Componentes de Modular Avatar interfieren con el funcionamiento de MR.
+  </p>
+  <h4>Soluciones</h4>
+  <ul>
+    <li><strong>Revisa <a href="../components/mr-analisis-colision.html">MRAnalisisColision</a></strong> para ver los conflictos detectados.</li>
+    <li><strong>MA Mesh Settings:</strong> se destruye automaticamente por MRAjustarBounds porque interfiere con los bounds unificados.</li>
+    <li><strong>BoneProxy:</strong> <em>nunca</em> debe destruirse. Es el mecanismo de union de pelucas y accesorios. MR convive con el.</li>
+    <li><strong>MergeArmature:</strong> MR lo detecta y coopera con el. No lo destruye ni lo desactiva.</li>
+    <li><strong>Toggle "Desactivar MA" por pieza:</strong> si un componente especifico de MA causa problemas, puedes desactivarlo individualmente desde la lista de piezas en MRCoserRopa.</li>
+  </ul>
+
+  <!-- Preview no se Desactiva -->
+  <h2>Preview no se Desactiva</h2>
+  <h4>Problema</h4>
+  <p>
+    La preview queda atascada mostrando un estado incorrecto. Los objetos de la escena no vuelven a su estado normal.
+  </p>
+  <h4>Soluciones</h4>
+  <ul>
+    <li>Haz clic en <strong>"Reset Previews"</strong> en el inspector de <a href="../components/mr-menu-control.html">MRMenuControl</a>.</li>
+    <li>O haz clic en <strong>"Cancel Preview"</strong> en el frame activo.</li>
+    <li>Si nada funciona, <code>PreviewManager.ClearAll()</code> restaura todo. No existe ningun metodo llamado <code>ResetAllPreviews()</code>.</li>
+  </ul>
+
+  <!-- Texturas sin Mip Streaming -->
+  <h2>Texturas sin Mip Streaming</h2>
+  <h4>Problema</h4>
+  <p>
+    VRChat requiere Mip Streaming en texturas con mipmaps. La subida falla o muestra advertencias.
+  </p>
+  <h4>Soluciones</h4>
+  <ul>
+    <li>Revisa <a href="../components/mr-peso-texturas.html"><strong>MRPesoTexturas</strong></a> para ver las texturas marcadas sin Mip Streaming.</li>
+    <li>Selecciona cada textura en el panel de Proyecto de Unity.</li>
+    <li>En el Inspector, activa <strong>"Streaming Mip Maps"</strong>.</li>
+    <li>Haz clic en <strong>Apply</strong> y luego vuelve a escanear en MRPesoTexturas para verificar.</li>
+  </ul>
+
+  <!-- Limites de VRChat -->
+  <h2>Limites de VRChat</h2>
+
+  <div class="info-box info">
+    <span class="icon">&#9432;</span>
+    <div>
+      <p style="margin-bottom: 8px;"><strong>Ten en cuenta estos limites al configurar tu menu:</strong></p>
+      <ul style="margin-bottom: 0;">
+        <li><strong>256 bits maximo</strong> para parametros de expresion. Cada Bool usa 1 bit, cada Float o Int usa 8 bits. MR calcula automaticamente el uso de bits y te avisa si te pasas.</li>
+        <li><strong>8 controles maximo</strong> por menu de VRChat. Si necesitas mas, MR genera submenus automaticamente.</li>
+        <li><strong>500 MB maximo</strong> de tamaño del bundle del avatar. Revisa el peso de las texturas en <a href="../components/mr-peso-texturas.html">MRPesoTexturas</a> si te acercas al limite.</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- Page Nav -->
+  <div class="page-nav">
+    <a href="./relationships.html" class="prev">
+      <div class="nav-label">Anterior</div>
+      <div class="nav-title">Relacion entre Componentes</div>
+    </a>
+  </div>
+
+  <footer class="footer">
+    <span>Menu Radial &copy; 2024-2026 Bender_Dios</span>
+    <a href="https://github.com/emerytheec/MenuRadial">GitHub</a>
+  </footer>
+</main>
+
+<script src="../assets/js/main.js"></script>
+</body>
+</html>

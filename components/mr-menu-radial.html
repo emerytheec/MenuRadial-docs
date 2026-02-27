@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MRMenuRadial - Menu Radial Docs</title>
+  <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+
+<header class="header">
+  <a href="../index.html" class="header-logo">
+    <span>Menu Radial</span>
+  </a>
+  <span class="header-version">v0.9.64</span>
+  <nav class="header-nav">
+    <a href="https://github.com/emerytheec/MenuRadial">GitHub</a>
+    <a href="https://emerytheec.github.io/vpm-listing/">VPM</a>
+  </nav>
+  <button class="menu-toggle">&#9776;</button>
+</header>
+
+<div class="sidebar-overlay"></div>
+
+<aside class="sidebar">
+  <div class="sidebar-section">
+    <div class="sidebar-title">Inicio</div>
+    <a href="../index.html" class="sidebar-link"><span class="dot dot-cyan"></span> Introduccion</a>
+    <a href="../getting-started.html" class="sidebar-link"><span class="dot dot-green"></span> Primeros Pasos</a>
+  </div>
+  <div class="sidebar-section">
+    <div class="sidebar-title">Orquestador</div>
+    <a href="./mr-menu-radial.html" class="sidebar-link"><span class="dot dot-cyan"></span> MRMenuRadial</a>
+  </div>
+  <div class="sidebar-section">
+    <div class="sidebar-title">Preparacion del Avatar</div>
+    <a href="./mr-coser-ropa.html" class="sidebar-link"><span class="dot dot-green"></span> MRCoserRopa</a>
+    <a href="./mr-organiza-pb.html" class="sidebar-link"><span class="dot dot-green"></span> MROrganizaPB</a>
+    <a href="./mr-ajustar-bounds.html" class="sidebar-link"><span class="dot dot-green"></span> MRAjustarBounds</a>
+    <a href="./mr-analisis-colision.html" class="sidebar-link"><span class="dot dot-yellow"></span> MRAnalisisColision</a>
+    <a href="./mr-peso-texturas.html" class="sidebar-link"><span class="dot dot-yellow"></span> MRPesoTexturas</a>
+  </div>
+  <div class="sidebar-section">
+    <div class="sidebar-title">Sistema de Menu</div>
+    <a href="./mr-menu-control.html" class="sidebar-link"><span class="dot dot-purple"></span> MRMenuControl</a>
+    <a href="./mr-unificar-objetos.html" class="sidebar-link"><span class="dot dot-purple"></span> MRUnificarObjetos</a>
+    <a href="./mr-agrupar-objetos.html" class="sidebar-link"><span class="dot dot-purple"></span> MRAgruparObjetos</a>
+    <a href="./mr-unificar-materiales.html" class="sidebar-link"><span class="dot dot-magenta"></span> MRUnificarMateriales</a>
+    <a href="./mr-agrupar-materiales.html" class="sidebar-link"><span class="dot dot-magenta"></span> MRAgruparMateriales</a>
+    <a href="./mr-iluminacion-radial.html" class="sidebar-link"><span class="dot dot-orange"></span> MRIluminacionRadial</a>
+  </div>
+  <div class="sidebar-section">
+    <div class="sidebar-title">Guias</div>
+    <a href="../guides/workflow.html" class="sidebar-link"><span class="dot dot-blue"></span> Flujo de Trabajo</a>
+    <a href="../guides/relationships.html" class="sidebar-link"><span class="dot dot-blue"></span> Relacion entre Componentes</a>
+    <a href="../guides/troubleshooting.html" class="sidebar-link"><span class="dot dot-red"></span> Solucion de Problemas</a>
+  </div>
+</aside>
+
+<main class="main">
+
+  <span class="component-badge badge-orchestrator">Orquestador</span>
+  <h1>MRMenuRadial</h1>
+  <p class="page-subtitle">Componente principal que orquesta todos los procesos del sistema Menu Radial</p>
+
+  <!-- Descripcion -->
+  <h2>Descripcion</h2>
+  <p>
+    <strong>MRMenuRadial</strong> es el punto de entrada y orquestador principal de todo el sistema. Es el unico componente que el usuario necesita agregar manualmente a su escena &mdash; todo lo demas se genera automaticamente a partir de el.
+  </p>
+  <p>
+    Al asignar un avatar, MRMenuRadial escanea la jerarquia del avatar para detectar ropa, pelucas, accesorios, PhysBones y meshes. Con esa informacion, crea y gestiona todos los componentes hijos necesarios: <a href="./mr-coser-ropa.html">MRCoserRopa</a>, <a href="./mr-organiza-pb.html">MROrganizaPB</a>, <a href="./mr-ajustar-bounds.html">MRAjustarBounds</a>, <a href="./mr-analisis-colision.html">MRAnalisisColision</a>, <a href="./mr-peso-texturas.html">MRPesoTexturas</a> y <a href="./mr-menu-control.html">MRMenuControl</a>.
+  </p>
+  <p>
+    Funciona como un hub centralizado: propaga la referencia del avatar a todos los componentes hijos, coordina el escaneo y la preparacion, y controla las opciones de build NDMF. Es la unica pieza que necesitas para poner en marcha todo el flujo de trabajo de Menu Radial.
+  </p>
+
+  <!-- Interfaz del Inspector -->
+  <h2>Interfaz del Inspector</h2>
+
+  <div class="screenshot-area">
+    <div class="placeholder-icon">&#128247;</div>
+    <p>Captura del inspector de MRMenuRadial (proximamente)</p>
+  </div>
+
+  <div class="annotation-list">
+    <span class="annotation-number">1</span>
+    <span class="annotation-text">Campo Avatar Root</span>
+    <span class="annotation-number">2</span>
+    <span class="annotation-text">Auto-detectar al asignar avatar</span>
+    <span class="annotation-number">3</span>
+    <span class="annotation-text">Auto-generar estructura de menu</span>
+    <span class="annotation-number">4</span>
+    <span class="annotation-text">Prefijo de salida (Output Prefix)</span>
+    <span class="annotation-number">5</span>
+    <span class="annotation-text">Ruta de salida</span>
+    <span class="annotation-number">6</span>
+    <span class="annotation-text">Panel de estado (4 indicadores)</span>
+    <span class="annotation-number">7</span>
+    <span class="annotation-text">Panel de componentes hijos</span>
+    <span class="annotation-number">8</span>
+    <span class="annotation-text">Boton "Preparar Todo"</span>
+  </div>
+
+  <!-- Configuracion del Avatar -->
+  <h2>Configuracion del Avatar</h2>
+
+  <div class="table-wrapper">
+    <table>
+      <thead>
+        <tr>
+          <th>Propiedad</th>
+          <th>Tipo</th>
+          <th>Descripcion</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><code>Avatar Root</code></td>
+          <td>GameObject</td>
+          <td>El avatar con <code>VRCAvatarDescriptor</code>. Se puede auto-detectar buscando en la jerarquia padre del componente.</td>
+        </tr>
+        <tr>
+          <td><code>Auto-detectar al asignar</code></td>
+          <td>Toggle</td>
+          <td>Cuando esta activado, al asignar el avatar se escanea automaticamente la ropa, PhysBones y meshes. Activado por defecto.</td>
+        </tr>
+        <tr>
+          <td><code>Auto-generar estructura</code></td>
+          <td>Toggle</td>
+          <td>Crea automaticamente los radiales de Outfits, Pelucas y los sistemas de materiales e iluminacion al detectar el avatar. Activado por defecto.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- Namespace (Configuracion de Salida) -->
+  <h2>Namespace (Configuracion de Salida)</h2>
+
+  <div class="table-wrapper">
+    <table>
+      <thead>
+        <tr>
+          <th>Propiedad</th>
+          <th>Descripcion</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><code>Prefijo de salida</code></td>
+          <td>Identificador unico para el avatar. Se usa como prefijo en todos los archivos generados (animaciones, controllers, parametros). Se auto-asigna con el nombre del avatar al asignarlo.</td>
+        </tr>
+        <tr>
+          <td><code>Ruta de salida</code></td>
+          <td>Directorio donde se guardan las animaciones y archivos VRChat generados. Por defecto: <code>Assets/Bender_Dios/Generated/</code></td>
+        </tr>
+        <tr>
+          <td><code>Write Defaults</code></td>
+          <td>Configuracion de Write Defaults para el AnimatorController generado. <strong>Recomendado OFF</strong> para VRChat (es la mejor practica segun la documentacion oficial de VRChat).</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- Panel de Estado -->
+  <h2>Panel de Estado</h2>
+  <p>
+    El panel de estado muestra 4 indicadores que resumen la situacion actual del avatar:
+  </p>
+
+  <div class="table-wrapper">
+    <table>
+      <thead>
+        <tr>
+          <th>Indicador</th>
+          <th>Descripcion</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Ropa detectada</strong></td>
+          <td>Muestra cuantas piezas de ropa estan habilitadas del total detectado (ej: <code>5/7 habilitadas</code>). Incluye ropa, pelucas y accesorios.</td>
+        </tr>
+        <tr>
+          <td><strong>PhysBones</strong></td>
+          <td>Estado del escaneo de PhysBones. Indica si se han detectado y organizado correctamente.</td>
+        </tr>
+        <tr>
+          <td><strong>Bounds</strong></td>
+          <td>Indica si los bounds de todos los meshes del avatar estan unificados. Bounds unificados evitan que partes del avatar desaparezcan al girar la camara.</td>
+        </tr>
+        <tr>
+          <td><strong>Menu configurado</strong></td>
+          <td>Muestra la cantidad de slots del menu que estan configurados y listos para generar archivos VRChat.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- Botones de Accion -->
+  <h2>Botones de Accion</h2>
+
+  <div class="table-wrapper">
+    <table>
+      <thead>
+        <tr>
+          <th>Boton</th>
+          <th>Descripcion</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><span class="btn-ref btn-green">Preparar Todo</span></td>
+          <td>Ejecuta la preparacion completa del avatar: detecta ropa, escanea PhysBones, calcula bounds y genera la estructura del menu. Es el boton principal para configurar todo de una vez.</td>
+        </tr>
+        <tr>
+          <td><strong>Generar Estructura</strong></td>
+          <td>Auto-crea la estructura del menu a partir de las piezas detectadas. Genera radiales de Outfits y Pelucas, sistemas de materiales e iluminacion.</td>
+        </tr>
+        <tr>
+          <td><span class="btn-ref btn-blue">Sincronizar Estructura</span></td>
+          <td>Agrega nueva ropa detectada al menu existente <strong>sin perder configuraciones personalizadas</strong>. Ideal para cuando agregas una prenda nueva al avatar y quieres incorporarla sin rehacer todo.</td>
+        </tr>
+        <tr>
+          <td><strong>Regenerar</strong></td>
+          <td>Elimina y recrea toda la estructura del menu desde cero. Pide confirmacion antes de ejecutar, ya que se pierden las configuraciones manuales.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="info-box tip">
+    <span class="icon">&#9432;</span>
+    <span>Usa <strong>Sincronizar Estructura</strong> en vez de Regenerar cuando solo necesites incorporar ropa nueva. Asi conservas los ajustes que ya hayas hecho en los frames y materiales.</span>
+  </div>
+
+  <!-- Control NDMF (Avanzado) -->
+  <h2>Control NDMF (Avanzado)</h2>
+  <p>
+    Estas opciones controlan que procesos ejecuta NDMF durante el build del avatar. Son utiles para depuracion o cuando necesitas desactivar un proceso especifico.
+  </p>
+
+  <div class="table-wrapper">
+    <table>
+      <thead>
+        <tr>
+          <th>Opcion</th>
+          <th>Descripcion</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><code>Desactivar cosido NDMF</code></td>
+          <td>NDMF no cosera armatures de ropa durante el build. Util si prefieres que Modular Avatar maneje el cosido o si tienes un setup custom.</td>
+        </tr>
+        <tr>
+          <td><code>Desactivar merge VRChat NDMF</code></td>
+          <td>NDMF no mezclara el FX Controller, los parametros ni el menu VRChat durante el build. Util para depurar problemas con las animaciones generadas.</td>
+        </tr>
+        <tr>
+          <td><code>Desactivar Modular Avatar NDMF</code></td>
+          <td>Desactiva todos los componentes de Modular Avatar durante el build NDMF. Util para aislar conflictos entre MR y MA.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="info-box warning">
+    <span class="icon">&#9888;</span>
+    <span>Estas opciones son para depuracion. Solo activalas si tienes un conflicto especifico que necesitas diagnosticar. En uso normal, deja todas desactivadas.</span>
+  </div>
+
+  <!-- Componentes Hijos -->
+  <h2>Componentes Hijos</h2>
+  <p>
+    MRMenuRadial crea y gestiona automaticamente los siguientes componentes hijos. Cada uno se encarga de un aspecto especifico de la preparacion y generacion del menu:
+  </p>
+
+  <div class="component-grid">
+    <a href="./mr-coser-ropa.html" class="component-card">
+      <div class="cc-name">MRCoserRopa</div>
+      <div class="cc-desc">Detecta y cose armatures de ropa, pelucas y accesorios al esqueleto del avatar.</div>
+    </a>
+    <a href="./mr-organiza-pb.html" class="component-card">
+      <div class="cc-name">MROrganizaPB</div>
+      <div class="cc-desc">Organiza los PhysBones del avatar en contenedores ordenados por prenda.</div>
+    </a>
+    <a href="./mr-ajustar-bounds.html" class="component-card">
+      <div class="cc-name">MRAjustarBounds</div>
+      <div class="cc-desc">Unifica los bounds de todos los SkinnedMeshRenderers del avatar.</div>
+    </a>
+    <a href="./mr-analisis-colision.html" class="component-card">
+      <div class="cc-name">MRAnalisisColision</div>
+      <div class="cc-desc">Detecta y destruye componentes de Modular Avatar que generan conflictos.</div>
+    </a>
+    <a href="./mr-peso-texturas.html" class="component-card">
+      <div class="cc-name">MRPesoTexturas</div>
+      <div class="cc-desc">Analiza el peso en VRAM de las texturas del avatar y sus prendas.</div>
+    </a>
+    <a href="./mr-menu-control.html" class="component-card">
+      <div class="cc-name">MRMenuControl</div>
+      <div class="cc-desc">Genera las animaciones, controller FX, parametros y menus de expresiones VRChat.</div>
+    </a>
+  </div>
+
+  <div class="info-box tip">
+    <span class="icon">&#9432;</span>
+    <span>Todos los componentes hijos se crean automaticamente al asignar el avatar. Si falta alguno, usa el boton <strong>"Recrear Componentes"</strong> en el inspector de MRMenuRadial para regenerarlos.</span>
+  </div>
+
+  <!-- Page Nav -->
+  <div class="page-nav">
+    <a href="../getting-started.html" class="prev">
+      <div class="nav-label">Anterior</div>
+      <div class="nav-title">Primeros Pasos</div>
+    </a>
+    <a href="./mr-coser-ropa.html" class="next">
+      <div class="nav-label">Siguiente</div>
+      <div class="nav-title">MRCoserRopa</div>
+    </a>
+  </div>
+
+  <footer class="footer">
+    <span>Menu Radial &copy; 2024-2026 Bender_Dios</span>
+    <a href="https://github.com/emerytheec/MenuRadial">GitHub</a>
+  </footer>
+</main>
+
+<script src="../assets/js/main.js"></script>
+</body>
+</html>

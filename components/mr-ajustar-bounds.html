@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MRAjustarBounds - Menu Radial Docs</title>
+  <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+
+<header class="header">
+  <a href="../index.html" class="header-logo">
+    <span>Menu Radial</span>
+  </a>
+  <span class="header-version">v0.9.64</span>
+  <nav class="header-nav">
+    <a href="https://github.com/emerytheec/MenuRadial">GitHub</a>
+    <a href="https://emerytheec.github.io/vpm-listing/">VPM</a>
+  </nav>
+  <button class="menu-toggle">&#9776;</button>
+</header>
+
+<div class="sidebar-overlay"></div>
+
+<aside class="sidebar">
+  <div class="sidebar-section">
+    <div class="sidebar-title">Inicio</div>
+    <a href="../index.html" class="sidebar-link"><span class="dot dot-cyan"></span> Introduccion</a>
+    <a href="../getting-started.html" class="sidebar-link"><span class="dot dot-green"></span> Primeros Pasos</a>
+  </div>
+  <div class="sidebar-section">
+    <div class="sidebar-title">Orquestador</div>
+    <a href="./mr-menu-radial.html" class="sidebar-link"><span class="dot dot-cyan"></span> MRMenuRadial</a>
+  </div>
+  <div class="sidebar-section">
+    <div class="sidebar-title">Preparacion del Avatar</div>
+    <a href="./mr-coser-ropa.html" class="sidebar-link"><span class="dot dot-green"></span> MRCoserRopa</a>
+    <a href="./mr-organiza-pb.html" class="sidebar-link"><span class="dot dot-green"></span> MROrganizaPB</a>
+    <a href="./mr-ajustar-bounds.html" class="sidebar-link active"><span class="dot dot-green"></span> MRAjustarBounds</a>
+    <a href="./mr-analisis-colision.html" class="sidebar-link"><span class="dot dot-yellow"></span> MRAnalisisColision</a>
+    <a href="./mr-peso-texturas.html" class="sidebar-link"><span class="dot dot-yellow"></span> MRPesoTexturas</a>
+  </div>
+  <div class="sidebar-section">
+    <div class="sidebar-title">Sistema de Menu</div>
+    <a href="./mr-menu-control.html" class="sidebar-link"><span class="dot dot-purple"></span> MRMenuControl</a>
+    <a href="./mr-unificar-objetos.html" class="sidebar-link"><span class="dot dot-purple"></span> MRUnificarObjetos</a>
+    <a href="./mr-agrupar-objetos.html" class="sidebar-link"><span class="dot dot-purple"></span> MRAgruparObjetos</a>
+    <a href="./mr-unificar-materiales.html" class="sidebar-link"><span class="dot dot-magenta"></span> MRUnificarMateriales</a>
+    <a href="./mr-agrupar-materiales.html" class="sidebar-link"><span class="dot dot-magenta"></span> MRAgruparMateriales</a>
+    <a href="./mr-iluminacion-radial.html" class="sidebar-link"><span class="dot dot-orange"></span> MRIluminacionRadial</a>
+  </div>
+  <div class="sidebar-section">
+    <div class="sidebar-title">Guias</div>
+    <a href="../guides/workflow.html" class="sidebar-link"><span class="dot dot-blue"></span> Flujo de Trabajo</a>
+    <a href="../guides/relationships.html" class="sidebar-link"><span class="dot dot-blue"></span> Relacion entre Componentes</a>
+    <a href="../guides/troubleshooting.html" class="sidebar-link"><span class="dot dot-red"></span> Solucion de Problemas</a>
+  </div>
+</aside>
+
+<main class="main">
+
+  <h1>MRAjustarBounds</h1>
+  <p class="page-subtitle">
+    <span class="component-badge badge-preparation">Preparacion</span>
+    &mdash; Unifica bounds e iluminacion de todos los meshes del avatar
+  </p>
+
+  <!-- Descripcion -->
+  <h2>Descripcion</h2>
+  <p>
+    <strong>MRAjustarBounds</strong> evita que partes de tu avatar desaparezcan cuando la camara se mueve. Escanea todos los <code>SkinnedMeshRenderer</code>, calcula un bounding box unificado que envuelve todo el avatar, y lo aplica a todos los meshes. Tambien unifica el punto de anclaje de iluminacion (<strong>Anchor Override</strong>) para que toda la ropa se ilumine de forma consistente.
+  </p>
+
+  <!-- Interfaz del Inspector -->
+  <h2>Interfaz del Inspector</h2>
+
+  <div class="screenshot-area">
+    <div class="placeholder-icon">&#128247;</div>
+    <p>Captura del inspector de MRAjustarBounds</p>
+  </div>
+
+  <div class="annotation-list">
+    <span class="annotation-number">1</span>
+    <span class="annotation-text"><strong>Campo Avatar</strong> &mdash; Referencia al avatar raiz. Se propaga automaticamente desde MRMenuRadial.</span>
+    <span class="annotation-number">2</span>
+    <span class="annotation-text"><strong>Slider Margen Extra</strong> &mdash; Controla el padding adicional alrededor del bounding box calculado (0% a 50%).</span>
+    <span class="annotation-number">3</span>
+    <span class="annotation-text"><strong>Boton Escanear</strong> &mdash; Detecta todos los SkinnedMeshRenderer y calcula el bounding box unificado.</span>
+    <span class="annotation-number">4</span>
+    <span class="annotation-text"><strong>Resultado con dimensiones</strong> &mdash; Muestra el centro, tamaño y rango de altura del bounding box calculado.</span>
+    <span class="annotation-number">5</span>
+    <span class="annotation-text"><strong>Boton Aplicar Bounds</strong> &mdash; Aplica el bounding box calculado a todos los meshes del avatar.</span>
+    <span class="annotation-number">6</span>
+    <span class="annotation-text"><strong>Seccion Anchor Override</strong> &mdash; Configuracion del punto de anclaje de iluminacion unificado.</span>
+    <span class="annotation-number">7</span>
+    <span class="annotation-text"><strong>Seccion Particulas</strong> &mdash; Opciones para incluir ParticleSystems en el calculo de bounds.</span>
+    <span class="annotation-number">8</span>
+    <span class="annotation-text"><strong>Lista de meshes</strong> &mdash; Muestra todos los SkinnedMeshRenderer detectados con su estado actual.</span>
+  </div>
+
+  <!-- Por que es Necesario -->
+  <h2>Por que es Necesario</h2>
+  <p>
+    Cada <code>SkinnedMeshRenderer</code> en Unity tiene su propio <strong>bounding box</strong> (caja delimitadora). Unity usa esta caja para decidir si el mesh es visible desde la camara actual &mdash; si la caja queda fuera del campo de vision, Unity deja de renderizar el mesh completo. Este proceso se llama <strong>frustum culling</strong>.
+  </p>
+  <p>
+    El problema aparece cuando la ropa o accesorios tienen bounding boxes ajustados: al mover la camara ligeramente, Unity decide que ese mesh ya no es visible y lo deja de renderizar, causando que partes del avatar <strong>desaparezcan visualmente</strong>. Esto es especialmente notable con ropa holgada, faldas largas o accesorios que se extienden lejos del cuerpo.
+  </p>
+  <p>
+    <strong>MRAjustarBounds</strong> resuelve esto calculando un unico bounding box que envuelve todo el avatar completo y aplicandolo a todos los meshes. Asi, todos los meshes se muestran u ocultan juntos, eliminando las desapariciones parciales.
+  </p>
+
+  <!-- Configuracion Principal -->
+  <h2>Configuracion Principal</h2>
+
+  <div class="table-wrapper">
+    <table>
+      <thead>
+        <tr>
+          <th>Propiedad</th>
+          <th>Tipo</th>
+          <th>Descripcion</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><code>Avatar</code></td>
+          <td>GameObject</td>
+          <td>Raiz del avatar. Se propaga automaticamente desde <a href="./mr-menu-radial.html">MRMenuRadial</a>.</td>
+        </tr>
+        <tr>
+          <td><code>Margen Extra</code></td>
+          <td>Slider (0 - 0.5)</td>
+          <td>Padding adicional alrededor del bounding box calculado. Default: <strong>10%</strong>. Un valor mas alto es mas seguro pero aumenta ligeramente el costo de renderizado.</td>
+        </tr>
+        <tr>
+          <td><code>Auto-aplicar</code></td>
+          <td>Bool</td>
+          <td>Si esta activado, aplica los bounds automaticamente al detectar el avatar. Util para flujos de trabajo rapidos.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- Anchor Override -->
+  <h2>Anchor Override (Iluminacion Unificada)</h2>
+  <p>
+    Ademas de unificar bounds, MRAjustarBounds puede unificar el <strong>Anchor Override</strong> (punto de anclaje de iluminacion) de todos los meshes. Sin un anchor unificado, cada mesh toma la iluminacion de un punto diferente en el espacio, lo que causa <strong>costuras visibles</strong> entre el cuerpo y la ropa &mdash; una parte puede verse mas brillante o mas oscura que otra a pesar de estar al lado.
+  </p>
+
+  <div class="table-wrapper">
+    <table>
+      <thead>
+        <tr>
+          <th>Propiedad</th>
+          <th>Tipo</th>
+          <th>Descripcion</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><code>Unificar Iluminacion</code></td>
+          <td>Bool</td>
+          <td>Aplica un punto de anclaje comun a todos los meshes para que reciban la misma iluminacion.</td>
+        </tr>
+        <tr>
+          <td><code>Auto-detectar Chest</code></td>
+          <td>Bool</td>
+          <td>Busca automaticamente el hueso <code>Chest</code> del avatar y lo usa como anchor. <strong>Recomendado</strong> &mdash; el Chest es el punto mas estable y centrado para la mayoria de avatares.</td>
+        </tr>
+        <tr>
+          <td><code>Anchor Manual</code></td>
+          <td>Transform</td>
+          <td>Solo aparece si desactivas <strong>Auto-detectar Chest</strong>. Permite elegir manualmente cualquier Transform como punto de anclaje.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- Particulas -->
+  <h2>Particulas</h2>
+  <p>
+    Si tu avatar tiene efectos de particulas (<code>ParticleSystem</code>), puedes incluirlos en el calculo de bounds para que no desaparezcan al mover la camara.
+  </p>
+
+  <div class="table-wrapper">
+    <table>
+      <thead>
+        <tr>
+          <th>Propiedad</th>
+          <th>Tipo</th>
+          <th>Descripcion</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><code>Incluir Particulas</code></td>
+          <td>Bool</td>
+          <td>Incluye los <code>ParticleSystem</code> en el calculo del bounding box unificado.</td>
+        </tr>
+        <tr>
+          <td><code>Margen Particulas</code></td>
+          <td>Slider (0 - 1)</td>
+          <td>Margen separado para particulas. Default: <strong>20%</strong>. Las particulas suelen necesitar mas margen porque se expanden en el espacio.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- Botones de Accion -->
+  <h2>Botones de Accion</h2>
+
+  <div class="table-wrapper">
+    <table>
+      <thead>
+        <tr>
+          <th>Boton</th>
+          <th>Descripcion</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><span class="btn-ref btn-blue">Escanear</span></td>
+          <td>Detecta todos los <code>SkinnedMeshRenderer</code> del avatar, calcula el bounding box unificado usando <strong>BakeMesh</strong> (WhiteFlare) y muestra las dimensiones resultantes.</td>
+        </tr>
+        <tr>
+          <td><span class="btn-ref btn-green">Aplicar Bounds</span></td>
+          <td>Aplica el bounding box calculado a todos los meshes del avatar. Los bounds se aplican como <code>localBounds</code> en cada SkinnedMeshRenderer.</td>
+        </tr>
+        <tr>
+          <td><span class="btn-ref btn-red">Restaurar</span></td>
+          <td>Restaura los bounds originales de cada mesh a su valor previo a la aplicacion.</td>
+        </tr>
+        <tr>
+          <td><span class="btn-ref btn-green">Aplicar Anchor</span></td>
+          <td>Aplica el punto de anclaje de iluminacion unificado a todos los meshes.</td>
+        </tr>
+        <tr>
+          <td><span class="btn-ref btn-red">Restaurar Anchor</span></td>
+          <td>Restaura los anchors originales de cada mesh.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- Resultado -->
+  <h2>Resultado</h2>
+  <p>
+    Despues del calculo, el inspector muestra los detalles del bounding box unificado:
+  </p>
+  <ul>
+    <li><strong>Estado:</strong> <code>CALCULADO</code> (amarillo) cuando los bounds fueron calculados pero no aplicados, o <code>APLICADO</code> (verde) cuando ya se aplicaron a los meshes.</li>
+    <li><strong>Centro:</strong> Coordenadas X, Y, Z del centro del bounding box en espacio local del avatar.</li>
+    <li><strong>Tamaño:</strong> Dimensiones del bounding box en los 3 ejes (ancho, alto, profundidad).</li>
+    <li><strong>Rango de altura:</strong> Altura minima y maxima del avatar, util para verificar que los pies y la cabeza estan incluidos.</li>
+    <li><strong>Meshes procesados:</strong> Cantidad de SkinnedMeshRenderer detectados y procesados.</li>
+    <li><strong>Advertencia de clamp:</strong> Si el bounding box excede el maximo permitido por VRChat, se muestra una advertencia indicando que fue recortado al limite.</li>
+  </ul>
+
+  <!-- Visualizacion en Escena -->
+  <h2>Visualizacion en Escena</h2>
+  <p>
+    MRAjustarBounds dibuja gizmos en la vista de escena de Unity para que puedas verificar visualmente el resultado:
+  </p>
+  <ul>
+    <li><strong>Caja verde (wireframe):</strong> Bounding box calculado pero aun no aplicado. Te permite verificar que el tamaño es correcto antes de aplicar.</li>
+    <li><strong>Caja azul (wireframe):</strong> Bounding box aplicado. Confirma visualmente que los bounds estan activos en los meshes.</li>
+    <li><strong>Cruz amarilla:</strong> Punto central del bounding box. Debe estar aproximadamente en el centro del avatar.</li>
+  </ul>
+
+  <!-- Limpieza de MA Mesh Settings -->
+  <h2>Limpieza de MA Mesh Settings</h2>
+
+  <div class="info-box warning">
+    <span class="icon">&#9888;</span>
+    <span><strong>MRAjustarBounds destruye automaticamente</strong> los componentes <code>MA Mesh Settings</code> (Modular Avatar) que encuentre en el avatar. Estos componentes interfieren con el calculo de bounds unificados porque aplican sus propios bounds durante el build de NDMF, sobrescribiendo los valores calculados por MR. La destruccion ocurre tanto en el inspector (al escanear) como durante el build NDMF.</span>
+  </div>
+
+  <!-- Page Nav -->
+  <div class="page-nav">
+    <a href="./mr-organiza-pb.html" class="prev">
+      <div class="nav-label">Anterior</div>
+      <div class="nav-title">MROrganizaPB</div>
+    </a>
+    <a href="./mr-analisis-colision.html" class="next">
+      <div class="nav-label">Siguiente</div>
+      <div class="nav-title">MRAnalisisColision</div>
+    </a>
+  </div>
+
+  <footer class="footer">
+    <span>Menu Radial &copy; 2024-2026 Bender_Dios</span>
+    <a href="https://github.com/emerytheec/MenuRadial">GitHub</a>
+  </footer>
+</main>
+
+<script src="../assets/js/main.js"></script>
+</body>
+</html>

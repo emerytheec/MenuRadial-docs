@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MRUnificarObjetos - Menu Radial Docs</title>
+  <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+
+<header class="header">
+  <a href="../index.html" class="header-logo"><span>Menu Radial</span></a>
+  <span class="header-version">v0.9.64</span>
+  <nav class="header-nav">
+    <a href="https://github.com/emerytheec/MenuRadial">GitHub</a>
+    <a href="https://emerytheec.github.io/vpm-listing/">VPM</a>
+  </nav>
+  <button class="menu-toggle">&#9776;</button>
+</header>
+
+<div class="sidebar-overlay"></div>
+
+<aside class="sidebar">
+  <div class="sidebar-section">
+    <div class="sidebar-title">Inicio</div>
+    <a href="../index.html" class="sidebar-link"><span class="dot dot-cyan"></span> Introduccion</a>
+    <a href="../getting-started.html" class="sidebar-link"><span class="dot dot-green"></span> Primeros Pasos</a>
+  </div>
+  <div class="sidebar-section">
+    <div class="sidebar-title">Orquestador</div>
+    <a href="./mr-menu-radial.html" class="sidebar-link"><span class="dot dot-cyan"></span> MRMenuRadial</a>
+  </div>
+  <div class="sidebar-section">
+    <div class="sidebar-title">Preparacion del Avatar</div>
+    <a href="./mr-coser-ropa.html" class="sidebar-link"><span class="dot dot-green"></span> MRCoserRopa</a>
+    <a href="./mr-organiza-pb.html" class="sidebar-link"><span class="dot dot-green"></span> MROrganizaPB</a>
+    <a href="./mr-ajustar-bounds.html" class="sidebar-link"><span class="dot dot-green"></span> MRAjustarBounds</a>
+    <a href="./mr-analisis-colision.html" class="sidebar-link"><span class="dot dot-yellow"></span> MRAnalisisColision</a>
+    <a href="./mr-peso-texturas.html" class="sidebar-link"><span class="dot dot-yellow"></span> MRPesoTexturas</a>
+  </div>
+  <div class="sidebar-section">
+    <div class="sidebar-title">Sistema de Menu</div>
+    <a href="./mr-menu-control.html" class="sidebar-link"><span class="dot dot-purple"></span> MRMenuControl</a>
+    <a href="./mr-unificar-objetos.html" class="sidebar-link"><span class="dot dot-purple"></span> MRUnificarObjetos</a>
+    <a href="./mr-agrupar-objetos.html" class="sidebar-link"><span class="dot dot-purple"></span> MRAgruparObjetos</a>
+    <a href="./mr-unificar-materiales.html" class="sidebar-link"><span class="dot dot-magenta"></span> MRUnificarMateriales</a>
+    <a href="./mr-agrupar-materiales.html" class="sidebar-link"><span class="dot dot-magenta"></span> MRAgruparMateriales</a>
+    <a href="./mr-iluminacion-radial.html" class="sidebar-link"><span class="dot dot-orange"></span> MRIluminacionRadial</a>
+  </div>
+  <div class="sidebar-section">
+    <div class="sidebar-title">Guias</div>
+    <a href="../guides/workflow.html" class="sidebar-link"><span class="dot dot-blue"></span> Flujo de Trabajo</a>
+    <a href="../guides/relationships.html" class="sidebar-link"><span class="dot dot-blue"></span> Relacion entre Componentes</a>
+    <a href="../guides/troubleshooting.html" class="sidebar-link"><span class="dot dot-red"></span> Solucion de Problemas</a>
+  </div>
+</aside>
+
+<main class="main">
+
+  <span class="component-badge badge-menu">Sistema de Menu</span>
+  <h1>MRUnificarObjetos</h1>
+  <p class="page-subtitle">Agrupa frames y genera animaciones para toggle de objetos, outfits y estados</p>
+
+  <!-- Descripcion -->
+  <h2>Descripcion</h2>
+  <p>
+    <strong>MRUnificarObjetos</strong> (tambien llamado "Radial") agrupa multiples <a href="./mr-agrupar-objetos.html">MRAgruparObjetos</a> (frames) y genera las animaciones correspondientes para VRChat. Es el componente que define <em>como</em> se controlan los objetos del avatar desde el menu radial.
+  </p>
+  <p>
+    El tipo de animacion se determina <strong>automaticamente</strong> segun la cantidad de frames que contenga el radial. No necesitas configurar el tipo manualmente &mdash; solo agrega la cantidad de frames que necesites y MR se encarga del resto.
+  </p>
+
+  <!-- Interfaz del Inspector -->
+  <h2>Interfaz del Inspector</h2>
+
+  <div class="screenshot-area">
+    <div class="placeholder-icon">&#128247;</div>
+    <p>Captura del inspector de MRUnificarObjetos (proximamente)</p>
+  </div>
+
+  <div class="annotation-list">
+    <span class="annotation-number">1</span>
+    <span class="annotation-text">Nombre de animacion (identificador unico)</span>
+    <span class="annotation-number">2</span>
+    <span class="annotation-text">Lista de frames (MRAgruparObjetos)</span>
+    <span class="annotation-number">3</span>
+    <span class="annotation-text">Preview del frame activo en la escena</span>
+    <span class="annotation-number">4</span>
+    <span class="annotation-text">Boton agregar frame (+)</span>
+    <span class="annotation-number">5</span>
+    <span class="annotation-text">Toggle Default State IsOn (solo para OnOff)</span>
+    <span class="annotation-number">6</span>
+    <span class="annotation-text">Tipo de animacion detectado automaticamente</span>
+  </div>
+
+  <!-- Tipos de Animacion -->
+  <h2>Tipos de Animacion</h2>
+  <p>
+    El tipo de animacion se determina automaticamente segun la cantidad de frames. Esta es la pieza mas importante de MRUnificarObjetos, ya que define que tipo de control se genera en VRChat:
+  </p>
+
+  <div class="table-wrapper">
+    <table>
+      <thead>
+        <tr>
+          <th>Frames</th>
+          <th>Tipo</th>
+          <th>Parametro VRChat</th>
+          <th>Archivos Generados</th>
+          <th>Control en VRChat</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>1</strong></td>
+          <td><code>OnOff</code></td>
+          <td>Bool (1 bit)</td>
+          <td><code>nombre_on.anim</code> + <code>nombre_off.anim</code></td>
+          <td>Boton toggle (encender/apagar)</td>
+        </tr>
+        <tr>
+          <td><strong>2</strong></td>
+          <td><code>AB</code></td>
+          <td>Bool (1 bit)</td>
+          <td><code>nombre_A.anim</code> + <code>nombre_B.anim</code></td>
+          <td>Boton que alterna entre dos estados</td>
+        </tr>
+        <tr>
+          <td><strong>3+</strong></td>
+          <td><code>Linear</code></td>
+          <td>Float (8 bits)</td>
+          <td><code>nombre_lin.anim</code> (255 frames)</td>
+          <td>Slider / dial continuo</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="info-box tip">
+    <span class="icon">&#9432;</span>
+    <span>El tipo de animacion se detecta automaticamente. No necesitas configurarlo. Solo agrega la cantidad de frames que necesites: 1 frame para un toggle, 2 para alternar entre dos estados, o 3+ para un slider.</span>
+  </div>
+
+  <!-- Configuracion -->
+  <h2>Configuracion</h2>
+
+  <div class="table-wrapper">
+    <table>
+      <thead>
+        <tr>
+          <th>Propiedad</th>
+          <th>Descripcion</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><code>Nombre de Animacion</code></td>
+          <td>Nombre del archivo de animacion generado. Se usa tambien como nombre del parametro en VRChat y como etiqueta del control en el menu radial. Debe ser unico dentro del mismo <a href="./mr-menu-control.html">MRMenuControl</a>.</td>
+        </tr>
+        <tr>
+          <td><code>Auto Update Paths</code></td>
+          <td>Cuando esta activado, las rutas de los objetos referenciados en los frames se actualizan automaticamente si mueves objetos en la jerarquia. Activado por defecto.</td>
+        </tr>
+        <tr>
+          <td><code>Default State IsOn</code></td>
+          <td>Solo disponible para tipo <strong>OnOff</strong> (1 frame). Define si el toggle empieza activado o desactivado cuando el avatar se carga en VRChat.</td>
+        </tr>
+        <tr>
+          <td><code>Active Frame Index</code></td>
+          <td>Indice del frame actualmente seleccionado para preview. Al cambiar este valor, el editor previsualiza el estado correspondiente en la escena.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- Frames -->
+  <h2>Frames</h2>
+  <p>
+    Cada frame es un componente <a href="./mr-agrupar-objetos.html"><strong>MRAgruparObjetos</strong></a> que captura un estado especifico del avatar. Un frame define que objetos estan activos o inactivos, que materiales se usan y que valores de blendshapes se aplican.
+  </p>
+  <ul>
+    <li><strong>Agregar frames</strong> &mdash; usa el boton <strong>"+"</strong> o <strong>"Agregar Frame"</strong> para crear un nuevo frame</li>
+    <li><strong>Eliminar frames</strong> &mdash; usa el boton <strong>"-"</strong> junto a cada frame para eliminarlo</li>
+    <li><strong>Reordenar frames</strong> &mdash; arrastra los frames para cambiar su orden dentro de la lista</li>
+    <li><strong>Previsualizar</strong> &mdash; haz clic en un frame para previsualizar su estado en la escena de Unity</li>
+    <li><strong>Duplicar frames</strong> &mdash; puedes duplicar un frame existente para usarlo como base y modificar solo las diferencias</li>
+  </ul>
+  <p>
+    La cantidad de frames determina el tipo de animacion: 1 frame genera un toggle OnOff, 2 frames generan una alternancia AB, y 3 o mas frames generan un slider Linear.
+  </p>
+
+  <!-- Animaciones Lineales -->
+  <h2>Animaciones Lineales (3+ frames)</h2>
+  <p>
+    Cuando un radial tiene 3 o mas frames, MR genera una <strong>animacion Linear</strong>. Este tipo de animacion distribuye los frames a lo largo de 255 keyframes y se controla con un slider (dial) en VRChat.
+  </p>
+
+  <h3>Distribucion de frames</h3>
+  <p>
+    Los 255 frames de la animacion se dividen en segmentos iguales, uno por cada frame del radial:
+  </p>
+
+  <div class="table-wrapper">
+    <table>
+      <thead>
+        <tr>
+          <th>Cantidad de Frames</th>
+          <th>Distribucion</th>
+          <th>Ejemplo</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>3 frames</strong></td>
+          <td>255 / 3 = 85 frames cada uno</td>
+          <td>Frame 0: keyframes 0&ndash;84, Frame 1: 85&ndash;169, Frame 2: 170&ndash;255</td>
+        </tr>
+        <tr>
+          <td><strong>4 frames</strong></td>
+          <td>255 / 4 = 63 frames cada uno</td>
+          <td>Frame 0: 0&ndash;62, Frame 1: 63&ndash;125, Frame 2: 126&ndash;188, Frame 3: 189&ndash;255</td>
+        </tr>
+        <tr>
+          <td><strong>5 frames</strong></td>
+          <td>255 / 5 = 51 frames cada uno</td>
+          <td>Frame 0: 0&ndash;50, Frame 1: 51&ndash;101, Frame 2: 102&ndash;152, Frame 3: 153&ndash;203, Frame 4: 204&ndash;255</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <p>
+    Los keyframes sobrantes (cuando 255 no es divisible exactamente) se asignan al ultimo frame. En VRChat, el slider va de 0% a 100%, y la posicion del dial determina que frame esta activo en ese momento.
+  </p>
+  <p>
+    La duracion total de la animacion es <strong>255 frames / 60 fps = 4.25 segundos</strong>, pero en la practica el usuario controla la posicion con el dial, no con el tiempo.
+  </p>
+
+  <!-- Preview -->
+  <h2>Preview</h2>
+  <p>
+    El sistema de preview te permite ver como se vera cada estado del radial directamente en la escena de Unity, sin necesidad de subir el avatar a VRChat:
+  </p>
+  <ul>
+    <li><strong>Seleccionar frame</strong> &mdash; haz clic en un frame de la lista para previsualizar su estado. Los objetos de la escena se activan/desactivan segun las referencias del frame.</li>
+    <li><strong>Preview Linear</strong> &mdash; para animaciones lineales, puedes mover el slider para ver las transiciones entre estados.</li>
+    <li><strong>No-destructivo</strong> &mdash; el preview no modifica el avatar. Al deseleccionar el componente o hacer clic en <strong>Reset Previews</strong> en <a href="./mr-menu-control.html">MRMenuControl</a>, todo vuelve a su estado original.</li>
+  </ul>
+
+  <div class="info-box tip">
+    <span class="icon">&#9432;</span>
+    <span>El tipo de animacion se detecta automaticamente segun la cantidad de frames. No existe una opcion para forzar un tipo especifico. Si necesitas un toggle, usa 1 frame. Si necesitas un slider, usa 3 o mas frames. Asi de simple.</span>
+  </div>
+
+  <!-- Page Nav -->
+  <div class="page-nav">
+    <a href="./mr-menu-control.html" class="prev">
+      <div class="nav-label">Anterior</div>
+      <div class="nav-title">MRMenuControl</div>
+    </a>
+    <a href="./mr-agrupar-objetos.html" class="next">
+      <div class="nav-label">Siguiente</div>
+      <div class="nav-title">MRAgruparObjetos</div>
+    </a>
+  </div>
+
+  <footer class="footer">
+    <span>Menu Radial &copy; 2024-2026 Bender_Dios</span>
+    <a href="https://github.com/emerytheec/MenuRadial">GitHub</a>
+  </footer>
+</main>
+
+<script src="../assets/js/main.js"></script>
+</body>
+</html>

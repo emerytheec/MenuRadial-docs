@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MRAgruparObjetos - Menu Radial Docs</title>
+  <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+
+<header class="header">
+  <a href="../index.html" class="header-logo">
+    <span>Menu Radial</span>
+  </a>
+  <span class="header-version">v0.9.64</span>
+  <nav class="header-nav">
+    <a href="https://github.com/emerytheec/MenuRadial">GitHub</a>
+    <a href="https://emerytheec.github.io/vpm-listing/">VPM</a>
+  </nav>
+  <button class="menu-toggle">&#9776;</button>
+</header>
+
+<div class="sidebar-overlay"></div>
+
+<aside class="sidebar">
+  <div class="sidebar-section">
+    <div class="sidebar-title">Inicio</div>
+    <a href="../index.html" class="sidebar-link"><span class="dot dot-cyan"></span> Introduccion</a>
+    <a href="../getting-started.html" class="sidebar-link"><span class="dot dot-green"></span> Primeros Pasos</a>
+  </div>
+  <div class="sidebar-section">
+    <div class="sidebar-title">Orquestador</div>
+    <a href="./mr-menu-radial.html" class="sidebar-link"><span class="dot dot-cyan"></span> MRMenuRadial</a>
+  </div>
+  <div class="sidebar-section">
+    <div class="sidebar-title">Preparacion del Avatar</div>
+    <a href="./mr-coser-ropa.html" class="sidebar-link"><span class="dot dot-green"></span> MRCoserRopa</a>
+    <a href="./mr-organiza-pb.html" class="sidebar-link"><span class="dot dot-green"></span> MROrganizaPB</a>
+    <a href="./mr-ajustar-bounds.html" class="sidebar-link"><span class="dot dot-green"></span> MRAjustarBounds</a>
+    <a href="./mr-analisis-colision.html" class="sidebar-link"><span class="dot dot-yellow"></span> MRAnalisisColision</a>
+    <a href="./mr-peso-texturas.html" class="sidebar-link"><span class="dot dot-yellow"></span> MRPesoTexturas</a>
+  </div>
+  <div class="sidebar-section">
+    <div class="sidebar-title">Sistema de Menu</div>
+    <a href="./mr-menu-control.html" class="sidebar-link"><span class="dot dot-purple"></span> MRMenuControl</a>
+    <a href="./mr-unificar-objetos.html" class="sidebar-link"><span class="dot dot-purple"></span> MRUnificarObjetos</a>
+    <a href="./mr-agrupar-objetos.html" class="sidebar-link"><span class="dot dot-purple"></span> MRAgruparObjetos</a>
+    <a href="./mr-unificar-materiales.html" class="sidebar-link"><span class="dot dot-magenta"></span> MRUnificarMateriales</a>
+    <a href="./mr-agrupar-materiales.html" class="sidebar-link"><span class="dot dot-magenta"></span> MRAgruparMateriales</a>
+    <a href="./mr-iluminacion-radial.html" class="sidebar-link"><span class="dot dot-orange"></span> MRIluminacionRadial</a>
+  </div>
+  <div class="sidebar-section">
+    <div class="sidebar-title">Guias</div>
+    <a href="../guides/workflow.html" class="sidebar-link"><span class="dot dot-blue"></span> Flujo de Trabajo</a>
+    <a href="../guides/relationships.html" class="sidebar-link"><span class="dot dot-blue"></span> Relacion entre Componentes</a>
+    <a href="../guides/troubleshooting.html" class="sidebar-link"><span class="dot dot-red"></span> Solucion de Problemas</a>
+  </div>
+</aside>
+
+<main class="main">
+
+  <span class="component-badge badge-menu">Sistema de Menu</span>
+  <h1>MRAgruparObjetos</h1>
+  <p class="page-subtitle">Captura un estado especifico del avatar como un "frame" con objetos, materiales y blendshapes</p>
+
+  <!-- Descripcion -->
+  <h2>Descripcion</h2>
+  <p>
+    <strong>MRAgruparObjetos</strong> (tambien llamado <strong>"Frame"</strong>) captura un estado especifico de tu avatar. Almacena que objetos estan activos o inactivos, que materiales se aplican y que valores de blendshapes usar. Es como una "foto" de como se ve tu avatar en un momento dado.
+  </p>
+  <p>
+    Cada frame es hijo de un <a href="./mr-unificar-objetos.html">MRUnificarObjetos</a> (Radial). Al combinar multiples frames dentro de un radial, se genera la animacion que permite cambiar entre los distintos estados del avatar desde el menu de VRChat. El tipo de animacion que se genera depende de la cantidad de frames: 1 frame genera OnOff, 2 frames generan AB, y 3 o mas frames generan Linear.
+  </p>
+
+  <!-- Interfaz del Inspector -->
+  <h2>Interfaz del Inspector</h2>
+
+  <div class="screenshot-area">
+    <div class="placeholder-icon">&#128247;</div>
+    <p>Captura del inspector de MRAgruparObjetos (proximamente)</p>
+  </div>
+
+  <div class="annotation-list">
+    <span class="annotation-number">1</span>
+    <span class="annotation-text">Nombre del frame</span>
+    <span class="annotation-number">2</span>
+    <span class="annotation-text">Seccion de Objetos</span>
+    <span class="annotation-number">3</span>
+    <span class="annotation-text">Toggle activo/inactivo por objeto</span>
+    <span class="annotation-number">4</span>
+    <span class="annotation-text">Seccion de Materiales</span>
+    <span class="annotation-number">5</span>
+    <span class="annotation-text">Seccion de Blendshapes</span>
+    <span class="annotation-number">6</span>
+    <span class="annotation-text">Boton Preview Frame</span>
+    <span class="annotation-number">7</span>
+    <span class="annotation-text">Boton Duplicar Frame</span>
+  </div>
+
+  <!-- Tres Tipos de Referencias -->
+  <h2>Tres Tipos de Referencias</h2>
+  <p>
+    Cada frame puede contener tres tipos de referencias que definen el estado del avatar en ese momento. Puedes usar cualquier combinacion de los tres tipos dentro de un mismo frame.
+  </p>
+
+  <!-- Objetos (ObjectReference) -->
+  <h3>Objetos (ObjectReference)</h3>
+  <p>
+    Arrastra GameObjects desde la jerarquia del avatar para controlar su visibilidad. Marca el checkbox para definir si el objeto estara <strong>activo</strong> o <strong>inactivo</strong> en este frame. El estado guardado es el estado <strong>deseado</strong> para la animacion, no el estado actual del objeto en la escena.
+  </p>
+
+  <div class="table-wrapper">
+    <table>
+      <thead>
+        <tr>
+          <th>Propiedad</th>
+          <th>Descripcion</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><code>Target</code></td>
+          <td>El GameObject a controlar. Arrastralo desde la jerarquia del avatar.</td>
+        </tr>
+        <tr>
+          <td><code>IsActive</code></td>
+          <td>Si debe estar activo (checkbox marcado) o inactivo (checkbox desmarcado) en este frame. <strong>Este es el estado deseado para la animacion.</strong></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- Materiales (MaterialReference) -->
+  <h3>Materiales (MaterialReference)</h3>
+  <p>
+    Asigna un Renderer y el indice del slot de material para definir un material alternativo que se aplicara cuando este frame este activo. Util para cambiar el color de la piel, ropa o accesorios entre frames.
+  </p>
+
+  <div class="table-wrapper">
+    <table>
+      <thead>
+        <tr>
+          <th>Propiedad</th>
+          <th>Descripcion</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><code>Renderer</code></td>
+          <td>El SkinnedMeshRenderer que contiene el material a cambiar.</td>
+        </tr>
+        <tr>
+          <td><code>Indice</code></td>
+          <td>Posicion del material en el array de materiales del renderer (0, 1, 2...). El indice 0 es el primer material.</td>
+        </tr>
+        <tr>
+          <td><code>Material Alternativo</code></td>
+          <td>El material que se aplicara cuando este frame este activo en la animacion.</td>
+        </tr>
+        <tr>
+          <td><code>Material Original</code></td>
+          <td>(Auto-detectado) El material que tiene actualmente el renderer en ese slot. Se muestra como referencia.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- Blendshapes (BlendshapeReference) -->
+  <h3>Blendshapes (BlendshapeReference)</h3>
+  <p>
+    Selecciona un SkinnedMeshRenderer (normalmente el Body del avatar), elige el blendshape de la lista disponible y ajusta el valor de 0 a 100. Permite crear expresiones faciales o deformaciones de mesh asociadas a cada frame.
+  </p>
+
+  <div class="table-wrapper">
+    <table>
+      <thead>
+        <tr>
+          <th>Propiedad</th>
+          <th>Descripcion</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><code>SkinnedMeshRenderer</code></td>
+          <td>El mesh que contiene los blendshapes (normalmente el Body del avatar).</td>
+        </tr>
+        <tr>
+          <td><code>Blendshape</code></td>
+          <td>Nombre del blendshape a animar. Se selecciona de una lista desplegable con todos los blendshapes disponibles en el mesh.</td>
+        </tr>
+        <tr>
+          <td><code>Valor</code></td>
+          <td>Valor del blendshape: <strong>0</strong> (sin efecto) a <strong>100</strong> (efecto maximo).</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- Preview -->
+  <h2>Preview</h2>
+  <p>
+    El sistema de preview permite ver en tiempo real como se vera el avatar con la configuracion de este frame, directamente en la escena de Unity:
+  </p>
+  <ul>
+    <li><strong>Preview Frame</strong> &mdash; Activa la previsualizacion de este frame en la escena. Los objetos se muestran o esconden segun el estado definido, los materiales se aplican y los blendshapes se ajustan.</li>
+    <li><strong>Indicador verde</strong> &mdash; El boton se pone verde cuando la preview esta activa, indicando que la escena esta mostrando este frame.</li>
+    <li><strong>Cancelar Preview</strong> &mdash; Restaura el estado normal de la escena, devolviendo todo a como estaba antes de activar la preview.</li>
+    <li><strong>No-destructivo</strong> &mdash; La preview no modifica el avatar permanentemente. Es solo una visualizacion temporal que se deshace al cancelar o al cambiar de frame.</li>
+  </ul>
+
+  <!-- Duplicar Frame -->
+  <h2>Duplicar Frame</h2>
+  <p>
+    El boton <strong>Duplicar Frame</strong> crea una copia exacta de este frame con todas sus referencias (objetos, materiales y blendshapes). Es util para crear variaciones rapidas &mdash; por ejemplo, puedes copiar un frame "Outfit A" y solo cambiar que objetos estan activos para crear "Outfit B".
+  </p>
+  <ul>
+    <li>El nuevo frame se crea como hermano dentro del mismo <a href="./mr-unificar-objetos.html">MRUnificarObjetos</a>.</li>
+    <li>Recibe una numeracion secuencial automatica (ej: <code>Frame 1</code>, <code>Frame 2</code>, <code>Frame 3</code>).</li>
+    <li>Todas las referencias se copian &mdash; puedes modificarlas independientemente sin afectar al frame original.</li>
+  </ul>
+
+  <!-- Ejemplo Practico -->
+  <h2>Ejemplo Practico</h2>
+
+  <div class="info-box example">
+    <span class="icon">&#128221;</span>
+    <div>
+      <strong>Frame: Outfit Casual</strong>
+      <ul>
+        <li><strong>Objetos:</strong> Outfit_Casual = ON, Outfit_Formal = OFF, Outfit_Sport = OFF</li>
+        <li><strong>Materiales:</strong> Body [0] = Skin_Tanned</li>
+        <li><strong>Blendshapes:</strong> Body &rarr; "Smile" = 30</li>
+      </ul>
+      <p>Este frame activa la ropa casual, desactiva el resto, aplica un material de piel bronceada y pone una leve sonrisa en el avatar.</p>
+    </div>
+  </div>
+
+  <div class="info-box tip">
+    <span class="icon">&#9432;</span>
+    <span>El estado <code>IsActive</code> del ObjectReference define el estado <strong>deseado</strong> para la animacion. No uses el estado actual del objeto en la escena (<code>activeInHierarchy</code>) como referencia &mdash; siempre usa el checkbox del frame para definir si el objeto debe estar activo o inactivo.</span>
+  </div>
+
+  <!-- Page Nav -->
+  <div class="page-nav">
+    <a href="./mr-unificar-objetos.html" class="prev">
+      <div class="nav-label">Anterior</div>
+      <div class="nav-title">MRUnificarObjetos</div>
+    </a>
+    <a href="./mr-unificar-materiales.html" class="next">
+      <div class="nav-label">Siguiente</div>
+      <div class="nav-title">MRUnificarMateriales</div>
+    </a>
+  </div>
+
+  <footer class="footer">
+    <span>Menu Radial &copy; 2024-2026 Bender_Dios</span>
+    <a href="https://github.com/emerytheec/MenuRadial">GitHub</a>
+  </footer>
+</main>
+
+<script src="../assets/js/main.js"></script>
+</body>
+</html>

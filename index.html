@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Documentacion - Menu Radial Docs</title>
+  <link rel="stylesheet" href="./assets/css/style.css">
+</head>
+<body>
+
+<header class="header">
+  <a href="./index.html" class="header-logo">
+    <span>Menu Radial</span>
+  </a>
+  <span class="header-version">v0.9.64</span>
+  <nav class="header-nav">
+    <a href="https://github.com/emerytheec/MenuRadial">GitHub</a>
+    <a href="https://emerytheec.github.io/vpm-listing/">VPM</a>
+  </nav>
+  <button class="menu-toggle">&#9776;</button>
+</header>
+
+<div class="sidebar-overlay"></div>
+
+<aside class="sidebar">
+  <div class="sidebar-section">
+    <div class="sidebar-title">Inicio</div>
+    <a href="./index.html" class="sidebar-link"><span class="dot dot-cyan"></span> Introduccion</a>
+    <a href="./getting-started.html" class="sidebar-link"><span class="dot dot-green"></span> Primeros Pasos</a>
+  </div>
+  <div class="sidebar-section">
+    <div class="sidebar-title">Orquestador</div>
+    <a href="./components/mr-menu-radial.html" class="sidebar-link"><span class="dot dot-cyan"></span> MRMenuRadial</a>
+  </div>
+  <div class="sidebar-section">
+    <div class="sidebar-title">Preparacion del Avatar</div>
+    <a href="./components/mr-coser-ropa.html" class="sidebar-link"><span class="dot dot-green"></span> MRCoserRopa</a>
+    <a href="./components/mr-organiza-pb.html" class="sidebar-link"><span class="dot dot-green"></span> MROrganizaPB</a>
+    <a href="./components/mr-ajustar-bounds.html" class="sidebar-link"><span class="dot dot-green"></span> MRAjustarBounds</a>
+    <a href="./components/mr-analisis-colision.html" class="sidebar-link"><span class="dot dot-yellow"></span> MRAnalisisColision</a>
+    <a href="./components/mr-peso-texturas.html" class="sidebar-link"><span class="dot dot-yellow"></span> MRPesoTexturas</a>
+  </div>
+  <div class="sidebar-section">
+    <div class="sidebar-title">Sistema de Menu</div>
+    <a href="./components/mr-menu-control.html" class="sidebar-link"><span class="dot dot-purple"></span> MRMenuControl</a>
+    <a href="./components/mr-unificar-objetos.html" class="sidebar-link"><span class="dot dot-purple"></span> MRUnificarObjetos</a>
+    <a href="./components/mr-agrupar-objetos.html" class="sidebar-link"><span class="dot dot-purple"></span> MRAgruparObjetos</a>
+    <a href="./components/mr-unificar-materiales.html" class="sidebar-link"><span class="dot dot-magenta"></span> MRUnificarMateriales</a>
+    <a href="./components/mr-agrupar-materiales.html" class="sidebar-link"><span class="dot dot-magenta"></span> MRAgruparMateriales</a>
+    <a href="./components/mr-iluminacion-radial.html" class="sidebar-link"><span class="dot dot-orange"></span> MRIluminacionRadial</a>
+  </div>
+  <div class="sidebar-section">
+    <div class="sidebar-title">Guias</div>
+    <a href="./guides/workflow.html" class="sidebar-link"><span class="dot dot-blue"></span> Flujo de Trabajo</a>
+    <a href="./guides/relationships.html" class="sidebar-link"><span class="dot dot-blue"></span> Relacion entre Componentes</a>
+    <a href="./guides/troubleshooting.html" class="sidebar-link"><span class="dot dot-red"></span> Solucion de Problemas</a>
+  </div>
+</aside>
+
+<main class="main">
+
+  <!-- Hero -->
+  <h1>Menu Radial</h1>
+  <p class="page-subtitle">Sistema automatizado para crear menus de expresiones radiales para avatares VRChat</p>
+
+  <p>
+    <strong>Menu Radial (MR)</strong> es un sistema para Unity que genera automaticamente todo lo necesario para controlar tu avatar en VRChat: animaciones, controllers FX, parametros y menus de expresiones. Funciona de forma <strong>no-destructiva</strong> gracias a NDMF (Non-Destructive Modular Framework), lo que significa que tu avatar original nunca se modifica.
+  </p>
+  <p>
+    Con MR solo necesitas asignar tu avatar y el sistema detecta la ropa, pelucas y accesorios automaticamente. Al hacer build, NDMF genera todos los archivos sin tocar tu escena original.
+  </p>
+  <p>
+    Diseñado para simplificar un proceso que normalmente requiere crear decenas de archivos manualmente, MR reduce el trabajo a unos pocos clics.
+  </p>
+
+  <!-- Que puedes hacer -->
+  <h2>Que puedes hacer con MR?</h2>
+  <ul>
+    <li><strong>Toggle de objetos</strong> &mdash; activa y desactiva prendas de ropa, accesorios y pelucas desde el menu radial</li>
+    <li><strong>Intercambio de materiales</strong> &mdash; cambia materiales de tus prendas en tiempo real con un slider</li>
+    <li><strong>Control de blendshapes</strong> &mdash; anima blendshapes de tus meshes como parte de los frames</li>
+    <li><strong>Control de iluminacion</strong> &mdash; ajusta parametros de iluminacion del shader lilToon via menu radial</li>
+    <li><strong>Cosido automatico de ropa</strong> &mdash; cose armatures de ropa y pelucas al avatar sin Modular Avatar</li>
+    <li><strong>Organizacion de PhysBones</strong> &mdash; agrupa y organiza PhysBones en contenedores limpios</li>
+    <li><strong>Unificacion de bounds</strong> &mdash; unifica los bounds de todos los meshes del avatar</li>
+    <li><strong>Deteccion de conflictos con MA</strong> &mdash; detecta y resuelve componentes de Modular Avatar que interfieren</li>
+  </ul>
+
+  <!-- Componentes del Sistema -->
+  <h2>Componentes del Sistema</h2>
+
+  <h3>Orquestador</h3>
+  <div class="component-grid">
+    <a href="./components/mr-menu-radial.html" class="component-card">
+      <div class="cc-name">MRMenuRadial</div>
+      <div class="cc-desc">Componente principal que orquesta todos los procesos del sistema.</div>
+    </a>
+  </div>
+
+  <h3>Preparacion del Avatar</h3>
+  <div class="component-grid">
+    <a href="./components/mr-coser-ropa.html" class="component-card">
+      <div class="cc-name">MRCoserRopa</div>
+      <div class="cc-desc">Detecta y cose armatures de ropa, pelucas y accesorios al avatar.</div>
+    </a>
+    <a href="./components/mr-organiza-pb.html" class="component-card">
+      <div class="cc-name">MROrganizaPB</div>
+      <div class="cc-desc">Organiza PhysBones en contenedores ordenados por prenda.</div>
+    </a>
+    <a href="./components/mr-ajustar-bounds.html" class="component-card">
+      <div class="cc-name">MRAjustarBounds</div>
+      <div class="cc-desc">Unifica los bounds de todos los meshes del avatar.</div>
+    </a>
+    <a href="./components/mr-analisis-colision.html" class="component-card">
+      <div class="cc-name">MRAnalisisColision</div>
+      <div class="cc-desc">Detecta y destruye componentes de Modular Avatar que generan conflictos.</div>
+    </a>
+    <a href="./components/mr-peso-texturas.html" class="component-card">
+      <div class="cc-name">MRPesoTexturas</div>
+      <div class="cc-desc">Analiza el peso en VRAM de las texturas del avatar.</div>
+    </a>
+  </div>
+
+  <h3>Sistema de Menu</h3>
+  <div class="component-grid">
+    <a href="./components/mr-menu-control.html" class="component-card">
+      <div class="cc-name">MRMenuControl</div>
+      <div class="cc-desc">Genera animaciones, controller FX, parametros y menus VRChat.</div>
+    </a>
+    <a href="./components/mr-unificar-objetos.html" class="component-card">
+      <div class="cc-name">MRUnificarObjetos</div>
+      <div class="cc-desc">Radial que agrupa frames para toggle de objetos.</div>
+    </a>
+    <a href="./components/mr-agrupar-objetos.html" class="component-card">
+      <div class="cc-name">MRAgruparObjetos</div>
+      <div class="cc-desc">Frame que captura el estado de objetos, materiales y blendshapes.</div>
+    </a>
+    <a href="./components/mr-unificar-materiales.html" class="component-card">
+      <div class="cc-name">MRUnificarMateriales</div>
+      <div class="cc-desc">Unifica materiales alternativos para animacion con slider radial.</div>
+    </a>
+    <a href="./components/mr-agrupar-materiales.html" class="component-card">
+      <div class="cc-name">MRAgruparMateriales</div>
+      <div class="cc-desc">Agrupa slots de material por prenda para intercambio.</div>
+    </a>
+    <a href="./components/mr-iluminacion-radial.html" class="component-card">
+      <div class="cc-name">MRIluminacionRadial</div>
+      <div class="cc-desc">Controla parametros de iluminacion del shader lilToon.</div>
+    </a>
+  </div>
+
+  <!-- Tip -->
+  <div class="info-box tip">
+    <span class="icon">&#9432;</span>
+    <span>Si es tu primera vez con Menu Radial, visita la guia de <a href="./getting-started.html">Primeros Pasos</a> para instalarlo y crear tu primer menu en minutos.</span>
+  </div>
+
+  <!-- Page Nav -->
+  <div class="page-nav">
+    <a href="./getting-started.html" class="next">
+      <div class="nav-label">Siguiente</div>
+      <div class="nav-title">Primeros Pasos</div>
+    </a>
+  </div>
+
+  <footer class="footer">
+    <span>Menu Radial &copy; 2024-2026 Bender_Dios</span>
+    <a href="https://github.com/emerytheec/MenuRadial">GitHub</a>
+  </footer>
+</main>
+
+<script src="./assets/js/main.js"></script>
+</body>
+</html>

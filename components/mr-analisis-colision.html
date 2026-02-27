@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MRAnalisisColision - Menu Radial Docs</title>
+  <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+
+<header class="header">
+  <a href="../index.html" class="header-logo">
+    <span>Menu Radial</span>
+  </a>
+  <span class="header-version">v0.9.64</span>
+  <nav class="header-nav">
+    <a href="https://github.com/emerytheec/MenuRadial">GitHub</a>
+    <a href="https://emerytheec.github.io/vpm-listing/">VPM</a>
+  </nav>
+  <button class="menu-toggle">&#9776;</button>
+</header>
+
+<div class="sidebar-overlay"></div>
+
+<aside class="sidebar">
+  <div class="sidebar-section">
+    <div class="sidebar-title">Inicio</div>
+    <a href="../index.html" class="sidebar-link"><span class="dot dot-cyan"></span> Introduccion</a>
+    <a href="../getting-started.html" class="sidebar-link"><span class="dot dot-green"></span> Primeros Pasos</a>
+  </div>
+  <div class="sidebar-section">
+    <div class="sidebar-title">Orquestador</div>
+    <a href="./mr-menu-radial.html" class="sidebar-link"><span class="dot dot-cyan"></span> MRMenuRadial</a>
+  </div>
+  <div class="sidebar-section">
+    <div class="sidebar-title">Preparacion del Avatar</div>
+    <a href="./mr-coser-ropa.html" class="sidebar-link"><span class="dot dot-green"></span> MRCoserRopa</a>
+    <a href="./mr-organiza-pb.html" class="sidebar-link"><span class="dot dot-green"></span> MROrganizaPB</a>
+    <a href="./mr-ajustar-bounds.html" class="sidebar-link"><span class="dot dot-green"></span> MRAjustarBounds</a>
+    <a href="./mr-analisis-colision.html" class="sidebar-link"><span class="dot dot-yellow"></span> MRAnalisisColision</a>
+    <a href="./mr-peso-texturas.html" class="sidebar-link"><span class="dot dot-yellow"></span> MRPesoTexturas</a>
+  </div>
+  <div class="sidebar-section">
+    <div class="sidebar-title">Sistema de Menu</div>
+    <a href="./mr-menu-control.html" class="sidebar-link"><span class="dot dot-purple"></span> MRMenuControl</a>
+    <a href="./mr-unificar-objetos.html" class="sidebar-link"><span class="dot dot-purple"></span> MRUnificarObjetos</a>
+    <a href="./mr-agrupar-objetos.html" class="sidebar-link"><span class="dot dot-purple"></span> MRAgruparObjetos</a>
+    <a href="./mr-unificar-materiales.html" class="sidebar-link"><span class="dot dot-magenta"></span> MRUnificarMateriales</a>
+    <a href="./mr-agrupar-materiales.html" class="sidebar-link"><span class="dot dot-magenta"></span> MRAgruparMateriales</a>
+    <a href="./mr-iluminacion-radial.html" class="sidebar-link"><span class="dot dot-orange"></span> MRIluminacionRadial</a>
+  </div>
+  <div class="sidebar-section">
+    <div class="sidebar-title">Guias</div>
+    <a href="../guides/workflow.html" class="sidebar-link"><span class="dot dot-blue"></span> Flujo de Trabajo</a>
+    <a href="../guides/relationships.html" class="sidebar-link"><span class="dot dot-blue"></span> Relacion entre Componentes</a>
+    <a href="../guides/troubleshooting.html" class="sidebar-link"><span class="dot dot-red"></span> Solucion de Problemas</a>
+  </div>
+</aside>
+
+<main class="main">
+
+  <span class="component-badge badge-preparation">Preparacion</span>
+  <h1>MRAnalisisColision</h1>
+  <p class="page-subtitle">Detecta y gestiona componentes de Modular Avatar que pueden entrar en conflicto con Menu Radial</p>
+
+  <!-- Descripcion -->
+  <h2>Descripcion</h2>
+  <p>
+    <strong>MRAnalisisColision</strong> detecta componentes de Modular Avatar que pueden entrar en conflicto con Menu Radial. Escanea todas las piezas de ropa del avatar, clasifica los componentes MA encontrados en tres categorias &mdash; <strong>problematicos</strong>, <strong>decision del usuario</strong> y <strong>compatibles</strong> &mdash; y permite desactivar o destruir los que causan problemas.
+  </p>
+  <p>
+    Muchos autores de ropa para VRChat incluyen componentes de Modular Avatar en sus prendas (menus, animadores, merge armature, etc.). Cuando usas Menu Radial para generar tu propio sistema de menus, algunos de esos componentes pueden interferir. MRAnalisisColision te ayuda a identificarlos y decidir que hacer con cada uno.
+  </p>
+  <p>
+    Los componentes clasificados como <strong>problematicos</strong> se destruyen automaticamente si estan en la raiz de una pieza y el toggle esta activo. Los de <strong>decision del usuario</strong> se presentan con checkboxes para que decidas individualmente. Los <strong>compatibles</strong> se muestran solo a modo informativo.
+  </p>
+
+  <!-- Interfaz del Inspector -->
+  <h2>Interfaz del Inspector</h2>
+
+  <div class="screenshot-area">
+    <div class="placeholder-icon">&#128247;</div>
+    <p>Captura del inspector de MRAnalisisColision (proximamente)</p>
+  </div>
+
+  <div class="annotation-list">
+    <span class="annotation-number">1</span>
+    <span class="annotation-text">Campo Avatar</span>
+    <span class="annotation-number">2</span>
+    <span class="annotation-text">Toggle Auto-desactivar problematicos</span>
+    <span class="annotation-number">3</span>
+    <span class="annotation-text">Boton Escanear</span>
+    <span class="annotation-number">4</span>
+    <span class="annotation-text">Lista de componentes por categoria</span>
+    <span class="annotation-number">5</span>
+    <span class="annotation-text">Categoria Problematico (rojo)</span>
+    <span class="annotation-number">6</span>
+    <span class="annotation-text">Categoria Decision del Usuario (amarillo)</span>
+    <span class="annotation-number">7</span>
+    <span class="annotation-text">Categoria Compatible (verde)</span>
+    <span class="annotation-number">8</span>
+    <span class="annotation-text">Botones Revertir Todo / Limpiar</span>
+  </div>
+
+  <!-- Configuracion -->
+  <h2>Configuracion</h2>
+
+  <div class="table-wrapper">
+    <table>
+      <thead>
+        <tr>
+          <th>Propiedad</th>
+          <th>Tipo</th>
+          <th>Descripcion</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><code>Avatar</code></td>
+          <td>GameObject</td>
+          <td>El avatar root con <code>VRCAvatarDescriptor</code>. Se propaga automaticamente desde <a href="./mr-menu-radial.html">MRMenuRadial</a>.</td>
+        </tr>
+        <tr>
+          <td><code>Auto-desactivar problematicos en raiz</code></td>
+          <td>Toggle</td>
+          <td>Destruye automaticamente los componentes criticos que se encuentren en las raices de las piezas de ropa. Activado por defecto.</td>
+        </tr>
+        <tr>
+          <td><code>Mostrar compatibles</code></td>
+          <td>Toggle</td>
+          <td>Muestra los componentes de MA que no generan conflictos. Es solo informativo &mdash; no se pueden desactivar desde aqui.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- Categorias de Componentes -->
+  <h2>Categorias de Componentes</h2>
+  <p>
+    Al escanear, cada componente de Modular Avatar encontrado en las piezas de ropa se clasifica en una de tres categorias segun su nivel de conflicto con Menu Radial:
+  </p>
+
+  <h3>Problematico (rojo)</h3>
+  <p>
+    Componentes que causan conflictos directos con Menu Radial. Se destruyen automaticamente si estan en la raiz de una pieza de ropa y el toggle <code>Auto-desactivar problematicos en raiz</code> esta activo. Los componentes se <strong>destruyen</strong> (no solo se desactivan) porque Modular Avatar puede encontrar componentes desactivados usando <code>GetComponentsInChildren(true)</code>.
+  </p>
+  <ul>
+    <li><strong>MeshCutter</strong> &mdash; Modifica vertices del mesh de forma destructiva, interfiriendo con los bounds calculados por MR</li>
+    <li><strong>VertexFilter</strong> &mdash; Altera la estructura del mesh, causando incompatibilidades con las animaciones generadas</li>
+    <li><strong>MA Mesh Settings</strong> &mdash; Interfiere con los bounds unificados que calcula <a href="./mr-ajustar-bounds.html">MRAjustarBounds</a></li>
+  </ul>
+
+  <h3>Decision del Usuario (amarillo)</h3>
+  <p>
+    Componentes que podrian necesitar desactivarse dependiendo de tu setup. El usuario decide individualmente con checkboxes en el inspector.
+  </p>
+  <ul>
+    <li><strong>BlendshapeSync</strong> &mdash; Sincroniza blendshapes en tiempo real, lo que puede interferir con las animaciones de blendshapes generadas por MR</li>
+    <li><strong>Componentes de menu en piezas de ropa</strong> &mdash; Animator, MergeAnimator y MenuInstaller que forman parte del sistema de menus propio de la prenda</li>
+  </ul>
+
+  <h3>Compatible (verde)</h3>
+  <p>
+    Componentes que no generan conflictos con Menu Radial. Se muestran solo a modo informativo cuando el toggle <code>Mostrar compatibles</code> esta activo.
+  </p>
+  <ul>
+    <li><strong>MergeArmature</strong> &mdash; Menu Radial convive con este componente; MRCoserRopa lo usa como referencia</li>
+    <li><strong>BoneProxy</strong> &mdash; Mecanismo de union para pelucas y accesorios; MR no lo toca</li>
+    <li><strong>ShapeChanger</strong> &mdash; Compatible gracias al orden NDMF (MR merge BeforeMA)</li>
+  </ul>
+
+  <div class="info-box warning">
+    <span class="icon">&#9888;</span>
+    <span><strong>Nunca destruyas BoneProxy manualmente.</strong> Es el mecanismo que usa Modular Avatar para unir pelucas y accesorios al avatar. Sin el, esas piezas quedaran sueltas.</span>
+  </div>
+
+  <!-- Botones de Accion -->
+  <h2>Botones de Accion</h2>
+
+  <div class="table-wrapper">
+    <table>
+      <thead>
+        <tr>
+          <th>Boton</th>
+          <th>Descripcion</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><span class="btn-ref btn-green">Escanear</span></td>
+          <td>Detecta todos los componentes de Modular Avatar en las piezas de ropa del avatar. Clasifica cada componente en su categoria correspondiente y aplica la auto-destruccion de problematicos si esta activada.</td>
+        </tr>
+        <tr>
+          <td><span class="btn-ref btn-orange">Limpiar Resultados</span></td>
+          <td>Limpia todos los resultados del escaneo. No modifica ni restaura componentes &mdash; solo limpia la lista visual.</td>
+        </tr>
+        <tr>
+          <td><span class="btn-ref btn-blue">Revertir Todo</span></td>
+          <td>Restaura todos los componentes que fueron destruidos o desactivados a su estado original habilitado. Util para deshacer cambios y volver a empezar.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- Menu por Pieza -->
+  <h2>Menu por Pieza</h2>
+  <p>
+    Cada pieza de ropa en los resultados del escaneo muestra un boton <strong>"Menu"</strong> que permite activar o desactivar los componentes de menu propios de esa prenda de forma conjunta.
+  </p>
+  <p>
+    Al hacer clic en el boton, se alternan tres tipos de componentes a la vez:
+  </p>
+  <ul>
+    <li><strong>Animator</strong> &mdash; El controlador de animaciones de la prenda</li>
+    <li><strong>MergeAnimator</strong> &mdash; El componente de MA que fusiona el animator al FX del avatar</li>
+    <li><strong>MenuInstaller</strong> &mdash; El componente de MA que agrega entradas al menu de expresiones</li>
+  </ul>
+  <p>
+    Esto es especialmente util cuando una prenda trae su propio sistema de menus que entra en conflicto con el generado por Menu Radial. En lugar de buscar y desactivar cada componente por separado, el boton Menu los gestiona todos juntos.
+  </p>
+
+  <div class="info-box tip">
+    <span class="icon">&#9432;</span>
+    <span>Si una prenda tiene su propio menu de toggles y quieres que Menu Radial se encargue en su lugar, desactiva el menu de la prenda con este boton.</span>
+  </div>
+
+  <!-- Deteccion de BoneProxy -->
+  <h2>Deteccion de BoneProxy</h2>
+  <p>
+    MRAnalisisColision muestra informacion detallada sobre cada BoneProxy encontrado en las piezas del avatar:
+  </p>
+  <ul>
+    <li><strong>Target valido (verde)</strong> &mdash; El BoneProxy apunta a un hueso que existe en el esqueleto del avatar. No requiere accion.</li>
+    <li><strong>Target invalido (rojo)</strong> &mdash; El hueso de destino no existe en el avatar. Esto suele indicar un error en la configuracion de la prenda y se marca como problematico.</li>
+  </ul>
+  <p>
+    Ademas, MR detecta cuando un BoneProxy esta mal ubicado &mdash; en la raiz de la pieza en lugar de dentro de su Armature hijo. En esos casos, se muestra un indicador <strong>"BP!"</strong> en amarillo junto con un boton para reubicar automaticamente el BoneProxy al Armature correcto.
+  </p>
+
+  <!-- Meshes en Raiz -->
+  <h2>Meshes en Raiz</h2>
+
+  <div class="info-box warning">
+    <span class="icon">&#9888;</span>
+    <span>Si se detectan meshes directamente en la raiz de una pieza de ropa, se muestra una advertencia. Esto suele ser un error del autor de la ropa &mdash; los meshes normalmente deben estar dentro de la jerarquia del armature, no en el objeto raiz de la prenda.</span>
+  </div>
+
+  <!-- Comportamiento en NDMF -->
+  <h2>Comportamiento en NDMF</h2>
+  <p>
+    Durante el build NDMF, MRAnalisisColision se ejecuta en la fase <code>Resolving.BeforeMA</code>. Esto significa que los componentes problematicos se destruyen <strong>antes</strong> de que Modular Avatar procese la escena, evitando que interfieran con el build.
+  </p>
+  <p>
+    Los componentes marcados para destruccion en el inspector se procesan automaticamente en el build sin necesidad de intervencion manual.
+  </p>
+
+  <!-- Page Nav -->
+  <div class="page-nav">
+    <a href="./mr-ajustar-bounds.html" class="prev">
+      <div class="nav-label">Anterior</div>
+      <div class="nav-title">MRAjustarBounds</div>
+    </a>
+    <a href="./mr-peso-texturas.html" class="next">
+      <div class="nav-label">Siguiente</div>
+      <div class="nav-title">MRPesoTexturas</div>
+    </a>
+  </div>
+
+  <footer class="footer">
+    <span>Menu Radial &copy; 2024-2026 Bender_Dios</span>
+    <a href="https://github.com/emerytheec/MenuRadial">GitHub</a>
+  </footer>
+</main>
+
+<script src="../assets/js/main.js"></script>
+</body>
+</html>

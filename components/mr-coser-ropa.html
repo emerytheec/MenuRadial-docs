@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MRCoserRopa - Menu Radial Docs</title>
+  <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+
+<header class="header">
+  <a href="../index.html" class="header-logo">
+    <span>Menu Radial</span>
+  </a>
+  <span class="header-version">v0.9.64</span>
+  <nav class="header-nav">
+    <a href="https://github.com/emerytheec/MenuRadial">GitHub</a>
+    <a href="https://emerytheec.github.io/vpm-listing/">VPM</a>
+  </nav>
+  <button class="menu-toggle">&#9776;</button>
+</header>
+
+<div class="sidebar-overlay"></div>
+
+<aside class="sidebar">
+  <div class="sidebar-section">
+    <div class="sidebar-title">Inicio</div>
+    <a href="../index.html" class="sidebar-link"><span class="dot dot-cyan"></span> Introduccion</a>
+    <a href="../getting-started.html" class="sidebar-link"><span class="dot dot-green"></span> Primeros Pasos</a>
+  </div>
+  <div class="sidebar-section">
+    <div class="sidebar-title">Orquestador</div>
+    <a href="./mr-menu-radial.html" class="sidebar-link"><span class="dot dot-cyan"></span> MRMenuRadial</a>
+  </div>
+  <div class="sidebar-section">
+    <div class="sidebar-title">Preparacion del Avatar</div>
+    <a href="./mr-coser-ropa.html" class="sidebar-link"><span class="dot dot-green"></span> MRCoserRopa</a>
+    <a href="./mr-organiza-pb.html" class="sidebar-link"><span class="dot dot-green"></span> MROrganizaPB</a>
+    <a href="./mr-ajustar-bounds.html" class="sidebar-link"><span class="dot dot-green"></span> MRAjustarBounds</a>
+    <a href="./mr-analisis-colision.html" class="sidebar-link"><span class="dot dot-yellow"></span> MRAnalisisColision</a>
+    <a href="./mr-peso-texturas.html" class="sidebar-link"><span class="dot dot-yellow"></span> MRPesoTexturas</a>
+  </div>
+  <div class="sidebar-section">
+    <div class="sidebar-title">Sistema de Menu</div>
+    <a href="./mr-menu-control.html" class="sidebar-link"><span class="dot dot-purple"></span> MRMenuControl</a>
+    <a href="./mr-unificar-objetos.html" class="sidebar-link"><span class="dot dot-purple"></span> MRUnificarObjetos</a>
+    <a href="./mr-agrupar-objetos.html" class="sidebar-link"><span class="dot dot-purple"></span> MRAgruparObjetos</a>
+    <a href="./mr-unificar-materiales.html" class="sidebar-link"><span class="dot dot-magenta"></span> MRUnificarMateriales</a>
+    <a href="./mr-agrupar-materiales.html" class="sidebar-link"><span class="dot dot-magenta"></span> MRAgruparMateriales</a>
+    <a href="./mr-iluminacion-radial.html" class="sidebar-link"><span class="dot dot-orange"></span> MRIluminacionRadial</a>
+  </div>
+  <div class="sidebar-section">
+    <div class="sidebar-title">Guias</div>
+    <a href="../guides/workflow.html" class="sidebar-link"><span class="dot dot-blue"></span> Flujo de Trabajo</a>
+    <a href="../guides/relationships.html" class="sidebar-link"><span class="dot dot-blue"></span> Relacion entre Componentes</a>
+    <a href="../guides/troubleshooting.html" class="sidebar-link"><span class="dot dot-red"></span> Solucion de Problemas</a>
+  </div>
+</aside>
+
+<main class="main">
+
+  <span class="component-badge badge-preparation">Preparacion</span>
+  <h1>MRCoserRopa</h1>
+  <p class="page-subtitle">Detecta y cose armatures de ropa, pelucas y accesorios al esqueleto del avatar</p>
+
+  <!-- Descripcion -->
+  <h2>Descripcion</h2>
+  <p>
+    <strong>MRCoserRopa</strong> es el componente encargado de detectar y coser las piezas de ropa al armature del avatar. Escanea automaticamente la jerarquia del avatar buscando <code>SkinnedMeshRenderers</code> con armatures independientes (ropa, pelucas, accesorios) y mapea sus huesos al esqueleto humanoid del avatar.
+  </p>
+  <p>
+    Trabaja junto a <strong>Modular Avatar</strong>, respetando las configuraciones existentes de <code>MergeArmature</code> y <code>BoneProxy</code>. No destruye ni interfiere con los componentes de MA &mdash; convive con ellos y permite al usuario elegir si quiere que MR o MA manejen el cosido de cada pieza individual.
+  </p>
+  <p>
+    Cada pieza detectada se clasifica automaticamente en uno de tres tipos: <strong>Ropa</strong> (prendas de vestir), <strong>Pelo</strong> (pelucas y cabello) o <strong>Pieza</strong> (accesorios sin huesos humanoid como sombreros, alas o props). Esta clasificacion permite al sistema generar la estructura del menu de forma inteligente, separando outfits de pelucas.
+  </p>
+
+  <!-- Interfaz del Inspector -->
+  <h2>Interfaz del Inspector</h2>
+
+  <div class="screenshot-area">
+    <div class="placeholder-icon">&#128247;</div>
+    <p>Captura del inspector de MRCoserRopa (proximamente)</p>
+  </div>
+
+  <div class="annotation-list">
+    <span class="annotation-number">1</span>
+    <span class="annotation-text">Campo Avatar</span>
+    <span class="annotation-number">2</span>
+    <span class="annotation-text">Modo de cosido (Stitch/Merge)</span>
+    <span class="annotation-number">3</span>
+    <span class="annotation-text">Boton Escanear</span>
+    <span class="annotation-number">4</span>
+    <span class="annotation-text">Lista de piezas detectadas</span>
+    <span class="annotation-number">5</span>
+    <span class="annotation-text">Columna Tipo (Ropa/Pelo/Pieza)</span>
+    <span class="annotation-number">6</span>
+    <span class="annotation-text">Columna MA (MergeArmature/BoneProxy)</span>
+    <span class="annotation-number">7</span>
+    <span class="annotation-text">Columna Zona</span>
+    <span class="annotation-number">8</span>
+    <span class="annotation-text">Panel de detalles de pieza seleccionada</span>
+  </div>
+
+  <!-- Configuracion Principal -->
+  <h2>Configuracion Principal</h2>
+
+  <div class="table-wrapper">
+    <table>
+      <thead>
+        <tr>
+          <th>Propiedad</th>
+          <th>Tipo</th>
+          <th>Descripcion</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><code>Avatar</code></td>
+          <td>GameObject</td>
+          <td>El avatar a escanear. Se propaga automaticamente desde <a href="./mr-menu-radial.html">MRMenuRadial</a>.</td>
+        </tr>
+        <tr>
+          <td><code>Modo de cosido</code></td>
+          <td>Enum</td>
+          <td><strong>Stitch</strong> (duplica huesos en el armature del avatar) o <strong>Merge</strong> (reutiliza los huesos existentes del avatar). Se recomienda Merge.</td>
+        </tr>
+        <tr>
+          <td><code>Mostrar mapeos</code></td>
+          <td>Toggle</td>
+          <td>Muestra el mapeo hueso a hueso entre la pieza y el avatar. Util para depuracion cuando un hueso no se mapea correctamente.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- Lista de Piezas Detectadas -->
+  <h2>Lista de Piezas Detectadas</h2>
+  <p>
+    La lista principal del inspector muestra todas las piezas detectadas en el avatar. Cada fila representa una pieza con las siguientes columnas:
+  </p>
+
+  <div class="table-wrapper">
+    <table>
+      <thead>
+        <tr>
+          <th>Columna</th>
+          <th>Descripcion</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Checkbox</strong></td>
+          <td>Activa o desactiva la pieza para el cosido. Las piezas desactivadas se ignoran durante el build NDMF.</td>
+        </tr>
+        <tr>
+          <td><strong>Tipo</strong></td>
+          <td>Boton con color que indica el tipo de pieza: <span class="btn-ref btn-blue">Ropa 1</span> (azul), <span class="btn-ref btn-purple">Pelo 2</span> (rosa) o <span class="btn-ref" style="background: rgba(160,160,184,0.1); border-color: rgba(160,160,184,0.3); color: #a0a0b8;">Pieza 3</span> (gris). La numeracion es secuencial por tipo. Haz clic para cambiar el tipo manualmente.</td>
+        </tr>
+        <tr>
+          <td><strong>GameObject</strong></td>
+          <td>Referencia al objeto raiz de la pieza detectada.</td>
+        </tr>
+        <tr>
+          <td><strong>MA</strong></td>
+          <td>Indicador de Modular Avatar: <code>MA</code> (tiene MergeArmature), <code>BP</code> (tiene BoneProxy) o <span class="btn-ref btn-yellow">BP!</span> (BoneProxy mal ubicado en la raiz de la pieza).</td>
+        </tr>
+        <tr>
+          <td><strong>Target</strong></td>
+          <td>Destino de la conexion de Modular Avatar (ej: <code>&rarr;Armature</code>, <code>&rarr;Head</code>).</td>
+        </tr>
+        <tr>
+          <td><strong>Fix</strong></td>
+          <td>Boton naranja que aparece solo cuando se detecta un BoneProxy mal ubicado (<code>BP!</code>). Al hacer clic, reubica el BoneProxy al Armature hijo correcto.</td>
+        </tr>
+        <tr>
+          <td><strong>Zona</strong></td>
+          <td>Dropdown para seleccionar la zona de cosido: <code>(Auto)</code> para deteccion automatica, o una de las 12 zonas disponibles.</td>
+        </tr>
+        <tr>
+          <td><strong>X</strong></td>
+          <td>Boton para eliminar la pieza de la lista.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- Tipos de Pieza -->
+  <h2>Tipos de Pieza</h2>
+  <p>
+    Cada pieza detectada se clasifica automaticamente en uno de tres tipos segun multiples señales:
+  </p>
+
+  <div class="table-wrapper">
+    <table>
+      <thead>
+        <tr>
+          <th>Tipo</th>
+          <th>Color</th>
+          <th>Descripcion</th>
+          <th>Ejemplos</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Ropa</strong></td>
+          <td><span class="btn-ref btn-blue">Azul</span></td>
+          <td>Prendas de vestir con huesos humanoid que se mapean al cuerpo del avatar.</td>
+          <td>Vestidos, camisas, pantalones, faldas, zapatos, chaquetas</td>
+        </tr>
+        <tr>
+          <td><strong>Pelo</strong></td>
+          <td><span class="btn-ref btn-purple">Rosa</span></td>
+          <td>Pelucas y cabello. Se detectan por WigDetector (scoring multi-señal), analisis de bone weights y patrones de nombre.</td>
+          <td>Pelucas, mechones, flequillos, extensiones de cabello</td>
+        </tr>
+        <tr>
+          <td><strong>Pieza</strong></td>
+          <td><span class="btn-ref" style="background: rgba(160,160,184,0.1); border-color: rgba(160,160,184,0.3); color: #a0a0b8;">Gris</span></td>
+          <td>Accesorios sin huesos humanoid. Generalmente se conectan via BoneProxy a un hueso especifico.</td>
+          <td>Sombreros, gafas, alas, mochilas, props de mano</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="info-box tip">
+    <span class="icon">&#9432;</span>
+    <span>El tipo se detecta automaticamente. Si la deteccion no es correcta, puedes cambiarlo manualmente haciendo clic en el boton de color del tipo en la lista de piezas.</span>
+  </div>
+
+  <!-- Zonas de Cosido -->
+  <h2>Zonas de Cosido</h2>
+  <p>
+    La zona de cosido indica a que parte del esqueleto humanoid pertenece la pieza. Se usa para el mapeo de huesos y para ayudar en la clasificacion automatica.
+  </p>
+
+  <div class="table-wrapper">
+    <table>
+      <thead>
+        <tr>
+          <th>Zona</th>
+          <th>Descripcion</th>
+          <th>Ejemplos tipicos</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><code>FullBody</code></td>
+          <td>Cuerpo completo, cubre multiples regiones del esqueleto</td>
+          <td>Vestidos largos, monos, trajes completos</td>
+        </tr>
+        <tr>
+          <td><code>Torso</code></td>
+          <td>Torso superior e inferior</td>
+          <td>Camisetas, tops, sueteres</td>
+        </tr>
+        <tr>
+          <td><code>Head</code></td>
+          <td>Cabeza y cuello</td>
+          <td>Pelucas, sombreros, mascaras</td>
+        </tr>
+        <tr>
+          <td><code>UpperLimb</code></td>
+          <td>Brazos y antebrazos</td>
+          <td>Mangas sueltas, brazaletes largos</td>
+        </tr>
+        <tr>
+          <td><code>LowerLimb</code></td>
+          <td>Piernas y pantorrillas</td>
+          <td>Pantalones, medias, botas altas</td>
+        </tr>
+        <tr>
+          <td><code>Hip</code></td>
+          <td>Cadera</td>
+          <td>Faldas cortas, cinturones</td>
+        </tr>
+        <tr>
+          <td><code>Chest</code></td>
+          <td>Pecho</td>
+          <td>Tops, chalecos, armaduras de pecho</td>
+        </tr>
+        <tr>
+          <td><code>RightHand</code></td>
+          <td>Mano derecha y dedos</td>
+          <td>Guantes derechos, anillos, armas</td>
+        </tr>
+        <tr>
+          <td><code>LeftHand</code></td>
+          <td>Mano izquierda y dedos</td>
+          <td>Guantes izquierdos, escudos</td>
+        </tr>
+        <tr>
+          <td><code>RightFoot</code></td>
+          <td>Pie derecho</td>
+          <td>Zapato derecho, bota derecha</td>
+        </tr>
+        <tr>
+          <td><code>LeftFoot</code></td>
+          <td>Pie izquierdo</td>
+          <td>Zapato izquierdo, bota izquierda</td>
+        </tr>
+        <tr>
+          <td><code>None</code></td>
+          <td>Sin zona detectada. Generalmente accesorios sin huesos humanoid</td>
+          <td>Props flotantes, efectos de particulas</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- Detalles de Pieza -->
+  <h2>Detalles de Pieza</h2>
+  <p>
+    Al seleccionar una pieza en la lista, se despliega un panel de detalles con informacion ampliada y opciones de configuracion:
+  </p>
+
+  <ul>
+    <li><strong>Tipo editable</strong> &mdash; Dropdown para cambiar manualmente el tipo de pieza (Ropa, Pelo, Pieza) con boton Auto para reclasificar automaticamente.</li>
+    <li><strong>Info de Modular Avatar</strong> &mdash; Muestra el tipo de componente MA detectado (MergeArmature o BoneProxy), su target de conexion, y un toggle para desactivar MA en esta pieza.</li>
+    <li><strong>Estadisticas de huesos</strong> &mdash; Indica cuantos huesos de la pieza se mapearon correctamente al avatar (ej: <code>45/48 mapeados</code>).</li>
+    <li><strong>Zona manual</strong> &mdash; Dropdown editable para forzar una zona de cosido especifica.</li>
+    <li><strong>Prefijos y sufijos</strong> &mdash; Seccion para configurar prefijos o sufijos de nombres de huesos que usa la pieza (util para ropa con convenciones de nombres no estandar).</li>
+    <li><strong>Mapeo de huesos</strong> &mdash; Lista expandible que muestra la correspondencia uno a uno entre cada hueso de la pieza y el hueso del avatar al que se mapea.</li>
+  </ul>
+
+  <!-- Integracion con Modular Avatar -->
+  <h2>Integracion con Modular Avatar</h2>
+  <p>
+    MRCoserRopa esta diseñado para convivir con Modular Avatar. La logica de integracion funciona de la siguiente manera:
+  </p>
+
+  <ul>
+    <li>Si la pieza tiene <strong>MergeArmature</strong>, Modular Avatar se encarga del cosido por defecto. MR detecta la pieza pero no la cose a menos que el usuario desactive MA para esa pieza.</li>
+    <li>Si la pieza tiene <strong>BoneProxy</strong>, MR lo respeta completamente. BoneProxy es el mecanismo que MA usa para conectar pelucas y accesorios a un hueso especifico del avatar.</li>
+    <li>El toggle <strong>"Desactivar MA"</strong> en los detalles de la pieza permite que MRCoserRopa maneje el cosido en vez de MA. Util cuando el cosido de MA da problemas con una pieza especifica.</li>
+    <li>Si se detecta un <strong>BoneProxy mal ubicado</strong> (en la raiz de la pieza en vez de en su Armature hijo), se muestra un indicador <span class="btn-ref btn-yellow">BP!</span> y un boton Fix para reubicarlo automaticamente.</li>
+  </ul>
+
+  <div class="info-box danger">
+    <span class="icon">&#9888;</span>
+    <span><strong>Nunca destruyas BoneProxy manualmente.</strong> Es el mecanismo de union de pelucas y accesorios. Destruirlo rompe la conexion entre la pieza y el avatar. Si necesitas que MR maneje el cosido, usa el toggle "Desactivar MA" en su lugar.</span>
+  </div>
+
+  <!-- Deteccion de Pelucas -->
+  <h2>Deteccion de Pelucas</h2>
+  <p>
+    La deteccion de pelucas es un proceso multi-señal que combina tres fuentes de informacion para clasificar correctamente piezas como pelo:
+  </p>
+
+  <h3>WigDetector (scoring multi-señal)</h3>
+  <p>
+    Analiza 8 señales distintas de la pieza y asigna un puntaje. Si el puntaje total alcanza o supera el <strong>threshold de 7 puntos</strong>, la pieza se marca como peluca. Las señales incluyen nombre del objeto, estructura de huesos, presencia de componentes MA, zona detectada, entre otras.
+  </p>
+
+  <h3>BoneWeightAnalyzer (analisis de pesos)</h3>
+  <p>
+    Verifica si <strong>todos</strong> los meshes de la pieza tienen mas del <strong>60% de su peso en huesos de la cabeza</strong>. Esto confirma que la pieza esta diseñada para moverse con la cabeza, lo cual es caracteristico de pelucas. El analisis busca el hueso Head tanto en el armature de la ropa como en el del avatar.
+  </p>
+
+  <h3>Patron de nombre</h3>
+  <p>
+    Busca patrones comunes en el nombre del objeto: <code>hair</code>, <code>wig</code>, <code>pelo</code>, <code>bangs</code>, <code>fringe</code>, etc. Se usa como señal complementaria, no como unica fuente de clasificacion.
+  </p>
+
+  <div class="info-box info">
+    <span class="icon">&#9432;</span>
+    <span>Si la deteccion automatica clasifica incorrectamente una pieza, puedes cambiar el tipo manualmente haciendo clic en el boton de tipo en la lista. La clasificacion solo afecta a como se organiza la pieza en el menu (radial de Outfits vs. radial de Pelucas), no al cosido en si.</span>
+  </div>
+
+  <!-- Page Nav -->
+  <div class="page-nav">
+    <a href="./mr-menu-radial.html" class="prev">
+      <div class="nav-label">Anterior</div>
+      <div class="nav-title">MRMenuRadial</div>
+    </a>
+    <a href="./mr-organiza-pb.html" class="next">
+      <div class="nav-label">Siguiente</div>
+      <div class="nav-title">MROrganizaPB</div>
+    </a>
+  </div>
+
+  <footer class="footer">
+    <span>Menu Radial &copy; 2024-2026 Bender_Dios</span>
+    <a href="https://github.com/emerytheec/MenuRadial">GitHub</a>
+  </footer>
+</main>
+
+<script src="../assets/js/main.js"></script>
+</body>
+</html>

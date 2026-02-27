@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MRUnificarMateriales - Menu Radial Docs</title>
+  <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+
+<header class="header">
+  <a href="../index.html" class="header-logo">
+    <span>Menu Radial</span>
+  </a>
+  <span class="header-version">v0.9.64</span>
+  <nav class="header-nav">
+    <a href="https://github.com/emerytheec/MenuRadial">GitHub</a>
+    <a href="https://emerytheec.github.io/vpm-listing/">VPM</a>
+  </nav>
+  <button class="menu-toggle">&#9776;</button>
+</header>
+
+<div class="sidebar-overlay"></div>
+
+<aside class="sidebar">
+  <div class="sidebar-section">
+    <div class="sidebar-title">Inicio</div>
+    <a href="../index.html" class="sidebar-link"><span class="dot dot-cyan"></span> Introduccion</a>
+    <a href="../getting-started.html" class="sidebar-link"><span class="dot dot-green"></span> Primeros Pasos</a>
+  </div>
+  <div class="sidebar-section">
+    <div class="sidebar-title">Orquestador</div>
+    <a href="./mr-menu-radial.html" class="sidebar-link"><span class="dot dot-cyan"></span> MRMenuRadial</a>
+  </div>
+  <div class="sidebar-section">
+    <div class="sidebar-title">Preparacion del Avatar</div>
+    <a href="./mr-coser-ropa.html" class="sidebar-link"><span class="dot dot-green"></span> MRCoserRopa</a>
+    <a href="./mr-organiza-pb.html" class="sidebar-link"><span class="dot dot-green"></span> MROrganizaPB</a>
+    <a href="./mr-ajustar-bounds.html" class="sidebar-link"><span class="dot dot-green"></span> MRAjustarBounds</a>
+    <a href="./mr-analisis-colision.html" class="sidebar-link"><span class="dot dot-yellow"></span> MRAnalisisColision</a>
+    <a href="./mr-peso-texturas.html" class="sidebar-link"><span class="dot dot-yellow"></span> MRPesoTexturas</a>
+  </div>
+  <div class="sidebar-section">
+    <div class="sidebar-title">Sistema de Menu</div>
+    <a href="./mr-menu-control.html" class="sidebar-link"><span class="dot dot-purple"></span> MRMenuControl</a>
+    <a href="./mr-unificar-objetos.html" class="sidebar-link"><span class="dot dot-purple"></span> MRUnificarObjetos</a>
+    <a href="./mr-agrupar-objetos.html" class="sidebar-link"><span class="dot dot-purple"></span> MRAgruparObjetos</a>
+    <a href="./mr-unificar-materiales.html" class="sidebar-link"><span class="dot dot-magenta"></span> MRUnificarMateriales</a>
+    <a href="./mr-agrupar-materiales.html" class="sidebar-link"><span class="dot dot-magenta"></span> MRAgruparMateriales</a>
+    <a href="./mr-iluminacion-radial.html" class="sidebar-link"><span class="dot dot-orange"></span> MRIluminacionRadial</a>
+  </div>
+  <div class="sidebar-section">
+    <div class="sidebar-title">Guias</div>
+    <a href="../guides/workflow.html" class="sidebar-link"><span class="dot dot-blue"></span> Flujo de Trabajo</a>
+    <a href="../guides/relationships.html" class="sidebar-link"><span class="dot dot-blue"></span> Relacion entre Componentes</a>
+    <a href="../guides/troubleshooting.html" class="sidebar-link"><span class="dot dot-red"></span> Solucion de Problemas</a>
+  </div>
+</aside>
+
+<main class="main">
+
+  <span class="component-badge badge-menu">Sistema de Menu</span>
+  <h1>MRUnificarMateriales</h1>
+  <p class="page-subtitle">Agrupa materiales alternativos y genera una animacion Linear para cambiarlos con un slider en VRChat</p>
+
+  <!-- Descripcion -->
+  <h2>Descripcion</h2>
+  <p>
+    <strong>MRUnificarMateriales</strong> agrupa multiples <a href="./mr-agrupar-materiales.html">MRAgruparMateriales</a> y genera una animacion <strong>Linear</strong> (255 frames) que permite cambiar entre diferentes materiales usando un slider en el menu radial de VRChat. Es el equivalente de <a href="./mr-unificar-objetos.html">MRUnificarObjetos</a> pero especializado en el intercambio de materiales.
+  </p>
+  <p>
+    Mientras que MRUnificarObjetos controla la visibilidad de GameObjects, MRUnificarMateriales controla que materiales se aplican a los renderers del avatar. Esto permite cambiar colores de ropa, texturas de piel, variaciones de accesorios y cualquier otro cambio de material sin necesidad de duplicar GameObjects.
+  </p>
+  <p>
+    Siempre genera animacion de tipo <strong>Linear</strong>, independientemente de la cantidad de grupos que contenga. El slider del menu radial en VRChat va de 0% a 100%, recorriendo cada material de forma secuencial.
+  </p>
+
+  <!-- Interfaz del Inspector -->
+  <h2>Interfaz del Inspector</h2>
+
+  <div class="screenshot-area">
+    <div class="placeholder-icon">&#128247;</div>
+    <p>Captura del inspector de MRUnificarMateriales (proximamente)</p>
+  </div>
+
+  <div class="annotation-list">
+    <span class="annotation-number">1</span>
+    <span class="annotation-text">Nombre de animacion</span>
+    <span class="annotation-number">2</span>
+    <span class="annotation-text">Lista de MRAgruparMateriales</span>
+    <span class="annotation-number">3</span>
+    <span class="annotation-text">Boton agregar grupo</span>
+    <span class="annotation-number">4</span>
+    <span class="annotation-text">Navegacion de frame (slider 0-255)</span>
+    <span class="annotation-number">5</span>
+    <span class="annotation-text">Preview de material actual</span>
+  </div>
+
+  <!-- Configuracion -->
+  <h2>Configuracion</h2>
+
+  <div class="table-wrapper">
+    <table>
+      <thead>
+        <tr>
+          <th>Propiedad</th>
+          <th>Descripcion</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><code>Nombre de Animacion</code></td>
+          <td>Nombre del archivo de animacion que se generara (ej: <code>materiales_outfits_lin.anim</code>). Se usa como identificador para el parametro VRChat correspondiente.</td>
+        </tr>
+        <tr>
+          <td><code>Lista de MRAgruparMateriales</code></td>
+          <td>Componentes hijos que agrupan materiales por prenda. Cada <a href="./mr-agrupar-materiales.html">MRAgruparMateriales</a> representa una prenda con sus slots y grupos de materiales.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- Distribucion de Frames -->
+  <h2>Distribucion de Frames</h2>
+  <p>
+    La animacion Linear tiene un total de <strong>255 frames</strong>. Los frames se distribuyen uniformemente entre los materiales disponibles. Cada material ocupa un rango de frames consecutivos, y el ultimo material recibe los frames sobrantes de la division.
+  </p>
+
+  <div class="table-wrapper">
+    <table>
+      <thead>
+        <tr>
+          <th>Ejemplo: 4 materiales</th>
+          <th>Rango de frames</th>
+          <th>Calculo</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Material 0</strong></td>
+          <td>Frames 0 &ndash; 62</td>
+          <td>255 / 4 = 63 frames</td>
+        </tr>
+        <tr>
+          <td><strong>Material 1</strong></td>
+          <td>Frames 63 &ndash; 125</td>
+          <td>63 frames</td>
+        </tr>
+        <tr>
+          <td><strong>Material 2</strong></td>
+          <td>Frames 126 &ndash; 188</td>
+          <td>63 frames</td>
+        </tr>
+        <tr>
+          <td><strong>Material 3</strong></td>
+          <td>Frames 189 &ndash; 255</td>
+          <td>63 + 3 sobrantes = 66 frames</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="info-box tip">
+    <span class="icon">&#9432;</span>
+    <span>Siempre genera animacion <strong>Linear</strong> (255 frames). El slider en VRChat va de 0% a 100%, pasando por cada material de forma secuencial. A mayor cantidad de materiales, menor es el rango de slider que ocupa cada uno.</span>
+  </div>
+
+  <!-- Tipos de MRUnificarMateriales -->
+  <h2>Tipos de MRUnificarMateriales</h2>
+  <p>
+    El sistema crea automaticamente hasta dos instancias de MRUnificarMateriales, siguiendo la misma estructura que los radiales de objetos:
+  </p>
+
+  <div class="table-wrapper">
+    <table>
+      <thead>
+        <tr>
+          <th>Tipo</th>
+          <th>Descripcion</th>
+          <th>Cuando se crea</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Materiales Outfits</strong></td>
+          <td>Agrupa los materiales de las prendas de ropa del avatar. Permite cambiar colores, texturas y variaciones de los outfits.</td>
+          <td>Siempre que haya ropa detectada con materiales configurables.</td>
+        </tr>
+        <tr>
+          <td><strong>Materiales Pelucas</strong></td>
+          <td>Agrupa los materiales de las pelucas del avatar. Permite cambiar colores y texturas del cabello independientemente de la ropa.</td>
+          <td>Solo si se detectan pelucas en el avatar.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <p>
+    Esta separacion permite controlar los materiales de ropa y pelucas de forma independiente en VRChat, con sliders separados en el menu radial.
+  </p>
+
+  <!-- Botones -->
+  <h2>Botones</h2>
+
+  <div class="table-wrapper">
+    <table>
+      <thead>
+        <tr>
+          <th>Boton</th>
+          <th>Descripcion</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><span class="btn-ref btn-green">Agregar (+)</span></td>
+          <td>Agrega un nuevo <a href="./mr-agrupar-materiales.html">MRAgruparMateriales</a> como hijo. Se crea un componente vacio listo para configurar con los materiales de una prenda.</td>
+        </tr>
+        <tr>
+          <td><span class="btn-ref btn-red">Eliminar (-)</span></td>
+          <td>Elimina un grupo de materiales de la lista. El componente hijo se destruye.</td>
+        </tr>
+        <tr>
+          <td><span class="btn-ref btn-blue">Crear MRAgruparMateriales</span></td>
+          <td>Crea un nuevo componente hijo <a href="./mr-agrupar-materiales.html">MRAgruparMateriales</a> y lo agrega automaticamente a la lista.</td>
+        </tr>
+        <tr>
+          <td><span class="btn-ref btn-orange">Limpiar Nulos</span></td>
+          <td>Elimina de la lista las referencias nulas &mdash; entradas que apuntan a componentes que ya no existen (fueron eliminados manualmente o por otro proceso).</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="info-box info">
+    <span class="icon">&#9432;</span>
+    <span>Las animaciones de materiales usan <code>ObjectReferenceKeyframe</code> (referencias a assets) en lugar de curvas float. El binding de cada slot se construye como <code>m_Materials.Array.data[index]</code> con el tipo <code>SkinnedMeshRenderer</code>.</span>
+  </div>
+
+  <!-- Page Nav -->
+  <div class="page-nav">
+    <a href="./mr-agrupar-objetos.html" class="prev">
+      <div class="nav-label">Anterior</div>
+      <div class="nav-title">MRAgruparObjetos</div>
+    </a>
+    <a href="./mr-agrupar-materiales.html" class="next">
+      <div class="nav-label">Siguiente</div>
+      <div class="nav-title">MRAgruparMateriales</div>
+    </a>
+  </div>
+
+  <footer class="footer">
+    <span>Menu Radial &copy; 2024-2026 Bender_Dios</span>
+    <a href="https://github.com/emerytheec/MenuRadial">GitHub</a>
+  </footer>
+</main>
+
+<script src="../assets/js/main.js"></script>
+</body>
+</html>

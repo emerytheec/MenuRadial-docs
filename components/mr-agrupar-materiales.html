@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MRAgruparMateriales - Menu Radial Docs</title>
+  <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+
+<header class="header">
+  <a href="../index.html" class="header-logo">
+    <span>Menu Radial</span>
+  </a>
+  <span class="header-version">v0.9.64</span>
+  <nav class="header-nav">
+    <a href="https://github.com/emerytheec/MenuRadial">GitHub</a>
+    <a href="https://emerytheec.github.io/vpm-listing/">VPM</a>
+  </nav>
+  <button class="menu-toggle">&#9776;</button>
+</header>
+
+<div class="sidebar-overlay"></div>
+
+<aside class="sidebar">
+  <div class="sidebar-section">
+    <div class="sidebar-title">Inicio</div>
+    <a href="../index.html" class="sidebar-link"><span class="dot dot-cyan"></span> Introduccion</a>
+    <a href="../getting-started.html" class="sidebar-link"><span class="dot dot-green"></span> Primeros Pasos</a>
+  </div>
+  <div class="sidebar-section">
+    <div class="sidebar-title">Orquestador</div>
+    <a href="./mr-menu-radial.html" class="sidebar-link"><span class="dot dot-cyan"></span> MRMenuRadial</a>
+  </div>
+  <div class="sidebar-section">
+    <div class="sidebar-title">Preparacion del Avatar</div>
+    <a href="./mr-coser-ropa.html" class="sidebar-link"><span class="dot dot-green"></span> MRCoserRopa</a>
+    <a href="./mr-organiza-pb.html" class="sidebar-link"><span class="dot dot-green"></span> MROrganizaPB</a>
+    <a href="./mr-ajustar-bounds.html" class="sidebar-link"><span class="dot dot-green"></span> MRAjustarBounds</a>
+    <a href="./mr-analisis-colision.html" class="sidebar-link"><span class="dot dot-yellow"></span> MRAnalisisColision</a>
+    <a href="./mr-peso-texturas.html" class="sidebar-link"><span class="dot dot-yellow"></span> MRPesoTexturas</a>
+  </div>
+  <div class="sidebar-section">
+    <div class="sidebar-title">Sistema de Menu</div>
+    <a href="./mr-menu-control.html" class="sidebar-link"><span class="dot dot-purple"></span> MRMenuControl</a>
+    <a href="./mr-unificar-objetos.html" class="sidebar-link"><span class="dot dot-purple"></span> MRUnificarObjetos</a>
+    <a href="./mr-agrupar-objetos.html" class="sidebar-link"><span class="dot dot-purple"></span> MRAgruparObjetos</a>
+    <a href="./mr-unificar-materiales.html" class="sidebar-link"><span class="dot dot-magenta"></span> MRUnificarMateriales</a>
+    <a href="./mr-agrupar-materiales.html" class="sidebar-link"><span class="dot dot-magenta"></span> MRAgruparMateriales</a>
+    <a href="./mr-iluminacion-radial.html" class="sidebar-link"><span class="dot dot-orange"></span> MRIluminacionRadial</a>
+  </div>
+  <div class="sidebar-section">
+    <div class="sidebar-title">Guias</div>
+    <a href="../guides/workflow.html" class="sidebar-link"><span class="dot dot-blue"></span> Flujo de Trabajo</a>
+    <a href="../guides/relationships.html" class="sidebar-link"><span class="dot dot-blue"></span> Relacion entre Componentes</a>
+    <a href="../guides/troubleshooting.html" class="sidebar-link"><span class="dot dot-red"></span> Solucion de Problemas</a>
+  </div>
+</aside>
+
+<main class="main">
+
+  <span class="component-badge badge-menu">Sistema de Menu</span>
+  <h1>MRAgruparMateriales</h1>
+  <p class="page-subtitle">Organiza los materiales de una prenda en slots y grupos para el intercambio de materiales via slider</p>
+
+  <!-- Descripcion -->
+  <h2>Descripcion</h2>
+  <p>
+    <strong>MRAgruparMateriales</strong> organiza los materiales de una prenda en <strong>slots</strong> (posiciones de material en un renderer) y <strong>grupos</strong> (conjuntos de materiales intercambiables). Permite definir que materiales alternativos tiene cada prenda para que el slider de <a href="./mr-unificar-materiales.html">MRUnificarMateriales</a> pueda cambiarlos en VRChat.
+  </p>
+  <p>
+    Cada MRAgruparMateriales es hijo de un <a href="./mr-unificar-materiales.html">MRUnificarMateriales</a> y representa una prenda individual. Dentro de el, defines que slots de material se pueden cambiar y que materiales alternativos estan disponibles para cada slot. Esto es lo que permite que el slider del menu radial cambie los materiales de todas las prendas de forma coordinada.
+  </p>
+
+  <!-- Interfaz del Inspector -->
+  <h2>Interfaz del Inspector</h2>
+
+  <div class="screenshot-area">
+    <div class="placeholder-icon">&#128247;</div>
+    <p>Captura del inspector de MRAgruparMateriales (proximamente)</p>
+  </div>
+
+  <div class="annotation-list">
+    <span class="annotation-number">1</span>
+    <span class="annotation-text">Nombre del componente</span>
+    <span class="annotation-number">2</span>
+    <span class="annotation-text">Area de arrastre (Mesh)</span>
+    <span class="annotation-number">3</span>
+    <span class="annotation-text">Seccion de Slots</span>
+    <span class="annotation-number">4</span>
+    <span class="annotation-text">Seccion de Grupos</span>
+    <span class="annotation-number">5</span>
+    <span class="annotation-text">Vinculacion Slot &rarr; Grupo</span>
+    <span class="annotation-number">6</span>
+    <span class="annotation-text">Boton Detectar y Vincular</span>
+    <span class="annotation-number">7</span>
+    <span class="annotation-text">Navegacion de frame para preview</span>
+  </div>
+
+  <!-- Conceptos Clave -->
+  <h2>Conceptos Clave</h2>
+
+  <h3>Slots</h3>
+  <p>
+    Un <strong>slot</strong> representa un material especifico dentro de un Renderer. Esta definido por el Renderer y el indice del material en su array. Por ejemplo, <code>Body_Renderer [0]</code> es el primer material del renderer "Body_Renderer", y <code>Body_Renderer [1]</code> es el segundo.
+  </p>
+  <p>
+    Los slots se detectan automaticamente al arrastrar un mesh al area de arrastre. Cada slot muestra el material original que tiene actualmente el renderer en esa posicion.
+  </p>
+
+  <h3>Grupos</h3>
+  <p>
+    Un <strong>grupo</strong> es un conjunto de <strong>2 o mas materiales intercambiables</strong>. Representa las variaciones disponibles para un slot. Por ejemplo, un grupo "Color de camiseta" podria contener los materiales <em>Rojo</em>, <em>Azul</em> y <em>Verde</em>.
+  </p>
+  <p>
+    Los grupos son independientes de los slots &mdash; primero defines los grupos con sus materiales y luego vinculas cada slot al grupo correspondiente.
+  </p>
+
+  <h3>Vinculacion</h3>
+  <p>
+    <strong>Vincular</strong> un slot a un grupo significa "este slot puede cambiar entre los materiales de este grupo". Cuando el slider de <a href="./mr-unificar-materiales.html">MRUnificarMateriales</a> se mueve, los slots vinculados cambian al material correspondiente del grupo.
+  </p>
+  <p>
+    Un slot solo puede estar vinculado a un grupo a la vez. Varios slots pueden estar vinculados al mismo grupo si comparten las mismas variaciones de material.
+  </p>
+
+  <!-- Como Usar -->
+  <h2>Como Usar</h2>
+  <ol>
+    <li><strong>Arrastra un GameObject con mesh</strong> al area de arrastre. El sistema detecta automaticamente los slots de material del renderer.</li>
+    <li><strong>Crea grupos de materiales</strong> con el boton "Crear Grupo". Cada grupo necesita un minimo de 2 materiales para ser valido.</li>
+    <li><strong>Agrega materiales</strong> a cada grupo. Arrastra los materiales alternativos desde el explorador de proyecto de Unity.</li>
+    <li><strong>Vincula cada slot</strong> al grupo correspondiente con el boton "Vincular". Esto conecta la posicion del material en el renderer con las variaciones disponibles.</li>
+    <li><strong>El slider</strong> de <a href="./mr-unificar-materiales.html">MRUnificarMateriales</a> animara los cambios automaticamente al generar los archivos VRChat.</li>
+  </ol>
+
+  <!-- Slots -->
+  <h2>Slots</h2>
+
+  <div class="table-wrapper">
+    <table>
+      <thead>
+        <tr>
+          <th>Propiedad</th>
+          <th>Descripcion</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><code>Renderer</code></td>
+          <td>El SkinnedMeshRenderer que contiene el material.</td>
+        </tr>
+        <tr>
+          <td><code>Indice</code></td>
+          <td>Posicion del material en el array de materiales del renderer (0, 1, 2...). Se detecta automaticamente al escanear.</td>
+        </tr>
+        <tr>
+          <td><code>Material Original</code></td>
+          <td>Material actual que tiene el renderer en ese slot. Se muestra como referencia y se usa como valor por defecto.</td>
+        </tr>
+        <tr>
+          <td><code>Grupo Vinculado</code></td>
+          <td>Indica a que grupo de materiales esta conectado este slot. Si no esta vinculado, el slot no participara en el intercambio de materiales.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>Botones de Slots</h3>
+  <div class="table-wrapper">
+    <table>
+      <thead>
+        <tr>
+          <th>Boton</th>
+          <th>Descripcion</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><span class="btn-ref btn-blue">Escanear</span></td>
+          <td>Re-detecta los slots de material del renderer. Util si agregaste o eliminaste materiales del mesh manualmente.</td>
+        </tr>
+        <tr>
+          <td><span class="btn-ref btn-green">Vincular</span></td>
+          <td>Conecta este slot a un grupo de materiales seleccionado. Abre un dropdown con los grupos disponibles.</td>
+        </tr>
+        <tr>
+          <td><span class="btn-ref btn-orange">Desvincular</span></td>
+          <td>Desconecta el slot de su grupo actual. El slot dejara de participar en el intercambio de materiales.</td>
+        </tr>
+        <tr>
+          <td><span class="btn-ref btn-red">Eliminar</span></td>
+          <td>Elimina el slot de la lista. No modifica el renderer original.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- Grupos -->
+  <h2>Grupos</h2>
+
+  <div class="table-wrapper">
+    <table>
+      <thead>
+        <tr>
+          <th>Propiedad</th>
+          <th>Descripcion</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><code>Nombre</code></td>
+          <td>Identificador del grupo. Se usa para mostrar en el inspector y facilitar la vinculacion (ej: "Color principal", "Textura alternativa").</td>
+        </tr>
+        <tr>
+          <td><code>Materiales</code></td>
+          <td>Lista de 2 o mas materiales alternativos que se intercambiaran cuando el slider se mueva. Arrastra materiales desde el explorador de proyecto.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>Botones de Grupos</h3>
+  <div class="table-wrapper">
+    <table>
+      <thead>
+        <tr>
+          <th>Boton</th>
+          <th>Descripcion</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><span class="btn-ref btn-green">Crear Grupo</span></td>
+          <td>Crea un nuevo grupo de materiales vacio. Necesitas agregar al menos 2 materiales para que sea valido.</td>
+        </tr>
+        <tr>
+          <td><span class="btn-ref btn-blue">Agregar Material</span></td>
+          <td>Agrega un slot de material vacio al grupo. Arrastra un material desde el explorador de proyecto para asignarlo.</td>
+        </tr>
+        <tr>
+          <td><span class="btn-ref btn-orange">Eliminar Material</span></td>
+          <td>Elimina un material del grupo. Si el grupo queda con menos de 2 materiales, dejara de ser valido.</td>
+        </tr>
+        <tr>
+          <td><span class="btn-ref btn-red">Eliminar Grupo</span></td>
+          <td>Elimina el grupo completo con todos sus materiales. Los slots que estaban vinculados a este grupo quedaran desvinculados.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- Deteccion Automatica -->
+  <h2>Deteccion Automatica</h2>
+  <p>
+    El boton <strong>"Detectar y Vincular"</strong> intenta detectar automaticamente materiales alternativos a partir de la estructura de carpetas del proyecto. Busca materiales en carpetas hermanas o con patrones de nombres similares al material original, reduciendo la configuracion manual.
+  </p>
+  <p>
+    La deteccion soporta multiples patrones de organizacion de carpetas comunes en assets de VRChat. Si los materiales alternativos estan organizados en carpetas con nombres como "Color1", "Color2", "Variant_A", "Variant_B", etc., la deteccion automatica puede encontrarlos y vincularlos.
+  </p>
+
+  <div class="info-box warning">
+    <span class="icon">&#9888;</span>
+    <span><strong>Los grupos necesitan minimo 2 materiales para ser validos.</strong> Un grupo con 1 solo material no generara animacion y sera ignorado durante la generacion de archivos VRChat. Asegurate de agregar al menos 2 variaciones a cada grupo.</span>
+  </div>
+
+  <div class="info-box tip">
+    <span class="icon">&#9432;</span>
+    <span>Para verificar que un slot esta vinculado correctamente, comprueba que la propiedad <code>HasLinkedGroup</code> sea <code>true</code>. Los slots sin vinculacion no participan en el intercambio de materiales.</span>
+  </div>
+
+  <!-- Page Nav -->
+  <div class="page-nav">
+    <a href="./mr-unificar-materiales.html" class="prev">
+      <div class="nav-label">Anterior</div>
+      <div class="nav-title">MRUnificarMateriales</div>
+    </a>
+    <a href="./mr-iluminacion-radial.html" class="next">
+      <div class="nav-label">Siguiente</div>
+      <div class="nav-title">MRIluminacionRadial</div>
+    </a>
+  </div>
+
+  <footer class="footer">
+    <span>Menu Radial &copy; 2024-2026 Bender_Dios</span>
+    <a href="https://github.com/emerytheec/MenuRadial">GitHub</a>
+  </footer>
+</main>
+
+<script src="../assets/js/main.js"></script>
+</body>
+</html>

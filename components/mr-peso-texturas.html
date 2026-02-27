@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MRPesoTexturas - Menu Radial Docs</title>
+  <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+
+<header class="header">
+  <a href="../index.html" class="header-logo">
+    <span>Menu Radial</span>
+  </a>
+  <span class="header-version">v0.9.64</span>
+  <nav class="header-nav">
+    <a href="https://github.com/emerytheec/MenuRadial">GitHub</a>
+    <a href="https://emerytheec.github.io/vpm-listing/">VPM</a>
+  </nav>
+  <button class="menu-toggle">&#9776;</button>
+</header>
+
+<div class="sidebar-overlay"></div>
+
+<aside class="sidebar">
+  <div class="sidebar-section">
+    <div class="sidebar-title">Inicio</div>
+    <a href="../index.html" class="sidebar-link"><span class="dot dot-cyan"></span> Introduccion</a>
+    <a href="../getting-started.html" class="sidebar-link"><span class="dot dot-green"></span> Primeros Pasos</a>
+  </div>
+  <div class="sidebar-section">
+    <div class="sidebar-title">Orquestador</div>
+    <a href="./mr-menu-radial.html" class="sidebar-link"><span class="dot dot-cyan"></span> MRMenuRadial</a>
+  </div>
+  <div class="sidebar-section">
+    <div class="sidebar-title">Preparacion del Avatar</div>
+    <a href="./mr-coser-ropa.html" class="sidebar-link"><span class="dot dot-green"></span> MRCoserRopa</a>
+    <a href="./mr-organiza-pb.html" class="sidebar-link"><span class="dot dot-green"></span> MROrganizaPB</a>
+    <a href="./mr-ajustar-bounds.html" class="sidebar-link"><span class="dot dot-green"></span> MRAjustarBounds</a>
+    <a href="./mr-analisis-colision.html" class="sidebar-link"><span class="dot dot-yellow"></span> MRAnalisisColision</a>
+    <a href="./mr-peso-texturas.html" class="sidebar-link"><span class="dot dot-yellow"></span> MRPesoTexturas</a>
+  </div>
+  <div class="sidebar-section">
+    <div class="sidebar-title">Sistema de Menu</div>
+    <a href="./mr-menu-control.html" class="sidebar-link"><span class="dot dot-purple"></span> MRMenuControl</a>
+    <a href="./mr-unificar-objetos.html" class="sidebar-link"><span class="dot dot-purple"></span> MRUnificarObjetos</a>
+    <a href="./mr-agrupar-objetos.html" class="sidebar-link"><span class="dot dot-purple"></span> MRAgruparObjetos</a>
+    <a href="./mr-unificar-materiales.html" class="sidebar-link"><span class="dot dot-magenta"></span> MRUnificarMateriales</a>
+    <a href="./mr-agrupar-materiales.html" class="sidebar-link"><span class="dot dot-magenta"></span> MRAgruparMateriales</a>
+    <a href="./mr-iluminacion-radial.html" class="sidebar-link"><span class="dot dot-orange"></span> MRIluminacionRadial</a>
+  </div>
+  <div class="sidebar-section">
+    <div class="sidebar-title">Guias</div>
+    <a href="../guides/workflow.html" class="sidebar-link"><span class="dot dot-blue"></span> Flujo de Trabajo</a>
+    <a href="../guides/relationships.html" class="sidebar-link"><span class="dot dot-blue"></span> Relacion entre Componentes</a>
+    <a href="../guides/troubleshooting.html" class="sidebar-link"><span class="dot dot-red"></span> Solucion de Problemas</a>
+  </div>
+</aside>
+
+<main class="main">
+
+  <span class="component-badge badge-preparation">Preparacion</span>
+  <h1>MRPesoTexturas</h1>
+  <p class="page-subtitle">Analiza el uso de VRAM de las texturas del avatar y permite optimizar resoluciones</p>
+
+  <!-- Descripcion -->
+  <h2>Descripcion</h2>
+  <p>
+    <strong>MRPesoTexturas</strong> analiza todas las texturas de tu avatar y ropa para estimar el uso de VRAM. Agrupa las texturas por origen &mdash; cuerpo, cada pieza de ropa, materiales alternativos y pelucas &mdash; calcula el peso en MB de cada grupo, y permite reducir resoluciones para optimizar el rendimiento.
+  </p>
+  <p>
+    La VRAM (memoria de la tarjeta grafica) es un recurso limitado. Cada textura que usa tu avatar ocupa espacio en la VRAM de todos los jugadores que te ven. Texturas de alta resolucion (4K) pueden consumir decenas de MB cada una, y un avatar con mucha ropa puede facilmente superar los 200 MB solo en texturas.
+  </p>
+  <p>
+    MRPesoTexturas te da visibilidad completa sobre cuanto pesa cada prenda, que texturas son las mas pesadas, y cuanto podrias ahorrar reduciendo resoluciones. Tambien te alerta sobre problemas como la falta de Mip Streaming, que es obligatorio en VRChat.
+  </p>
+
+  <!-- Interfaz del Inspector -->
+  <h2>Interfaz del Inspector</h2>
+
+  <div class="screenshot-area">
+    <div class="placeholder-icon">&#128247;</div>
+    <p>Captura del inspector de MRPesoTexturas (proximamente)</p>
+  </div>
+
+  <div class="annotation-list">
+    <span class="annotation-number">1</span>
+    <span class="annotation-text">Campo Avatar</span>
+    <span class="annotation-number">2</span>
+    <span class="annotation-text">Opciones de escaneo</span>
+    <span class="annotation-number">3</span>
+    <span class="annotation-text">Boton Escanear</span>
+    <span class="annotation-number">4</span>
+    <span class="annotation-text">Resumen de peso total</span>
+    <span class="annotation-number">5</span>
+    <span class="annotation-text">Lista de grupos de texturas</span>
+    <span class="annotation-number">6</span>
+    <span class="annotation-text">Peso actual vs alternativo</span>
+    <span class="annotation-number">7</span>
+    <span class="annotation-text">Boton Reducir Resoluciones</span>
+    <span class="annotation-number">8</span>
+    <span class="annotation-text">Seccion de otros assets</span>
+  </div>
+
+  <!-- Opciones de Escaneo -->
+  <h2>Opciones de Escaneo</h2>
+
+  <div class="table-wrapper">
+    <table>
+      <thead>
+        <tr>
+          <th>Opcion</th>
+          <th>Descripcion</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><code>Incluir Avatar Base</code></td>
+          <td>Escanea las texturas del cuerpo y cabeza del avatar. Activado por defecto.</td>
+        </tr>
+        <tr>
+          <td><code>Incluir Piezas</code></td>
+          <td>Escanea las texturas de todas las piezas de ropa detectadas. Activado por defecto.</td>
+        </tr>
+        <tr>
+          <td><code>Incluir Materiales Alternativos</code></td>
+          <td>Escanea las texturas de los materiales alternativos configurados en el sistema de menu (los que se intercambian via slider radial). Activado por defecto.</td>
+        </tr>
+        <tr>
+          <td><code>Incluir Pelucas</code></td>
+          <td>Escanea las texturas de las pelucas detectadas de forma separada al resto de la ropa. Activado por defecto.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- Resumen de Peso -->
+  <h2>Resumen de Peso</h2>
+  <p>
+    Despues de escanear, el inspector muestra un resumen con las metricas principales:
+  </p>
+  <ul>
+    <li><strong>Total de texturas</strong> &mdash; Cantidad total de texturas unicas encontradas en el avatar y sus prendas</li>
+    <li><strong>Peso actual (MB)</strong> &mdash; Peso estimado en VRAM de todas las texturas activas (las que se cargan cuando el avatar esta visible)</li>
+    <li><strong>Peso alternativo (MB)</strong> &mdash; Peso adicional de las texturas de materiales alternativos (se cargan en VRAM cuando el usuario cambia materiales via menu)</li>
+    <li><strong>Ahorro potencial</strong> &mdash; Cuanto se podria reducir el peso aplicando step-down de resoluciones a los grupos seleccionados</li>
+  </ul>
+
+  <div class="info-box info">
+    <span class="icon">&#9432;</span>
+    <span>El peso mostrado es una <strong>estimacion</strong> basada en la resolucion y formato de cada textura. El peso real en VRAM puede variar ligeramente segun la compresion aplicada por Unity y la GPU del usuario.</span>
+  </div>
+
+  <!-- Grupos de Texturas -->
+  <h2>Grupos de Texturas</h2>
+  <p>
+    Los resultados se organizan en grupos, cada uno representando un origen de texturas:
+  </p>
+  <ul>
+    <li><strong>Nombre del grupo</strong> &mdash; Identifica el origen (ej: "Avatar Base", "Jeans_Red", "Peluca_Twin")</li>
+    <li><strong>Peso actual</strong> &mdash; Peso total del grupo con el conteo de texturas (ej: <code>12.5 MB (8 texturas)</code>)</li>
+    <li><strong>Peso alternativo</strong> &mdash; Si el grupo tiene materiales alternativos, muestra el peso adicional de esas texturas</li>
+    <li><strong>Checkbox de seleccion</strong> &mdash; Permite habilitar o deshabilitar el grupo para la reduccion de resoluciones</li>
+    <li><strong>Lista expandible</strong> &mdash; Haz clic en el grupo para ver el detalle de cada textura individual</li>
+  </ul>
+
+  <!-- Texturas Individuales -->
+  <h2>Texturas Individuales</h2>
+  <p>
+    Dentro de cada grupo, al expandir la lista se muestran las texturas individuales con sus detalles:
+  </p>
+
+  <div class="table-wrapper">
+    <table>
+      <thead>
+        <tr>
+          <th>Campo</th>
+          <th>Descripcion</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Nombre</strong></td>
+          <td>Nombre de la textura. Se puede hacer clic para seleccionarla en el Project de Unity y verla en el inspector.</td>
+        </tr>
+        <tr>
+          <td><strong>Resolucion</strong></td>
+          <td>Dimensiones de la textura en pixeles (ej: <code>2048x2048</code>, <code>4096x4096</code>).</td>
+        </tr>
+        <tr>
+          <td><strong>Formato</strong></td>
+          <td>Formato de compresion de la textura (ej: <code>BC7</code>, <code>DXT1</code>, <code>RGBA32</code>). Formatos comprimidos como BC7 usan menos VRAM.</td>
+        </tr>
+        <tr>
+          <td><strong>Peso estimado</strong></td>
+          <td>Peso individual de la textura en MB, calculado a partir de su resolucion y formato.</td>
+        </tr>
+        <tr>
+          <td><strong>Mip Streaming</strong></td>
+          <td>Icono que indica si la textura tiene Streaming Mip Maps habilitado. Requerido por VRChat para todas las texturas con mipmaps.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- Reduccion de Resoluciones -->
+  <h2>Reduccion de Resoluciones</h2>
+  <p>
+    El boton <span class="btn-ref btn-green">Reducir Resoluciones</span> aplica un step-down de resolucion a todos los grupos seleccionados con el checkbox. Cada textura baja un nivel:
+  </p>
+  <ul>
+    <li><strong>4096x4096</strong> (4K) se reduce a <strong>2048x2048</strong> (2K)</li>
+    <li><strong>2048x2048</strong> (2K) se reduce a <strong>1024x1024</strong> (1K)</li>
+    <li><strong>1024x1024</strong> (1K) se reduce a <strong>512x512</strong></li>
+  </ul>
+  <p>
+    Antes de aplicar, se muestra una calculadora de ahorro que compara el peso actual con el peso proyectado despues de la reduccion, para que puedas evaluar si el ahorro vale la pena.
+  </p>
+
+  <div class="info-box tip">
+    <span class="icon">&#9432;</span>
+    <span>La mayoria de las prendas de ropa para VRChat no necesitan texturas de 4K. Reducir a 2K suele ser imperceptible visualmente y puede ahorrar decenas de MB de VRAM.</span>
+  </div>
+
+  <!-- Mip Streaming -->
+  <h2>Mip Streaming</h2>
+
+  <div class="info-box danger">
+    <span class="icon">&#9888;</span>
+    <span><strong>VRChat requiere Mip Streaming habilitado</strong> para todas las texturas con mipmaps. Sin esto, la subida del avatar fallara. Para habilitarlo: selecciona la textura en Unity &gt; Inspector &gt; habilita <code>Streaming Mip Maps</code> &gt; Apply.</span>
+  </div>
+
+  <p>
+    Mip Streaming permite a VRChat cargar solo los niveles de mipmap necesarios segun la distancia de la camara, reduciendo significativamente el uso de VRAM en tiempo real. Es un requisito obligatorio &mdash; VRChat rechazara la subida del avatar si alguna textura con mipmaps no lo tiene habilitado.
+  </p>
+  <p>
+    MRPesoTexturas detecta automaticamente que texturas no tienen Mip Streaming y las marca con un icono de advertencia. Puedes hacer clic en el nombre de la textura para ir directamente a ella en el inspector de Unity y habilitarlo.
+  </p>
+
+  <!-- Otros Assets -->
+  <h2>Otros Assets</h2>
+  <p>
+    La seccion inferior del inspector muestra el peso de otros tipos de assets que componen el avatar, ademas de las texturas:
+  </p>
+  <ul>
+    <li><strong>Meshes</strong> &mdash; Peso de los modelos 3D (vertices, triangulos, UV maps)</li>
+    <li><strong>Blend Shapes</strong> &mdash; Peso de los blendshapes (morph targets) de los meshes</li>
+    <li><strong>Animaciones</strong> &mdash; Peso de los archivos de animacion incluidos</li>
+    <li><strong>Materiales</strong> &mdash; Peso de los archivos de material</li>
+    <li><strong>Audio</strong> &mdash; Peso de archivos de audio si el avatar incluye alguno</li>
+  </ul>
+  <p>
+    Al final se muestra el <strong>tamano total estimado del bundle</strong>, que es el peso combinado que se sube a VRChat.
+  </p>
+
+  <div class="info-box warning">
+    <span class="icon">&#9888;</span>
+    <span>VRChat tiene un <strong>limite de 500 MB</strong> para la subida de avatares. Si el tamano total del bundle supera este limite, se muestra una advertencia. Considera reducir resoluciones de texturas o eliminar prendas que no uses.</span>
+  </div>
+
+  <!-- Page Nav -->
+  <div class="page-nav">
+    <a href="./mr-analisis-colision.html" class="prev">
+      <div class="nav-label">Anterior</div>
+      <div class="nav-title">MRAnalisisColision</div>
+    </a>
+    <a href="./mr-menu-control.html" class="next">
+      <div class="nav-label">Siguiente</div>
+      <div class="nav-title">MRMenuControl</div>
+    </a>
+  </div>
+
+  <footer class="footer">
+    <span>Menu Radial &copy; 2024-2026 Bender_Dios</span>
+    <a href="https://github.com/emerytheec/MenuRadial">GitHub</a>
+  </footer>
+</main>
+
+<script src="../assets/js/main.js"></script>
+</body>
+</html>

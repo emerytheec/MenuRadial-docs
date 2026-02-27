@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MRIluminacionRadial - Menu Radial Docs</title>
+  <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+
+<header class="header">
+  <a href="../index.html" class="header-logo"><span>Menu Radial</span></a>
+  <span class="header-version">v0.9.64</span>
+  <nav class="header-nav">
+    <a href="https://github.com/emerytheec/MenuRadial">GitHub</a>
+    <a href="https://emerytheec.github.io/vpm-listing/">VPM</a>
+  </nav>
+  <button class="menu-toggle">&#9776;</button>
+</header>
+
+<div class="sidebar-overlay"></div>
+
+<aside class="sidebar">
+  <div class="sidebar-section">
+    <div class="sidebar-title">Inicio</div>
+    <a href="../index.html" class="sidebar-link"><span class="dot dot-cyan"></span> Introduccion</a>
+    <a href="../getting-started.html" class="sidebar-link"><span class="dot dot-green"></span> Primeros Pasos</a>
+  </div>
+  <div class="sidebar-section">
+    <div class="sidebar-title">Orquestador</div>
+    <a href="./mr-menu-radial.html" class="sidebar-link"><span class="dot dot-cyan"></span> MRMenuRadial</a>
+  </div>
+  <div class="sidebar-section">
+    <div class="sidebar-title">Preparacion del Avatar</div>
+    <a href="./mr-coser-ropa.html" class="sidebar-link"><span class="dot dot-green"></span> MRCoserRopa</a>
+    <a href="./mr-organiza-pb.html" class="sidebar-link"><span class="dot dot-green"></span> MROrganizaPB</a>
+    <a href="./mr-ajustar-bounds.html" class="sidebar-link"><span class="dot dot-green"></span> MRAjustarBounds</a>
+    <a href="./mr-analisis-colision.html" class="sidebar-link"><span class="dot dot-yellow"></span> MRAnalisisColision</a>
+    <a href="./mr-peso-texturas.html" class="sidebar-link"><span class="dot dot-yellow"></span> MRPesoTexturas</a>
+  </div>
+  <div class="sidebar-section">
+    <div class="sidebar-title">Sistema de Menu</div>
+    <a href="./mr-menu-control.html" class="sidebar-link"><span class="dot dot-purple"></span> MRMenuControl</a>
+    <a href="./mr-unificar-objetos.html" class="sidebar-link"><span class="dot dot-purple"></span> MRUnificarObjetos</a>
+    <a href="./mr-agrupar-objetos.html" class="sidebar-link"><span class="dot dot-purple"></span> MRAgruparObjetos</a>
+    <a href="./mr-unificar-materiales.html" class="sidebar-link"><span class="dot dot-magenta"></span> MRUnificarMateriales</a>
+    <a href="./mr-agrupar-materiales.html" class="sidebar-link"><span class="dot dot-magenta"></span> MRAgruparMateriales</a>
+    <a href="./mr-iluminacion-radial.html" class="sidebar-link active"><span class="dot dot-orange"></span> MRIluminacionRadial</a>
+  </div>
+  <div class="sidebar-section">
+    <div class="sidebar-title">Guias</div>
+    <a href="../guides/workflow.html" class="sidebar-link"><span class="dot dot-blue"></span> Flujo de Trabajo</a>
+    <a href="../guides/relationships.html" class="sidebar-link"><span class="dot dot-blue"></span> Relacion entre Componentes</a>
+    <a href="../guides/troubleshooting.html" class="sidebar-link"><span class="dot dot-red"></span> Solucion de Problemas</a>
+  </div>
+</aside>
+
+<main class="main">
+
+  <span class="component-badge badge-menu">Sistema de Menu</span>
+  <h1>MRIluminacionRadial</h1>
+  <p class="page-subtitle">Controla la iluminacion de materiales lilToon mediante un slider radial en VRChat</p>
+
+  <!-- Descripcion -->
+  <h2>Descripcion</h2>
+  <p>
+    <strong>MRIluminacionRadial</strong> controla la iluminacion de materiales lilToon mediante una animacion radial. Genera una animacion <strong>Linear</strong> (255 frames) que permite transicionar suavemente entre iluminacion normal y modo <strong>"unlit"</strong> (sin sombras) usando un slider en VRChat.
+  </p>
+  <p>
+    Al mover el slider de 0% a 100%, el avatar pasa gradualmente de una iluminacion realista con sombras definidas a una apariencia completamente plana sin ninguna sombra. Esto es util para mundos con iluminacion problematica o para conseguir un estilo visual mas "anime".
+  </p>
+
+  <!-- Interfaz del Inspector -->
+  <h2>Interfaz del Inspector</h2>
+
+  <div class="screenshot-area">
+    <div class="placeholder-icon">&#128247;</div>
+    <p>Captura del inspector de MRIluminacionRadial (proximamente)</p>
+  </div>
+
+  <div class="annotation-list">
+    <span class="annotation-number">1</span>
+    <span class="annotation-text"><strong>Root Object</strong> &mdash; GameObject raiz desde donde se buscan materiales lilToon.</span>
+    <span class="annotation-number">2</span>
+    <span class="annotation-text"><strong>Boton Buscar Materiales</strong> &mdash; Escanea el Root Object y detecta todos los materiales con shader lilToon.</span>
+    <span class="annotation-number">3</span>
+    <span class="annotation-text"><strong>Slider As Unlit</strong> &mdash; Controla que tan "sin iluminacion" se ve el avatar (0 = normal, 1 = completamente unlit).</span>
+    <span class="annotation-number">4</span>
+    <span class="annotation-text"><strong>Slider Light Max Limit</strong> &mdash; Limite maximo de brillo de la luz recibida.</span>
+    <span class="annotation-number">5</span>
+    <span class="annotation-text"><strong>Slider Shadow Border</strong> &mdash; Dureza del borde de las sombras.</span>
+    <span class="annotation-number">6</span>
+    <span class="annotation-text"><strong>Slider Shadow Strength</strong> &mdash; Intensidad de las sombras.</span>
+    <span class="annotation-number">7</span>
+    <span class="annotation-text"><strong>Nombre de animacion</strong> &mdash; Nombre del archivo de animacion generado.</span>
+    <span class="annotation-number">8</span>
+    <span class="annotation-text"><strong>Navegacion de frame</strong> &mdash; Botones Previous/Next y slider para hacer preview de los frames 0-255.</span>
+  </div>
+
+  <!-- Requisitos -->
+  <h2>Requisitos</h2>
+  <ul>
+    <li>Materiales con shader <strong>lilToon</strong> instalado en el proyecto.</li>
+    <li>Si no tienes lilToon, este componente <strong>no tendra efecto</strong>. Los materiales con otros shaders seran ignorados durante la busqueda.</li>
+  </ul>
+
+  <!-- Configuracion -->
+  <h2>Configuracion</h2>
+
+  <div class="table-wrapper">
+    <table>
+      <thead>
+        <tr>
+          <th>Propiedad</th>
+          <th>Tipo</th>
+          <th>Descripcion</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><code>Root Object</code></td>
+          <td>GameObject</td>
+          <td>GameObject raiz desde donde buscar materiales lilToon. Normalmente es la raiz del avatar o una prenda especifica.</td>
+        </tr>
+        <tr>
+          <td><code>Nombre de Animacion</code></td>
+          <td>String</td>
+          <td>Nombre del archivo de animacion generado. Se usa tambien como nombre del parametro en VRChat y como etiqueta del control en el menu radial.</td>
+        </tr>
+        <tr>
+          <td><code>Auto Update Paths</code></td>
+          <td>Bool</td>
+          <td>Actualiza las rutas de los renderers automaticamente si se mueven en la jerarquia.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- Propiedades Animadas -->
+  <h2>Propiedades Animadas</h2>
+  <p>
+    MRIluminacionRadial anima cuatro propiedades del shader lilToon simultaneamente. Cada propiedad tiene un slider en el inspector que define su valor objetivo al 100% del dial:
+  </p>
+
+  <div class="table-wrapper">
+    <table>
+      <thead>
+        <tr>
+          <th>Propiedad</th>
+          <th>Rango</th>
+          <th>Descripcion</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><code>_AsUnlit</code></td>
+          <td>0 &ndash; 1</td>
+          <td>Que tan "sin iluminacion" se ve el material. <strong>0</strong> = iluminacion normal, <strong>1</strong> = completamente unlit (sin respuesta a luces).</td>
+        </tr>
+        <tr>
+          <td><code>_LightMaxLimit</code></td>
+          <td>0 &ndash; 1</td>
+          <td>Limite maximo de brillo de la luz recibida. <strong>0</strong> = sin limite (puede sobreexponerse), <strong>1</strong> = brillo maximo clampeado.</td>
+        </tr>
+        <tr>
+          <td><code>_ShadowBorder</code></td>
+          <td>0 &ndash; 1</td>
+          <td>Dureza del borde de las sombras. <strong>0</strong> = bordes suaves y difusos, <strong>1</strong> = bordes duros y definidos.</td>
+        </tr>
+        <tr>
+          <td><code>_ShadowStrength</code></td>
+          <td>0 &ndash; 1</td>
+          <td>Intensidad de las sombras. <strong>0</strong> = sin sombras visibles, <strong>1</strong> = sombras a maxima intensidad.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- Transicion de Iluminacion -->
+  <h2>Transicion de Iluminacion</h2>
+  <p>
+    Al mover el slider en VRChat, las cuatro propiedades transicionan simultaneamente. Esta tabla muestra los valores tipicos en tres posiciones del dial:
+  </p>
+
+  <div class="table-wrapper">
+    <table>
+      <thead>
+        <tr>
+          <th>Posicion</th>
+          <th>As Unlit</th>
+          <th>Light Max</th>
+          <th>Shadow Border</th>
+          <th>Shadow Strength</th>
+          <th>Efecto Visual</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>0%</strong></td>
+          <td>0</td>
+          <td>0.15</td>
+          <td>1</td>
+          <td>1</td>
+          <td>Iluminacion normal con sombras definidas</td>
+        </tr>
+        <tr>
+          <td><strong>50%</strong></td>
+          <td>0</td>
+          <td>1</td>
+          <td>0.05</td>
+          <td>0.5</td>
+          <td>Brillo aumentado, sombras suaves</td>
+        </tr>
+        <tr>
+          <td><strong>100%</strong></td>
+          <td>1</td>
+          <td>1</td>
+          <td>0.05</td>
+          <td>0</td>
+          <td>Completamente unlit, sin sombras</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- Botones -->
+  <h2>Botones</h2>
+
+  <div class="table-wrapper">
+    <table>
+      <thead>
+        <tr>
+          <th>Boton</th>
+          <th>Descripcion</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><span class="btn-ref btn-blue">Buscar Materiales</span></td>
+          <td>Escanea el Root Object y detecta todos los renderers con materiales que usan shader lilToon. Los materiales con otros shaders son ignorados.</td>
+        </tr>
+        <tr>
+          <td><span class="btn-ref btn-green">Aplicar Valores</span></td>
+          <td>Aplica los valores actuales de los cuatro sliders a todos los materiales lilToon detectados. Permite previsualizar el efecto en la escena de Unity.</td>
+        </tr>
+        <tr>
+          <td><span class="btn-ref btn-blue">Previous / Next</span></td>
+          <td>Navega entre los frames 0-255 de la animacion para hacer preview del efecto en cada posicion del slider.</td>
+        </tr>
+        <tr>
+          <td><span class="btn-ref btn-blue">Slider de Frame</span></td>
+          <td>Slider que permite saltar directamente a cualquier frame (0-255) para previsualizar el efecto.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- Shaders Soportados -->
+  <h2>Shaders Soportados</h2>
+
+  <div class="table-wrapper">
+    <table>
+      <thead>
+        <tr>
+          <th>Shader</th>
+          <th>Estado</th>
+          <th>Detalles</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>lilToon</strong></td>
+          <td><span class="btn-ref btn-green">Soporte completo</span></td>
+          <td>Todas las variantes de lilToon son detectadas y las 4 propiedades de iluminacion son animadas correctamente.</td>
+        </tr>
+        <tr>
+          <td><strong>Poiyomi</strong></td>
+          <td><span class="btn-ref btn-yellow">Planeado</span></td>
+          <td>La infraestructura esta preparada (interface + factory), pero la estrategia de Poiyomi aun no esta implementada. Planeado para futuras versiones.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="info-box tip">
+    <span class="icon">&#9432;</span>
+    <span>Este componente <strong>siempre genera animacion Linear</strong> (255 frames). En VRChat aparece como un slider que puedes arrastrar de 0% a 100%. No genera toggles ni botones &mdash; solo un dial continuo para ajustar la iluminacion en tiempo real.</span>
+  </div>
+
+  <!-- Page Nav -->
+  <div class="page-nav">
+    <a href="./mr-agrupar-materiales.html" class="prev">
+      <div class="nav-label">Anterior</div>
+      <div class="nav-title">MRAgruparMateriales</div>
+    </a>
+    <a href="../guides/workflow.html" class="next">
+      <div class="nav-label">Siguiente</div>
+      <div class="nav-title">Flujo de Trabajo</div>
+    </a>
+  </div>
+
+  <footer class="footer">
+    <span>Menu Radial &copy; 2024-2026 Bender_Dios</span>
+    <a href="https://github.com/emerytheec/MenuRadial">GitHub</a>
+  </footer>
+</main>
+
+<script src="../assets/js/main.js"></script>
+</body>
+</html>

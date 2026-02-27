@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MROrganizaPB - Menu Radial Docs</title>
+  <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+
+<header class="header">
+  <a href="../index.html" class="header-logo">
+    <span>Menu Radial</span>
+  </a>
+  <span class="header-version">v0.9.64</span>
+  <nav class="header-nav">
+    <a href="https://github.com/emerytheec/MenuRadial">GitHub</a>
+    <a href="https://emerytheec.github.io/vpm-listing/">VPM</a>
+  </nav>
+  <button class="menu-toggle">&#9776;</button>
+</header>
+
+<div class="sidebar-overlay"></div>
+
+<aside class="sidebar">
+  <div class="sidebar-section">
+    <div class="sidebar-title">Inicio</div>
+    <a href="../index.html" class="sidebar-link"><span class="dot dot-cyan"></span> Introduccion</a>
+    <a href="../getting-started.html" class="sidebar-link"><span class="dot dot-green"></span> Primeros Pasos</a>
+  </div>
+  <div class="sidebar-section">
+    <div class="sidebar-title">Orquestador</div>
+    <a href="./mr-menu-radial.html" class="sidebar-link"><span class="dot dot-cyan"></span> MRMenuRadial</a>
+  </div>
+  <div class="sidebar-section">
+    <div class="sidebar-title">Preparacion del Avatar</div>
+    <a href="./mr-coser-ropa.html" class="sidebar-link"><span class="dot dot-green"></span> MRCoserRopa</a>
+    <a href="./mr-organiza-pb.html" class="sidebar-link active"><span class="dot dot-green"></span> MROrganizaPB</a>
+    <a href="./mr-ajustar-bounds.html" class="sidebar-link"><span class="dot dot-green"></span> MRAjustarBounds</a>
+    <a href="./mr-analisis-colision.html" class="sidebar-link"><span class="dot dot-yellow"></span> MRAnalisisColision</a>
+    <a href="./mr-peso-texturas.html" class="sidebar-link"><span class="dot dot-yellow"></span> MRPesoTexturas</a>
+  </div>
+  <div class="sidebar-section">
+    <div class="sidebar-title">Sistema de Menu</div>
+    <a href="./mr-menu-control.html" class="sidebar-link"><span class="dot dot-purple"></span> MRMenuControl</a>
+    <a href="./mr-unificar-objetos.html" class="sidebar-link"><span class="dot dot-purple"></span> MRUnificarObjetos</a>
+    <a href="./mr-agrupar-objetos.html" class="sidebar-link"><span class="dot dot-purple"></span> MRAgruparObjetos</a>
+    <a href="./mr-unificar-materiales.html" class="sidebar-link"><span class="dot dot-magenta"></span> MRUnificarMateriales</a>
+    <a href="./mr-agrupar-materiales.html" class="sidebar-link"><span class="dot dot-magenta"></span> MRAgruparMateriales</a>
+    <a href="./mr-iluminacion-radial.html" class="sidebar-link"><span class="dot dot-orange"></span> MRIluminacionRadial</a>
+  </div>
+  <div class="sidebar-section">
+    <div class="sidebar-title">Guias</div>
+    <a href="../guides/workflow.html" class="sidebar-link"><span class="dot dot-blue"></span> Flujo de Trabajo</a>
+    <a href="../guides/relationships.html" class="sidebar-link"><span class="dot dot-blue"></span> Relacion entre Componentes</a>
+    <a href="../guides/troubleshooting.html" class="sidebar-link"><span class="dot dot-red"></span> Solucion de Problemas</a>
+  </div>
+</aside>
+
+<main class="main">
+
+  <h1>MROrganizaPB</h1>
+  <p class="page-subtitle">
+    <span class="component-badge badge-preparation">Preparacion</span>
+    &mdash; Reorganiza PhysBones y Colliders en contenedores organizados por prenda
+  </p>
+
+  <!-- Descripcion -->
+  <h2>Descripcion</h2>
+  <p>
+    <strong>MROrganizaPB</strong> reorganiza los componentes <code>VRCPhysBone</code> y <code>VRCPhysBoneCollider</code> de tu avatar, moviendolos desde los huesos del armature a contenedores organizados (<strong>"PhysBones"</strong> y <strong>"Colliders"</strong>). Esto permite activar o desactivar las dinamicas por prenda desde el menu radial, algo que normalmente no es posible cuando los PhysBones estan directamente en los huesos.
+  </p>
+
+  <!-- Interfaz del Inspector -->
+  <h2>Interfaz del Inspector</h2>
+
+  <div class="screenshot-area">
+    <div class="placeholder-icon">&#128247;</div>
+    <p>Captura del inspector de MROrganizaPB</p>
+  </div>
+
+  <div class="annotation-list">
+    <span class="annotation-number">1</span>
+    <span class="annotation-text"><strong>Campo Avatar</strong> &mdash; Referencia al avatar raiz. Se propaga automaticamente desde MRMenuRadial.</span>
+    <span class="annotation-number">2</span>
+    <span class="annotation-text"><strong>Boton Escanear</strong> &mdash; Detecta todos los VRCPhysBone y VRCPhysBoneCollider del avatar y sus prendas.</span>
+    <span class="annotation-number">3</span>
+    <span class="annotation-text"><strong>Lista de componentes</strong> &mdash; Muestra los PhysBones y Colliders agrupados por contexto (avatar, cada prenda de ropa).</span>
+    <span class="annotation-number">4</span>
+    <span class="annotation-text"><strong>Checkboxes de seleccion</strong> &mdash; Permiten seleccionar que grupos organizar.</span>
+    <span class="annotation-number">5</span>
+    <span class="annotation-text"><strong>Boton Organizar</strong> &mdash; Mueve los componentes seleccionados a contenedores. Pide confirmacion.</span>
+    <span class="annotation-number">6</span>
+    <span class="annotation-text"><strong>Boton Revertir</strong> &mdash; Devuelve los componentes organizados a sus posiciones originales en el armature.</span>
+    <span class="annotation-number">7</span>
+    <span class="annotation-text"><strong>Indicador de estado</strong> &mdash; Muestra si el grupo ya esta organizado (verde), pendiente (azul) o no escaneado (gris).</span>
+  </div>
+
+  <!-- Problema que Resuelve -->
+  <h2>Problema que Resuelve</h2>
+  <p>
+    Los componentes <code>VRCPhysBone</code> normalmente estan "pegados" directamente a los huesos del armature (por ejemplo, en <code>Hips/Hair_Root</code>). En esta posicion, no puedes desactivarlos independientemente por prenda &mdash; si desactivas el hueso, afectas a todo lo que depende de el.
+  </p>
+  <p>
+    <strong>MROrganizaPB</strong> resuelve esto moviendo cada PhysBone a un contenedor separado. El componente sigue referenciando el mismo hueso raiz (<code>Root Transform</code>), pero ahora vive en un GameObject independiente que puedes activar o desactivar sin afectar al armature. Esto es lo que permite que <a href="./mr-agrupar-objetos.html">MRAgruparObjetos</a> (frames) controle las dinamicas por prenda.
+  </p>
+
+  <h3>Antes de organizar</h3>
+  <div class="hierarchy">
+Avatar/<br>
+&nbsp;&nbsp;<span class="h-label">Armature/</span><br>
+&nbsp;&nbsp;&nbsp;&nbsp;Hips/<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Hair_Root/ &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="h-component">[VRCPhysBone]</span> <span class="h-label">&larr; pegado al hueso</span><br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Skirt_Root/ &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="h-component">[VRCPhysBone]</span> <span class="h-label">&larr; pegado al hueso</span><br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Head/<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;HeadCollider/ &nbsp;<span class="h-component">[VRCPhysBoneCollider]</span>
+  </div>
+
+  <h3>Despues de organizar</h3>
+  <div class="hierarchy">
+Avatar/<br>
+&nbsp;&nbsp;<span class="h-label">Armature/</span><br>
+&nbsp;&nbsp;&nbsp;&nbsp;Hips/<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Hair_Root/ &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="h-label">(sin VRCPhysBone)</span><br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Skirt_Root/ &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="h-label">(sin VRCPhysBone)</span><br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Head/<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;HeadCollider/ &nbsp;<span class="h-label">(sin VRCPhysBoneCollider)</span><br>
+&nbsp;&nbsp;<strong>PhysBones/</strong><br>
+&nbsp;&nbsp;&nbsp;&nbsp;PB_Hair/ &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="h-component">[VRCPhysBone]</span> <span class="h-label">&larr; Root Transform = Hair_Root</span><br>
+&nbsp;&nbsp;&nbsp;&nbsp;PB_Skirt/ &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="h-component">[VRCPhysBone]</span> <span class="h-label">&larr; Root Transform = Skirt_Root</span><br>
+&nbsp;&nbsp;<strong>Colliders/</strong><br>
+&nbsp;&nbsp;&nbsp;&nbsp;Col_Head/ &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="h-component">[VRCPhysBoneCollider]</span>
+  </div>
+
+  <p>
+    El PhysBone sigue funcionando exactamente igual porque su <code>Root Transform</code> apunta al mismo hueso. La diferencia es que ahora vive en un contenedor que se puede referenciar desde un frame del menu radial.
+  </p>
+
+  <!-- Configuracion -->
+  <h2>Configuracion</h2>
+
+  <div class="table-wrapper">
+    <table>
+      <thead>
+        <tr>
+          <th>Propiedad</th>
+          <th>Tipo</th>
+          <th>Descripcion</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><code>Avatar</code></td>
+          <td>GameObject</td>
+          <td>Raiz del avatar. Se propaga automaticamente desde <a href="./mr-menu-radial.html">MRMenuRadial</a>.</td>
+        </tr>
+        <tr>
+          <td><code>Auto escanear al cambiar avatar</code></td>
+          <td>Bool</td>
+          <td>Si esta activado, re-escanea automaticamente cuando se asigna un nuevo avatar. Activado por defecto.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- Botones de Accion -->
+  <h2>Botones de Accion</h2>
+
+  <div class="table-wrapper">
+    <table>
+      <thead>
+        <tr>
+          <th>Boton</th>
+          <th>Descripcion</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><span class="btn-ref btn-blue">Escanear</span></td>
+          <td>Detecta todos los <code>VRCPhysBone</code> y <code>VRCPhysBoneCollider</code> en el avatar y sus prendas. Muestra el conteo de componentes encontrados por grupo.</td>
+        </tr>
+        <tr>
+          <td><span class="btn-ref btn-yellow">Limpiar</span></td>
+          <td>Limpia los resultados del escaneo sin realizar ninguna organizacion. Util para empezar de cero.</td>
+        </tr>
+        <tr>
+          <td><span class="btn-ref btn-green">Organizar</span></td>
+          <td>Mueve los componentes seleccionados a contenedores organizados. Pide confirmacion antes de ejecutar. Crea un punto de <code>Undo</code> para poder deshacer.</td>
+        </tr>
+        <tr>
+          <td><span class="btn-ref btn-red">Revertir</span></td>
+          <td>Devuelve todos los componentes organizados a sus posiciones originales en el armature. Deshace la organizacion completamente.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- Lista de Componentes -->
+  <h2>Lista de Componentes</h2>
+  <p>
+    Despues de escanear, la lista muestra los PhysBones y Colliders encontrados, agrupados por contexto:
+  </p>
+  <ul>
+    <li><strong>Agrupacion por contexto:</strong> Los componentes se agrupan por su origen &mdash; el avatar principal y cada prenda de ropa detectada.</li>
+    <li><strong>Cabecera de grupo:</strong> Muestra el nombre del contexto, el conteo de PhysBones y el conteo de Colliders encontrados.</li>
+    <li><strong>Filas expandibles:</strong> Al expandir un grupo, se muestran los componentes individuales con su tipo (<code>PB</code> para PhysBone, <code>Col</code> para Collider), nombre y hueso raiz.</li>
+    <li><strong>Checkboxes de grupo:</strong> Cada grupo tiene un checkbox que selecciona o deselecciona todos los componentes del grupo a la vez.</li>
+    <li><strong>Etiqueta "OK":</strong> Los grupos que ya fueron organizados muestran una etiqueta verde "OK" en lugar del checkbox.</li>
+  </ul>
+
+  <!-- Estados -->
+  <h2>Estados</h2>
+
+  <div class="table-wrapper">
+    <table>
+      <thead>
+        <tr>
+          <th>Estado</th>
+          <th>Color</th>
+          <th>Descripcion</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>No escaneado</strong></td>
+          <td>Gris</td>
+          <td>Estado inicial. Necesitas presionar <strong>Escanear</strong> para detectar los componentes del avatar.</td>
+        </tr>
+        <tr>
+          <td><strong>Escaneado</strong></td>
+          <td>Azul</td>
+          <td>El escaneo detecto componentes. Puedes revisar la lista y presionar <strong>Organizar</strong> cuando estes listo.</td>
+        </tr>
+        <tr>
+          <td><strong>Organizado</strong></td>
+          <td>Verde</td>
+          <td>Los componentes fueron movidos a contenedores exitosamente. Cada grupo muestra "OK".</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- Estructura Resultante -->
+  <h2>Estructura Resultante</h2>
+  <p>
+    Despues de organizar, la jerarquia del avatar incluye contenedores separados para los PhysBones y Colliders del avatar y de cada prenda:
+  </p>
+
+  <div class="hierarchy">
+Avatar/<br>
+&nbsp;&nbsp;<span class="h-label">Armature/</span><br>
+&nbsp;&nbsp;&nbsp;&nbsp;Hips/<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Hair_Root/ &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="h-label">(sin VRCPhysBone)</span><br>
+&nbsp;&nbsp;<strong>PhysBones/</strong> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="h-label">&larr; contenedor del avatar</span><br>
+&nbsp;&nbsp;&nbsp;&nbsp;PB_Hair/ &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="h-component">[VRCPhysBone]</span><br>
+&nbsp;&nbsp;<strong>Colliders/</strong> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="h-label">&larr; contenedor del avatar</span><br>
+&nbsp;&nbsp;&nbsp;&nbsp;Col_Head/ &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="h-component">[VRCPhysBoneCollider]</span><br>
+&nbsp;&nbsp;Ropa/<br>
+&nbsp;&nbsp;&nbsp;&nbsp;<strong>PhysBones/</strong> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="h-label">&larr; contenedor de la prenda</span><br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;PB_Skirt/ &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="h-component">[VRCPhysBone]</span><br>
+&nbsp;&nbsp;&nbsp;&nbsp;<strong>Colliders/</strong> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="h-label">&larr; contenedor de la prenda</span><br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Col_Skirt/ &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="h-component">[VRCPhysBoneCollider]</span>
+  </div>
+
+  <!-- Auto-vinculacion a Frames -->
+  <h2>Auto-vinculacion a Frames</h2>
+
+  <div class="info-box tip">
+    <span class="icon">&#9432;</span>
+    <span>Despues de organizar, MROrganizaPB intenta vincular automaticamente cada contenedor de PhysBones al <a href="./mr-agrupar-objetos.html">MRAgruparObjetos</a> (frame) correspondiente. Esto significa que al activar o desactivar una prenda desde el menu radial, sus dinamicas tambien se activan o desactivan automaticamente.</span>
+  </div>
+
+  <p>
+    La vinculacion automatica funciona buscando el frame que controla la misma prenda donde se encontraron los PhysBones. Si el frame existe, el contenedor de PhysBones se agrega como una referencia adicional dentro de ese frame.
+  </p>
+
+  <!-- Page Nav -->
+  <div class="page-nav">
+    <a href="./mr-coser-ropa.html" class="prev">
+      <div class="nav-label">Anterior</div>
+      <div class="nav-title">MRCoserRopa</div>
+    </a>
+    <a href="./mr-ajustar-bounds.html" class="next">
+      <div class="nav-label">Siguiente</div>
+      <div class="nav-title">MRAjustarBounds</div>
+    </a>
+  </div>
+
+  <footer class="footer">
+    <span>Menu Radial &copy; 2024-2026 Bender_Dios</span>
+    <a href="https://github.com/emerytheec/MenuRadial">GitHub</a>
+  </footer>
+</main>
+
+<script src="../assets/js/main.js"></script>
+</body>
+</html>

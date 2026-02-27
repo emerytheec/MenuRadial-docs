@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MRMenuControl - Menu Radial Docs</title>
+  <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+
+<header class="header">
+  <a href="../index.html" class="header-logo"><span>Menu Radial</span></a>
+  <span class="header-version">v0.9.64</span>
+  <nav class="header-nav">
+    <a href="https://github.com/emerytheec/MenuRadial">GitHub</a>
+    <a href="https://emerytheec.github.io/vpm-listing/">VPM</a>
+  </nav>
+  <button class="menu-toggle">&#9776;</button>
+</header>
+
+<div class="sidebar-overlay"></div>
+
+<aside class="sidebar">
+  <div class="sidebar-section">
+    <div class="sidebar-title">Inicio</div>
+    <a href="../index.html" class="sidebar-link"><span class="dot dot-cyan"></span> Introduccion</a>
+    <a href="../getting-started.html" class="sidebar-link"><span class="dot dot-green"></span> Primeros Pasos</a>
+  </div>
+  <div class="sidebar-section">
+    <div class="sidebar-title">Orquestador</div>
+    <a href="./mr-menu-radial.html" class="sidebar-link"><span class="dot dot-cyan"></span> MRMenuRadial</a>
+  </div>
+  <div class="sidebar-section">
+    <div class="sidebar-title">Preparacion del Avatar</div>
+    <a href="./mr-coser-ropa.html" class="sidebar-link"><span class="dot dot-green"></span> MRCoserRopa</a>
+    <a href="./mr-organiza-pb.html" class="sidebar-link"><span class="dot dot-green"></span> MROrganizaPB</a>
+    <a href="./mr-ajustar-bounds.html" class="sidebar-link"><span class="dot dot-green"></span> MRAjustarBounds</a>
+    <a href="./mr-analisis-colision.html" class="sidebar-link"><span class="dot dot-yellow"></span> MRAnalisisColision</a>
+    <a href="./mr-peso-texturas.html" class="sidebar-link"><span class="dot dot-yellow"></span> MRPesoTexturas</a>
+  </div>
+  <div class="sidebar-section">
+    <div class="sidebar-title">Sistema de Menu</div>
+    <a href="./mr-menu-control.html" class="sidebar-link"><span class="dot dot-purple"></span> MRMenuControl</a>
+    <a href="./mr-unificar-objetos.html" class="sidebar-link"><span class="dot dot-purple"></span> MRUnificarObjetos</a>
+    <a href="./mr-agrupar-objetos.html" class="sidebar-link"><span class="dot dot-purple"></span> MRAgruparObjetos</a>
+    <a href="./mr-unificar-materiales.html" class="sidebar-link"><span class="dot dot-magenta"></span> MRUnificarMateriales</a>
+    <a href="./mr-agrupar-materiales.html" class="sidebar-link"><span class="dot dot-magenta"></span> MRAgruparMateriales</a>
+    <a href="./mr-iluminacion-radial.html" class="sidebar-link"><span class="dot dot-orange"></span> MRIluminacionRadial</a>
+  </div>
+  <div class="sidebar-section">
+    <div class="sidebar-title">Guias</div>
+    <a href="../guides/workflow.html" class="sidebar-link"><span class="dot dot-blue"></span> Flujo de Trabajo</a>
+    <a href="../guides/relationships.html" class="sidebar-link"><span class="dot dot-blue"></span> Relacion entre Componentes</a>
+    <a href="../guides/troubleshooting.html" class="sidebar-link"><span class="dot dot-red"></span> Solucion de Problemas</a>
+  </div>
+</aside>
+
+<main class="main">
+
+  <span class="component-badge badge-menu">Sistema de Menu</span>
+  <h1>MRMenuControl</h1>
+  <p class="page-subtitle">Orquesta la generacion de archivos VRChat y gestiona los slots del menu radial</p>
+
+  <!-- Descripcion -->
+  <h2>Descripcion</h2>
+  <p>
+    <strong>MRMenuControl</strong> es el componente que orquesta la generacion de archivos VRChat. Muestra un menu radial visual en el inspector donde puedes gestionar hasta 8 slots. Cada slot puede contener uno de los siguientes componentes:
+  </p>
+  <ul>
+    <li><a href="./mr-unificar-objetos.html"><strong>MRUnificarObjetos</strong></a> &mdash; radial para togglear objetos y outfits</li>
+    <li><a href="./mr-unificar-materiales.html"><strong>MRUnificarMateriales</strong></a> &mdash; slider para intercambiar materiales</li>
+    <li><a href="./mr-iluminacion-radial.html"><strong>MRIluminacionRadial</strong></a> &mdash; control de iluminacion lilToon</li>
+    <li><strong>Sub-Menu</strong> (otro MRMenuControl) &mdash; menu anidado para organizar mas controles</li>
+  </ul>
+  <p>
+    A partir de los componentes asignados a sus slots, MRMenuControl genera las animaciones (<code>.anim</code>), el AnimatorController FX, los VRCExpressionParameters y los VRCExpressionsMenu necesarios para que todo funcione en VRChat.
+  </p>
+
+  <!-- Interfaz del Inspector -->
+  <h2>Interfaz del Inspector</h2>
+
+  <div class="screenshot-area">
+    <div class="placeholder-icon">&#128247;</div>
+    <p>Captura del inspector de MRMenuControl (proximamente)</p>
+  </div>
+
+  <div class="annotation-list">
+    <span class="annotation-number">1</span>
+    <span class="annotation-text">Preview del menu radial (visualizacion circular interactiva)</span>
+    <span class="annotation-number">2</span>
+    <span class="annotation-text">Slots configurados (maximo 8 por menu)</span>
+    <span class="annotation-number">3</span>
+    <span class="annotation-text">Boton crear Unificar Objetos</span>
+    <span class="annotation-number">4</span>
+    <span class="annotation-text">Boton crear Iluminacion</span>
+    <span class="annotation-number">5</span>
+    <span class="annotation-text">Boton crear Unificar Materiales</span>
+    <span class="annotation-number">6</span>
+    <span class="annotation-text">Boton crear Sub-Menu</span>
+    <span class="annotation-number">7</span>
+    <span class="annotation-text">Area de arrastre para componentes existentes</span>
+    <span class="annotation-number">8</span>
+    <span class="annotation-text">Boton Reset Previews</span>
+  </div>
+
+  <!-- Menu Radial Visual -->
+  <h2>Menu Radial Visual</h2>
+  <p>
+    El inspector de MRMenuControl incluye una visualizacion circular interactiva que replica la apariencia del menu radial de VRChat. Este preview te permite:
+  </p>
+  <ul>
+    <li><strong>Ver los slots asignados</strong> &mdash; cada segmento del circulo muestra el nombre e icono del componente asignado a ese slot</li>
+    <li><strong>Previsualizar estados</strong> &mdash; haz clic en un slot para activar el preview de ese estado en el avatar directamente en la escena de Unity</li>
+    <li><strong>Navegar entre menus</strong> &mdash; si tienes submenus, puedes entrar y salir de ellos dentro del mismo preview</li>
+    <li><strong>Boton ROOT</strong> &mdash; salta directamente al menu raiz desde cualquier nivel de profundidad</li>
+    <li><strong>Back to [Padre]</strong> &mdash; cuando estas dentro de un submenu, aparece un boton para regresar al menu padre</li>
+  </ul>
+  <p>
+    El preview es completamente no-destructivo. Activa y desactiva objetos temporalmente para mostrarte como se vera cada estado, pero al deseleccionar el componente o hacer clic en <strong>Reset Previews</strong>, todo vuelve a su estado original.
+  </p>
+
+  <!-- Slots del Menu -->
+  <h2>Slots del Menu</h2>
+  <p>
+    Cada MRMenuControl puede contener hasta <strong>8 slots</strong>, que es el limite de controles por menu que permite VRChat. Cada slot representa un control en el menu radial del avatar.
+  </p>
+  <ul>
+    <li>Cada slot muestra el <strong>nombre</strong> e <strong>icono</strong> del componente asignado</li>
+    <li>Los slots son <strong>reordenables</strong> arrastrandolos dentro de la lista</li>
+    <li>Puedes <strong>eliminar</strong> un slot sin destruir el componente asociado</li>
+    <li>El <strong>tipo de control</strong> en VRChat (Toggle, Radial, SubMenu) se determina automaticamente segun el componente asignado</li>
+  </ul>
+
+  <!-- Crear Componentes -->
+  <h2>Crear Componentes</h2>
+  <p>
+    MRMenuControl ofrece botones de creacion rapida para agregar nuevos componentes como slots del menu:
+  </p>
+
+  <div class="table-wrapper">
+    <table>
+      <thead>
+        <tr>
+          <th>Boton</th>
+          <th>Componente</th>
+          <th>Descripcion</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><span class="btn-ref btn-green">Unificar Objetos</span></td>
+          <td><a href="./mr-unificar-objetos.html">MRUnificarObjetos</a></td>
+          <td>Crea un radial para togglear objetos y outfits. Agrega frames para definir los estados de activacion de cada objeto.</td>
+        </tr>
+        <tr>
+          <td><span class="btn-ref btn-yellow">Iluminacion</span></td>
+          <td><a href="./mr-iluminacion-radial.html">MRIluminacionRadial</a></td>
+          <td>Crea un control de iluminacion para shaders lilToon. Permite ajustar parametros de luz mediante un slider radial en VRChat.</td>
+        </tr>
+        <tr>
+          <td><span class="btn-ref btn-purple">Unificar Materiales</span></td>
+          <td><a href="./mr-unificar-materiales.html">MRUnificarMateriales</a></td>
+          <td>Crea un slider para intercambiar materiales de las prendas del avatar en tiempo real.</td>
+        </tr>
+        <tr>
+          <td><span class="btn-ref btn-blue">Sub-Menu</span></td>
+          <td>MRMenuControl (anidado)</td>
+          <td>Crea un submenu anidado (otro MRMenuControl) que a su vez puede contener hasta 8 slots propios.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- Area de Arrastre -->
+  <h2>Area de Arrastre</h2>
+  <p>
+    Ademas de los botones de creacion, puedes agregar componentes existentes al menu arrastrando desde la jerarquia de Unity. Si tienes un <a href="./mr-unificar-objetos.html">MRUnificarObjetos</a>, <a href="./mr-unificar-materiales.html">MRUnificarMateriales</a> o <a href="./mr-iluminacion-radial.html">MRIluminacionRadial</a> que ya existe en la escena, simplemente arrastarlo al area de drop del inspector para agregarlo como slot.
+  </p>
+  <p>
+    Esto es util cuando reorganizas la estructura del menu o cuando quieres mover componentes entre un menu principal y un submenu.
+  </p>
+
+  <!-- Limites de VRChat -->
+  <h2>Limites de VRChat</h2>
+
+  <div class="info-box info">
+    <span class="icon">&#9432;</span>
+    <span>VRChat permite maximo <strong>8 controles por menu</strong> y <strong>256 bits de parametros</strong> en total. Cada tipo de parametro consume una cantidad diferente de bits: <code>Bool = 1 bit</code>, <code>Float = 8 bits</code>, <code>Int = 8 bits</code>. MRMenuControl valida estos limites antes de generar los archivos.</span>
+  </div>
+
+  <div class="table-wrapper">
+    <table>
+      <thead>
+        <tr>
+          <th>Limite</th>
+          <th>Valor</th>
+          <th>Descripcion</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Controles por menu</td>
+          <td><strong>8</strong></td>
+          <td>Cada menu (incluyendo submenus) puede tener hasta 8 slots. Si necesitas mas, usa submenus para organizar los controles.</td>
+        </tr>
+        <tr>
+          <td>Bits de parametros</td>
+          <td><strong>256</strong></td>
+          <td>Total de bits disponibles para todos los parametros del avatar. Un toggle (Bool) usa 1 bit, un slider (Float) usa 8 bits.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- Conflictos de Nombres -->
+  <h2>Conflictos de Nombres</h2>
+
+  <div class="info-box warning">
+    <span class="icon">&#9888;</span>
+    <span>Si dos o mas slots tienen el mismo nombre, MRMenuControl muestra una advertencia con botones <strong>"Ver Conflictos"</strong> y <strong>"Auto Resolver"</strong>. Los nombres deben ser unicos porque se usan como identificadores de parametros en VRChat. Nombres duplicados causan que los controles del menu interfieran entre si.</span>
+  </div>
+
+  <p>
+    El boton <strong>Auto Resolver</strong> renombra automaticamente los slots en conflicto agregando un sufijo numerico para hacerlos unicos. Tambien puedes resolver los conflictos manualmente editando el nombre de animacion de cada componente involucrado.
+  </p>
+
+  <!-- Submenus -->
+  <h2>Submenus</h2>
+  <p>
+    Un submenu es simplemente otro componente <strong>MRMenuControl</strong> anidado dentro del actual. Esto crea una jerarquia de navegacion en VRChat:
+  </p>
+  <ul>
+    <li>Cada submenu tiene sus propios <strong>8 slots</strong> independientes</li>
+    <li>Puedes anidar submenus dentro de submenus para crear multiples niveles de profundidad</li>
+    <li>En VRChat, el usuario navega entre menus con los botones de avance y retroceso</li>
+    <li>En el inspector de Unity, puedes navegar entre niveles usando los botones <strong>"Back to [nombre del padre]"</strong> y <strong>"ROOT"</strong></li>
+  </ul>
+  <p>
+    Los submenus son utiles cuando tienes muchos controles. Por ejemplo, puedes tener un menu principal con "Outfits", "Pelucas", "Materiales" e "Iluminacion", y dentro de "Outfits" un submenu con los toggles individuales de cada prenda.
+  </p>
+
+  <div class="info-box tip">
+    <span class="icon">&#9432;</span>
+    <span>Los submenus <strong>no consumen bits adicionales de parametros</strong> por si mismos. Solo los controles dentro de ellos (toggles, sliders) consumen bits. Usa submenus libremente para organizar tu menu sin preocuparte por el limite de 256 bits.</span>
+  </div>
+
+  <!-- Page Nav -->
+  <div class="page-nav">
+    <a href="./mr-peso-texturas.html" class="prev">
+      <div class="nav-label">Anterior</div>
+      <div class="nav-title">MRPesoTexturas</div>
+    </a>
+    <a href="./mr-unificar-objetos.html" class="next">
+      <div class="nav-label">Siguiente</div>
+      <div class="nav-title">MRUnificarObjetos</div>
+    </a>
+  </div>
+
+  <footer class="footer">
+    <span>Menu Radial &copy; 2024-2026 Bender_Dios</span>
+    <a href="https://github.com/emerytheec/MenuRadial">GitHub</a>
+  </footer>
+</main>
+
+<script src="../assets/js/main.js"></script>
+</body>
+</html>

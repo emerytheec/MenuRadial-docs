@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Primeros Pasos - Menu Radial Docs</title>
+  <link rel="stylesheet" href="./assets/css/style.css">
+</head>
+<body>
+
+<header class="header">
+  <a href="./index.html" class="header-logo">
+    <span>Menu Radial</span>
+  </a>
+  <span class="header-version">v0.9.64</span>
+  <nav class="header-nav">
+    <a href="https://github.com/emerytheec/MenuRadial">GitHub</a>
+    <a href="https://emerytheec.github.io/vpm-listing/">VPM</a>
+  </nav>
+  <button class="menu-toggle">&#9776;</button>
+</header>
+
+<div class="sidebar-overlay"></div>
+
+<aside class="sidebar">
+  <div class="sidebar-section">
+    <div class="sidebar-title">Inicio</div>
+    <a href="./index.html" class="sidebar-link"><span class="dot dot-cyan"></span> Introduccion</a>
+    <a href="./getting-started.html" class="sidebar-link"><span class="dot dot-green"></span> Primeros Pasos</a>
+  </div>
+  <div class="sidebar-section">
+    <div class="sidebar-title">Orquestador</div>
+    <a href="./components/mr-menu-radial.html" class="sidebar-link"><span class="dot dot-cyan"></span> MRMenuRadial</a>
+  </div>
+  <div class="sidebar-section">
+    <div class="sidebar-title">Preparacion del Avatar</div>
+    <a href="./components/mr-coser-ropa.html" class="sidebar-link"><span class="dot dot-green"></span> MRCoserRopa</a>
+    <a href="./components/mr-organiza-pb.html" class="sidebar-link"><span class="dot dot-green"></span> MROrganizaPB</a>
+    <a href="./components/mr-ajustar-bounds.html" class="sidebar-link"><span class="dot dot-green"></span> MRAjustarBounds</a>
+    <a href="./components/mr-analisis-colision.html" class="sidebar-link"><span class="dot dot-yellow"></span> MRAnalisisColision</a>
+    <a href="./components/mr-peso-texturas.html" class="sidebar-link"><span class="dot dot-yellow"></span> MRPesoTexturas</a>
+  </div>
+  <div class="sidebar-section">
+    <div class="sidebar-title">Sistema de Menu</div>
+    <a href="./components/mr-menu-control.html" class="sidebar-link"><span class="dot dot-purple"></span> MRMenuControl</a>
+    <a href="./components/mr-unificar-objetos.html" class="sidebar-link"><span class="dot dot-purple"></span> MRUnificarObjetos</a>
+    <a href="./components/mr-agrupar-objetos.html" class="sidebar-link"><span class="dot dot-purple"></span> MRAgruparObjetos</a>
+    <a href="./components/mr-unificar-materiales.html" class="sidebar-link"><span class="dot dot-magenta"></span> MRUnificarMateriales</a>
+    <a href="./components/mr-agrupar-materiales.html" class="sidebar-link"><span class="dot dot-magenta"></span> MRAgruparMateriales</a>
+    <a href="./components/mr-iluminacion-radial.html" class="sidebar-link"><span class="dot dot-orange"></span> MRIluminacionRadial</a>
+  </div>
+  <div class="sidebar-section">
+    <div class="sidebar-title">Guias</div>
+    <a href="./guides/workflow.html" class="sidebar-link"><span class="dot dot-blue"></span> Flujo de Trabajo</a>
+    <a href="./guides/relationships.html" class="sidebar-link"><span class="dot dot-blue"></span> Relacion entre Componentes</a>
+    <a href="./guides/troubleshooting.html" class="sidebar-link"><span class="dot dot-red"></span> Solucion de Problemas</a>
+  </div>
+</aside>
+
+<main class="main">
+
+  <h1>Primeros Pasos</h1>
+  <p class="page-subtitle">Instala Menu Radial y crea tu primer menu en minutos</p>
+
+  <!-- Requisitos -->
+  <h2>Requisitos</h2>
+  <ul>
+    <li><strong>Unity 2022.3.22f1</strong> o superior</li>
+    <li><strong>VRChat SDK3 Avatars</strong> 3.5.0 o superior</li>
+    <li><strong>NDMF</strong> (Non-Destructive Modular Framework) 1.4.0 o superior</li>
+    <li>Un avatar con el componente <code>VRCAvatarDescriptor</code> configurado</li>
+    <li>(Opcional) Shader <strong>lilToon</strong> si deseas usar el control de iluminacion</li>
+  </ul>
+
+  <!-- Instalacion -->
+  <h2>Instalacion</h2>
+
+  <h3>Opcion 1: VRChat Creator Companion (recomendado)</h3>
+  <ol>
+    <li>Abre <strong>VRChat Creator Companion</strong> (VCC)</li>
+    <li>
+      Agrega el repositorio de NDMF si aun no lo tienes:
+      <pre><code>https://vpm.nadena.dev/vpm.json</code></pre>
+    </li>
+    <li>
+      Agrega el repositorio de Menu Radial:
+      <pre><code>https://emerytheec.github.io/vpm-listing/index.json</code></pre>
+    </li>
+    <li>En tu proyecto, ve a <strong>Manage Packages</strong> y agrega <strong>Menu Radial</strong>. NDMF se instalara automaticamente como dependencia.</li>
+  </ol>
+
+  <div class="info-box info">
+    <span class="icon">&#9432;</span>
+    <span>Si NDMF no se instala automaticamente, agregalo manualmente desde su repositorio antes de instalar Menu Radial.</span>
+  </div>
+
+  <h3>Opcion 2: Instalacion manual</h3>
+  <ol>
+    <li>Descarga el archivo <code>.unitypackage</code> mas reciente desde <a href="https://github.com/emerytheec/MenuRadial/releases">GitHub Releases</a>.</li>
+    <li>En Unity, ve a <strong>Assets &gt; Import Package &gt; Custom Package</strong> y selecciona el archivo descargado.</li>
+    <li>Asegurate de tener NDMF 1.4.0+ instalado previamente en tu proyecto.</li>
+  </ol>
+
+  <!-- Tu Primer Menu -->
+  <h2>Tu Primer Menu</h2>
+
+  <ol class="steps">
+    <li>
+      <strong>Crea el objeto orquestador.</strong>
+      Haz clic derecho en la jerarquia de Unity &gt; <strong>Create Empty</strong>. Nombra el objeto <code>MR Menu Radial</code> y agregale el componente <strong>MRMenuRadial</strong> desde el inspector.
+    </li>
+    <li>
+      <strong>Asigna tu avatar.</strong>
+      Arrastra tu avatar al campo <strong>Avatar Root</strong> del componente MRMenuRadial. El sistema detectara automaticamente la ropa, pelucas y accesorios del avatar.
+    </li>
+    <li>
+      <strong>Revisa las piezas detectadas.</strong>
+      Abre el componente hijo <strong>MRCoserRopa</strong> en el inspector. Veras una lista de todas las prendas detectadas con su tipo (Ropa, Pelo o Pieza) y zona de cosido.
+    </li>
+    <li>
+      <strong>La estructura del menu se genera automaticamente.</strong>
+      MR crea la estructura necesaria: un radial de <strong>Outfits</strong> para la ropa, un radial de <strong>Pelucas</strong> si se detectan pelucas, <strong>Materiales</strong> para intercambio de materiales e <strong>Iluminacion</strong> para control de shaders.
+    </li>
+    <li>
+      <strong>Configura los frames si lo necesitas.</strong>
+      Dentro de <strong>MRMenuControl</strong>, cada radial contiene frames que puedes ajustar. Agrega o quita referencias a objetos, materiales o blendshapes segun lo que necesites controlar.
+    </li>
+    <li>
+      <strong>Haz build del avatar.</strong>
+      Sube tu avatar normalmente. NDMF se encarga de generar las animaciones, el controller FX, los parametros y los menus de VRChat de forma no-destructiva durante el proceso de build.
+    </li>
+  </ol>
+
+  <div class="info-box tip">
+    <span class="icon">&#9432;</span>
+    <span><strong>MR es no-destructivo:</strong> todos los archivos se generan durante el build de NDMF, sin modificar tu avatar original. Puedes agregar, quitar o modificar componentes de MR en cualquier momento sin preocuparte por dañar tu escena.</span>
+  </div>
+
+  <!-- Siguiente paso -->
+  <div class="info-box info">
+    <span class="icon">&#8594;</span>
+    <span><strong>Siguiente paso:</strong> aprende sobre el componente principal <a href="./components/mr-menu-radial.html">MRMenuRadial</a> para entender como configurar y personalizar el sistema completo.</span>
+  </div>
+
+  <!-- Page Nav -->
+  <div class="page-nav">
+    <a href="./index.html" class="prev">
+      <div class="nav-label">Anterior</div>
+      <div class="nav-title">Introduccion</div>
+    </a>
+    <a href="./components/mr-menu-radial.html" class="next">
+      <div class="nav-label">Siguiente</div>
+      <div class="nav-title">MRMenuRadial</div>
+    </a>
+  </div>
+
+  <footer class="footer">
+    <span>Menu Radial &copy; 2024-2026 Bender_Dios</span>
+    <a href="https://github.com/emerytheec/MenuRadial">GitHub</a>
+  </footer>
+</main>
+
+<script src="./assets/js/main.js"></script>
+</body>
+</html>

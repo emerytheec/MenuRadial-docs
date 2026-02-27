@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Relacion entre Componentes - Menu Radial Docs</title>
+  <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+
+<header class="header">
+  <a href="../index.html" class="header-logo"><span>Menu Radial</span></a>
+  <span class="header-version">v0.9.64</span>
+  <nav class="header-nav">
+    <a href="https://github.com/emerytheec/MenuRadial">GitHub</a>
+    <a href="https://emerytheec.github.io/vpm-listing/">VPM</a>
+  </nav>
+  <button class="menu-toggle">&#9776;</button>
+</header>
+
+<div class="sidebar-overlay"></div>
+
+<aside class="sidebar">
+  <div class="sidebar-section">
+    <div class="sidebar-title">Inicio</div>
+    <a href="../index.html" class="sidebar-link"><span class="dot dot-cyan"></span> Introduccion</a>
+    <a href="../getting-started.html" class="sidebar-link"><span class="dot dot-green"></span> Primeros Pasos</a>
+  </div>
+  <div class="sidebar-section">
+    <div class="sidebar-title">Orquestador</div>
+    <a href="../components/mr-menu-radial.html" class="sidebar-link"><span class="dot dot-cyan"></span> MRMenuRadial</a>
+  </div>
+  <div class="sidebar-section">
+    <div class="sidebar-title">Preparacion del Avatar</div>
+    <a href="../components/mr-coser-ropa.html" class="sidebar-link"><span class="dot dot-green"></span> MRCoserRopa</a>
+    <a href="../components/mr-organiza-pb.html" class="sidebar-link"><span class="dot dot-green"></span> MROrganizaPB</a>
+    <a href="../components/mr-ajustar-bounds.html" class="sidebar-link"><span class="dot dot-green"></span> MRAjustarBounds</a>
+    <a href="../components/mr-analisis-colision.html" class="sidebar-link"><span class="dot dot-yellow"></span> MRAnalisisColision</a>
+    <a href="../components/mr-peso-texturas.html" class="sidebar-link"><span class="dot dot-yellow"></span> MRPesoTexturas</a>
+  </div>
+  <div class="sidebar-section">
+    <div class="sidebar-title">Sistema de Menu</div>
+    <a href="../components/mr-menu-control.html" class="sidebar-link"><span class="dot dot-purple"></span> MRMenuControl</a>
+    <a href="../components/mr-unificar-objetos.html" class="sidebar-link"><span class="dot dot-purple"></span> MRUnificarObjetos</a>
+    <a href="../components/mr-agrupar-objetos.html" class="sidebar-link"><span class="dot dot-purple"></span> MRAgruparObjetos</a>
+    <a href="../components/mr-unificar-materiales.html" class="sidebar-link"><span class="dot dot-magenta"></span> MRUnificarMateriales</a>
+    <a href="../components/mr-agrupar-materiales.html" class="sidebar-link"><span class="dot dot-magenta"></span> MRAgruparMateriales</a>
+    <a href="../components/mr-iluminacion-radial.html" class="sidebar-link"><span class="dot dot-orange"></span> MRIluminacionRadial</a>
+  </div>
+  <div class="sidebar-section">
+    <div class="sidebar-title">Guias</div>
+    <a href="./workflow.html" class="sidebar-link"><span class="dot dot-blue"></span> Flujo de Trabajo</a>
+    <a href="./relationships.html" class="sidebar-link active"><span class="dot dot-blue"></span> Relacion entre Componentes</a>
+    <a href="./troubleshooting.html" class="sidebar-link"><span class="dot dot-red"></span> Solucion de Problemas</a>
+  </div>
+</aside>
+
+<main class="main">
+
+  <h1>Relacion entre Componentes</h1>
+  <p class="page-subtitle">Como se conectan y comunican los 12 componentes del sistema Menu Radial.</p>
+
+  <!-- Diagrama General -->
+  <h2>Diagrama General</h2>
+  <p>
+    Menu Radial esta compuesto por 12 componentes organizados en una jerarquia clara. <a href="../components/mr-menu-radial.html">MRMenuRadial</a> es el punto de entrada que coordina todo el sistema:
+  </p>
+
+  <div class="hierarchy">
+<span class="h-component">MRMenuRadial</span> <span class="h-label">(Orquestador)</span>
+&#9474;
+&#9500;&#9472;&#9472; <span class="h-component">MRCoserRopa</span>          <span class="h-label">&rarr; Detecta y cose ropa/pelucas</span>
+&#9500;&#9472;&#9472; <span class="h-component">MROrganizaPB</span>         <span class="h-label">&rarr; Organiza PhysBones</span>
+&#9500;&#9472;&#9472; <span class="h-component">MRAjustarBounds</span>      <span class="h-label">&rarr; Unifica bounds de meshes</span>
+&#9500;&#9472;&#9472; <span class="h-component">MRAnalisisColision</span>   <span class="h-label">&rarr; Detecta conflictos con MA</span>
+&#9500;&#9472;&#9472; <span class="h-component">MRPesoTexturas</span>       <span class="h-label">&rarr; Analiza peso de texturas</span>
+&#9474;
+&#9492;&#9472;&#9472; <span class="h-component">MRMenuControl</span>        <span class="h-label">&rarr; Genera archivos VRChat</span>
+    &#9474;
+    &#9500;&#9472;&#9472; <span class="h-component">MRUnificarObjetos</span> <span class="h-label">"Outfits"</span>
+    &#9474;   &#9500;&#9472;&#9472; <span class="h-component">MRAgruparObjetos</span> <span class="h-label">(Frame: Outfit 1)</span>
+    &#9474;   &#9500;&#9472;&#9472; <span class="h-component">MRAgruparObjetos</span> <span class="h-label">(Frame: Outfit 2)</span>
+    &#9474;   &#9492;&#9472;&#9472; <span class="h-component">MRAgruparObjetos</span> <span class="h-label">(Frame: Outfit 3)</span>
+    &#9474;
+    &#9500;&#9472;&#9472; <span class="h-component">MRUnificarObjetos</span> <span class="h-label">"Pelucas"</span>
+    &#9474;   &#9500;&#9472;&#9472; <span class="h-component">MRAgruparObjetos</span> <span class="h-label">(Frame: Peluca 1)</span>
+    &#9474;   &#9492;&#9472;&#9472; <span class="h-component">MRAgruparObjetos</span> <span class="h-label">(Frame: Peluca 2)</span>
+    &#9474;
+    &#9500;&#9472;&#9472; <span class="h-component">MRUnificarMateriales</span> <span class="h-label">"Materiales Outfits"</span>
+    &#9474;   &#9500;&#9472;&#9472; <span class="h-component">MRAgruparMateriales</span> <span class="h-label">(Vestido)</span>
+    &#9474;   &#9492;&#9472;&#9472; <span class="h-component">MRAgruparMateriales</span> <span class="h-label">(Pantalon)</span>
+    &#9474;
+    &#9500;&#9472;&#9472; <span class="h-component">MRUnificarMateriales</span> <span class="h-label">"Materiales Pelucas"</span>
+    &#9474;   &#9492;&#9472;&#9472; <span class="h-component">MRAgruparMateriales</span> <span class="h-label">(Peluca)</span>
+    &#9474;
+    &#9492;&#9472;&#9472; <span class="h-component">MRIluminacionRadial</span>
+  </div>
+
+  <!-- Tres Capas del Sistema -->
+  <h2>Tres Capas del Sistema</h2>
+  <p>
+    El sistema se organiza en tres capas con responsabilidades claras. Cada capa depende de la anterior:
+  </p>
+
+  <!-- Capa 1 -->
+  <h3>Capa 1: Orquestacion</h3>
+  <p>
+    <a href="../components/mr-menu-radial.html"><strong>MRMenuRadial</strong></a> es el punto de entrada. Su responsabilidad es:
+  </p>
+  <ul>
+    <li><strong>Propagar el avatar</strong> a todos los componentes hijos automaticamente.</li>
+    <li><strong>Coordinar la deteccion</strong> ejecutando el escaneo de cada componente de preparacion.</li>
+    <li><strong>Generar la estructura</strong> del menu basandose en las piezas detectadas.</li>
+    <li><strong>Sincronizar cambios</strong> cuando se agrega o quita ropa del avatar.</li>
+  </ul>
+
+  <!-- Capa 2 -->
+  <h3>Capa 2: Preparacion del Avatar</h3>
+  <p>
+    5 componentes que analizan y preparan el avatar. Se ejecutan al asignar el avatar o al hacer clic en "Preparar Todo":
+  </p>
+  <ul>
+    <li><a href="../components/mr-coser-ropa.html"><strong>MRCoserRopa</strong></a> &mdash; Detecta piezas de ropa, mapea huesos entre armatures, clasifica piezas como Ropa/Pelo/Pieza. Durante el build NDMF, cose los armatures de ropa al esqueleto del avatar.</li>
+    <li><a href="../components/mr-organiza-pb.html"><strong>MROrganizaPB</strong></a> &mdash; Escanea PhysBones y Colliders, los reorganiza en contenedores que luego se pueden vincular a frames para activarlos/desactivarlos con la ropa.</li>
+    <li><a href="../components/mr-ajustar-bounds.html"><strong>MRAjustarBounds</strong></a> &mdash; Calcula un bounding box unificado que envuelve todo el avatar, evitando que partes desaparezcan por frustum culling.</li>
+    <li><a href="../components/mr-analisis-colision.html"><strong>MRAnalisisColision</strong></a> &mdash; Identifica componentes de Modular Avatar que interfieren con MR (como MA Mesh Settings) y los marca para destruccion automatica.</li>
+    <li><a href="../components/mr-peso-texturas.html"><strong>MRPesoTexturas</strong></a> &mdash; Analiza el peso VRAM de las texturas del avatar. Detecta texturas sin Mip Streaming (requerido por VRChat).</li>
+  </ul>
+
+  <!-- Capa 3 -->
+  <h3>Capa 3: Sistema de Menu</h3>
+  <p>
+    6 componentes que definen la estructura del menu VRChat y generan las animaciones:
+  </p>
+  <ul>
+    <li><a href="../components/mr-menu-control.html"><strong>MRMenuControl</strong></a> &mdash; Orquesta hasta 8 slots de menu. Genera el FX Controller, Expression Parameters y Expressions Menu de VRChat.</li>
+    <li><a href="../components/mr-unificar-objetos.html"><strong>MRUnificarObjetos</strong></a> &mdash; Agrupa frames y genera la animacion correspondiente (OnOff, AB o Linear) segun la cantidad de frames.</li>
+    <li><a href="../components/mr-agrupar-objetos.html"><strong>MRAgruparObjetos</strong></a> &mdash; Captura un estado del avatar como "frame": que objetos estan activos, que materiales se usan y que blendshapes se aplican.</li>
+    <li><a href="../components/mr-unificar-materiales.html"><strong>MRUnificarMateriales</strong></a> &mdash; Agrupa intercambios de materiales en una animacion Linear, permitiendo cambiar materiales con un slider.</li>
+    <li><a href="../components/mr-agrupar-materiales.html"><strong>MRAgruparMateriales</strong></a> &mdash; Define los slots de material y grupos de materiales alternativos para cada prenda.</li>
+    <li><a href="../components/mr-iluminacion-radial.html"><strong>MRIluminacionRadial</strong></a> &mdash; Controla propiedades de iluminacion de shaders lilToon mediante un slider radial.</li>
+  </ul>
+
+  <!-- Flujo de Datos -->
+  <h2>Flujo de Datos</h2>
+  <p>
+    Los datos fluyen en una direccion clara, desde la asignacion del avatar hasta la generacion de archivos VRChat:
+  </p>
+
+  <ol>
+    <li><strong>El usuario asigna el avatar</strong> &rarr; MRMenuRadial propaga la referencia a todos los componentes hijos.</li>
+    <li><strong>Cada componente de preparacion escanea independientemente</strong> &rarr; MRCoserRopa detecta piezas, MROrganizaPB detecta PhysBones, etc.</li>
+    <li><strong>Auto-generar crea la estructura de MRMenuControl</strong> &rarr; Basandose en las piezas detectadas por MRCoserRopa.</li>
+    <li><strong>MRUnificarObjetos crea MRAgruparObjetos</strong> &rarr; Un frame por cada pieza de ropa o peluca detectada.</li>
+    <li><strong>MRUnificarMateriales crea MRAgruparMateriales</strong> &rarr; Un agrupador por cada prenda con materiales intercambiables.</li>
+    <li><strong>Durante el build NDMF, MRMenuControl genera los archivos finales</strong> &rarr; FX Controller, Parameters, Menu. Estos se mezclan con los archivos existentes del avatar.</li>
+  </ol>
+
+  <!-- Orden de Ejecucion NDMF -->
+  <h2>Orden de Ejecucion NDMF</h2>
+  <p>
+    Durante el build, los plugins de MR se ejecutan en un orden especifico. Este orden es <strong>critico</strong> para que todo funcione correctamente:
+  </p>
+
+  <div class="table-wrapper">
+    <table>
+      <thead>
+        <tr>
+          <th>Fase</th>
+          <th>Componentes</th>
+          <th>Que Hace</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Resolving</strong> (antes de MA)</td>
+          <td>MRAnalisisColision, MROrganizaPB</td>
+          <td>Desactiva componentes conflictivos de MA, organiza PhysBones en contenedores.</td>
+        </tr>
+        <tr>
+          <td><strong>Transforming</strong> (antes de MA)</td>
+          <td>MRCoserRopa, MRMenuRadial</td>
+          <td>Cose armatures de ropa, mezcla FX Controller, Parameters y Menu con los del avatar.</td>
+        </tr>
+        <tr>
+          <td><strong>Modular Avatar procesa</strong></td>
+          <td>&mdash;</td>
+          <td>MA aplica MergeArmature, BoneProxy, ShapeChanger. ShapeChanger detecta los toggles generados por MR.</td>
+        </tr>
+        <tr>
+          <td><strong>Transforming</strong> (despues de MA)</td>
+          <td>MRAjustarBounds, Cleanup</td>
+          <td>Aplica bounds unificados a todos los meshes. Limpia componentes de MR del avatar final.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="info-box warning">
+    <span class="icon">&#9888;</span>
+    <span><strong>El orden es critico.</strong> El merge de FX debe ocurrir <em>antes</em> de que Modular Avatar procese, para que ShapeChanger detecte los toggles generados por MR. Si el orden fuera diferente, los toggles de ropa no se integrarian con las animaciones de ShapeChanger.</span>
+  </div>
+
+  <!-- Dependencias entre Componentes -->
+  <h2>Dependencias entre Componentes</h2>
+  <p>
+    Esta tabla muestra de que depende cada componente y a que otros componentes alimenta con datos:
+  </p>
+
+  <div class="table-wrapper">
+    <table>
+      <thead>
+        <tr>
+          <th>Componente</th>
+          <th>Depende de</th>
+          <th>Alimenta a</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><a href="../components/mr-menu-radial.html">MRMenuRadial</a></td>
+          <td>Avatar</td>
+          <td>Todos los demas</td>
+        </tr>
+        <tr>
+          <td><a href="../components/mr-coser-ropa.html">MRCoserRopa</a></td>
+          <td>Avatar</td>
+          <td>MRMenuControl (piezas detectadas)</td>
+        </tr>
+        <tr>
+          <td><a href="../components/mr-organiza-pb.html">MROrganizaPB</a></td>
+          <td>Avatar, MRCoserRopa (piezas)</td>
+          <td>MRAgruparObjetos (contenedores PB)</td>
+        </tr>
+        <tr>
+          <td><a href="../components/mr-ajustar-bounds.html">MRAjustarBounds</a></td>
+          <td>Avatar</td>
+          <td>Ninguno (proceso independiente)</td>
+        </tr>
+        <tr>
+          <td><a href="../components/mr-analisis-colision.html">MRAnalisisColision</a></td>
+          <td>Avatar, MRCoserRopa</td>
+          <td>Ninguno (solo informativo)</td>
+        </tr>
+        <tr>
+          <td><a href="../components/mr-peso-texturas.html">MRPesoTexturas</a></td>
+          <td>Avatar, MRCoserRopa</td>
+          <td>Ninguno (solo informativo)</td>
+        </tr>
+        <tr>
+          <td><a href="../components/mr-menu-control.html">MRMenuControl</a></td>
+          <td>MRMenuRadial</td>
+          <td>Archivos VRChat (FX, Parameters, Menu)</td>
+        </tr>
+        <tr>
+          <td><a href="../components/mr-unificar-objetos.html">MRUnificarObjetos</a></td>
+          <td>MRAgruparObjetos (frames)</td>
+          <td>MRMenuControl (slot)</td>
+        </tr>
+        <tr>
+          <td><a href="../components/mr-agrupar-objetos.html">MRAgruparObjetos</a></td>
+          <td>Objetos del avatar</td>
+          <td>MRUnificarObjetos (frame data)</td>
+        </tr>
+        <tr>
+          <td><a href="../components/mr-unificar-materiales.html">MRUnificarMateriales</a></td>
+          <td>MRAgruparMateriales</td>
+          <td>MRMenuControl (slot)</td>
+        </tr>
+        <tr>
+          <td><a href="../components/mr-agrupar-materiales.html">MRAgruparMateriales</a></td>
+          <td>Renderers del avatar</td>
+          <td>MRUnificarMateriales</td>
+        </tr>
+        <tr>
+          <td><a href="../components/mr-iluminacion-radial.html">MRIluminacionRadial</a></td>
+          <td>Materiales lilToon</td>
+          <td>MRMenuControl (slot)</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- Page Nav -->
+  <div class="page-nav">
+    <a href="./workflow.html" class="prev">
+      <div class="nav-label">Anterior</div>
+      <div class="nav-title">Flujo de Trabajo</div>
+    </a>
+    <a href="./troubleshooting.html" class="next">
+      <div class="nav-label">Siguiente</div>
+      <div class="nav-title">Solucion de Problemas</div>
+    </a>
+  </div>
+
+  <footer class="footer">
+    <span>Menu Radial &copy; 2024-2026 Bender_Dios</span>
+    <a href="https://github.com/emerytheec/MenuRadial">GitHub</a>
+  </footer>
+</main>
+
+<script src="../assets/js/main.js"></script>
+</body>
+</html>

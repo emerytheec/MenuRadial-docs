@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Flujo de Trabajo - Menu Radial Docs</title>
+  <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+
+<header class="header">
+  <a href="../index.html" class="header-logo"><span>Menu Radial</span></a>
+  <span class="header-version">v0.9.64</span>
+  <nav class="header-nav">
+    <a href="https://github.com/emerytheec/MenuRadial">GitHub</a>
+    <a href="https://emerytheec.github.io/vpm-listing/">VPM</a>
+  </nav>
+  <button class="menu-toggle">&#9776;</button>
+</header>
+
+<div class="sidebar-overlay"></div>
+
+<aside class="sidebar">
+  <div class="sidebar-section">
+    <div class="sidebar-title">Inicio</div>
+    <a href="../index.html" class="sidebar-link"><span class="dot dot-cyan"></span> Introduccion</a>
+    <a href="../getting-started.html" class="sidebar-link"><span class="dot dot-green"></span> Primeros Pasos</a>
+  </div>
+  <div class="sidebar-section">
+    <div class="sidebar-title">Orquestador</div>
+    <a href="../components/mr-menu-radial.html" class="sidebar-link"><span class="dot dot-cyan"></span> MRMenuRadial</a>
+  </div>
+  <div class="sidebar-section">
+    <div class="sidebar-title">Preparacion del Avatar</div>
+    <a href="../components/mr-coser-ropa.html" class="sidebar-link"><span class="dot dot-green"></span> MRCoserRopa</a>
+    <a href="../components/mr-organiza-pb.html" class="sidebar-link"><span class="dot dot-green"></span> MROrganizaPB</a>
+    <a href="../components/mr-ajustar-bounds.html" class="sidebar-link"><span class="dot dot-green"></span> MRAjustarBounds</a>
+    <a href="../components/mr-analisis-colision.html" class="sidebar-link"><span class="dot dot-yellow"></span> MRAnalisisColision</a>
+    <a href="../components/mr-peso-texturas.html" class="sidebar-link"><span class="dot dot-yellow"></span> MRPesoTexturas</a>
+  </div>
+  <div class="sidebar-section">
+    <div class="sidebar-title">Sistema de Menu</div>
+    <a href="../components/mr-menu-control.html" class="sidebar-link"><span class="dot dot-purple"></span> MRMenuControl</a>
+    <a href="../components/mr-unificar-objetos.html" class="sidebar-link"><span class="dot dot-purple"></span> MRUnificarObjetos</a>
+    <a href="../components/mr-agrupar-objetos.html" class="sidebar-link"><span class="dot dot-purple"></span> MRAgruparObjetos</a>
+    <a href="../components/mr-unificar-materiales.html" class="sidebar-link"><span class="dot dot-magenta"></span> MRUnificarMateriales</a>
+    <a href="../components/mr-agrupar-materiales.html" class="sidebar-link"><span class="dot dot-magenta"></span> MRAgruparMateriales</a>
+    <a href="../components/mr-iluminacion-radial.html" class="sidebar-link"><span class="dot dot-orange"></span> MRIluminacionRadial</a>
+  </div>
+  <div class="sidebar-section">
+    <div class="sidebar-title">Guias</div>
+    <a href="./workflow.html" class="sidebar-link active"><span class="dot dot-blue"></span> Flujo de Trabajo</a>
+    <a href="./relationships.html" class="sidebar-link"><span class="dot dot-blue"></span> Relacion entre Componentes</a>
+    <a href="./troubleshooting.html" class="sidebar-link"><span class="dot dot-red"></span> Solucion de Problemas</a>
+  </div>
+</aside>
+
+<main class="main">
+
+  <h1>Flujo de Trabajo Completo</h1>
+  <p class="page-subtitle">Desde avatar sin configurar hasta menu funcional en VRChat, paso a paso.</p>
+
+  <!-- Resumen del Flujo -->
+  <h2>Resumen del Flujo</h2>
+  <p>
+    El proceso completo de configurar un avatar con Menu Radial se resume en 7 pasos. La mayoria ocurren automaticamente &mdash; tu trabajo principal es asignar el avatar y revisar el resultado.
+  </p>
+
+  <div class="hierarchy">
+<span class="h-component">1. Crear MRMenuRadial</span>
+       <span class="h-label">&darr;</span>
+<span class="h-component">2. Asignar Avatar</span>
+       <span class="h-label">&darr;</span>
+<span class="h-component">3. Deteccion Automatica</span> <span class="h-label">(ropa, PhysBones, bounds, colisiones)</span>
+       <span class="h-label">&darr;</span>
+<span class="h-component">4. Revisar Piezas Detectadas</span>
+       <span class="h-label">&darr;</span>
+<span class="h-component">5. Generar Estructura de Menu</span>
+       <span class="h-label">&darr;</span>
+<span class="h-component">6. Configurar Frames</span> <span class="h-label">(opcional)</span>
+       <span class="h-label">&darr;</span>
+<span class="h-component">7. Build del Avatar</span> <span class="h-label">(NDMF genera todo)</span>
+  </div>
+
+  <!-- Paso 1 -->
+  <h2>Paso 1: Crear MRMenuRadial</h2>
+  <p>
+    Crea un objeto vacio en la jerarquia de Unity que servira como orquestador del sistema:
+  </p>
+  <ul>
+    <li>Haz clic derecho en la jerarquia &gt; <strong>Create Empty</strong>.</li>
+    <li>Agregale el componente <strong>MRMenuRadial</strong> desde el inspector.</li>
+    <li>Alternativamente, puedes usar el menu <strong>Tools &gt; Menu Radial</strong> que crea el objeto con el componente ya asignado.</li>
+  </ul>
+  <p>
+    Al agregar el componente, MR crea automaticamente los componentes hijos necesarios: <a href="../components/mr-coser-ropa.html">MRCoserRopa</a>, <a href="../components/mr-organiza-pb.html">MROrganizaPB</a>, <a href="../components/mr-ajustar-bounds.html">MRAjustarBounds</a>, <a href="../components/mr-analisis-colision.html">MRAnalisisColision</a> y <a href="../components/mr-peso-texturas.html">MRPesoTexturas</a>.
+  </p>
+
+  <!-- Paso 2 -->
+  <h2>Paso 2: Asignar Avatar</h2>
+  <p>
+    Arrastra la raiz de tu avatar al campo <strong>Avatar Root</strong> del componente <a href="../components/mr-menu-radial.html">MRMenuRadial</a>. El sistema valida que el objeto tenga un <code>VRCAvatarDescriptor</code>.
+  </p>
+  <ul>
+    <li>Si la opcion <strong>"Auto-detectar"</strong> esta activada, asignar el avatar dispara automaticamente el escaneo de todos los componentes de preparacion.</li>
+    <li>El avatar se propaga automaticamente a todos los componentes hijos &mdash; no necesitas asignarlo manualmente en cada uno.</li>
+  </ul>
+
+  <!-- Paso 3 -->
+  <h2>Paso 3: Deteccion Automatica</h2>
+  <p>
+    Al asignar el avatar, los componentes de preparacion escanean automaticamente:
+  </p>
+  <ul>
+    <li><strong><a href="../components/mr-coser-ropa.html">MRCoserRopa</a></strong> &mdash; detecta todas las piezas de ropa, pelucas y accesorios. Clasifica cada pieza como <em>Ropa</em>, <em>Pelo</em> o <em>Pieza</em> usando multiples senales (estructura de huesos, nombre, bone weights, Modular Avatar).</li>
+    <li><strong><a href="../components/mr-organiza-pb.html">MROrganizaPB</a></strong> &mdash; escanea todos los PhysBones y Colliders del avatar y los organiza en contenedores controlables.</li>
+    <li><strong><a href="../components/mr-ajustar-bounds.html">MRAjustarBounds</a></strong> &mdash; escanea todos los SkinnedMeshRenderer y calcula un bounding box unificado para evitar que partes del avatar desaparezcan.</li>
+    <li><strong><a href="../components/mr-analisis-colision.html">MRAnalisisColision</a></strong> &mdash; busca componentes de Modular Avatar que puedan interferir con el funcionamiento de MR.</li>
+    <li><strong><a href="../components/mr-peso-texturas.html">MRPesoTexturas</a></strong> &mdash; analiza el peso VRAM de todas las texturas del avatar.</li>
+  </ul>
+
+  <!-- Paso 4 -->
+  <h2>Paso 4: Revisar Piezas Detectadas</h2>
+  <p>
+    Despues de la deteccion automatica, revisa los resultados en cada componente:
+  </p>
+  <ul>
+    <li>Abre <strong>MRCoserRopa</strong> y verifica que la clasificacion sea correcta. Si una peluca aparece como "Ropa", haz clic en su tipo para cambiarla a "Pelo".</li>
+    <li>Revisa <strong>MRAnalisisColision</strong> para ver si hay componentes de Modular Avatar conflictivos.</li>
+    <li>Consulta <strong>MRPesoTexturas</strong> para ver el impacto en VRAM de las texturas. Activa Mip Streaming en las texturas que lo necesiten.</li>
+    <li>Verifica en <strong>MRAjustarBounds</strong> que el bounding box envuelve todo el avatar correctamente.</li>
+  </ul>
+
+  <!-- Paso 5 -->
+  <h2>Paso 5: Generar Estructura de Menu</h2>
+  <p>
+    La estructura del menu se genera automaticamente basandose en las piezas detectadas:
+  </p>
+  <ul>
+    <li>Se crea un <a href="../components/mr-menu-control.html">MRMenuControl</a> con los slots necesarios.</li>
+    <li>Se genera un <a href="../components/mr-unificar-objetos.html">MRUnificarObjetos</a> <strong>"Outfits"</strong> con un frame por cada prenda de ropa detectada.</li>
+    <li>Si se detectan pelucas, se genera un <strong>"Pelucas"</strong> adicional con un frame por cada peluca.</li>
+    <li>Se generan los <a href="../components/mr-unificar-materiales.html">MRUnificarMateriales</a> para intercambio de materiales (Outfits y Pelucas por separado).</li>
+    <li>Se genera un <a href="../components/mr-iluminacion-radial.html">MRIluminacionRadial</a> si hay materiales lilToon en el avatar.</li>
+  </ul>
+  <p>
+    Si la opcion <strong>"Auto-generar"</strong> esta desactivada, puedes hacer clic en <strong>"Generar Estructura"</strong> manualmente en el inspector de MRMenuRadial.
+  </p>
+
+  <!-- Paso 6 -->
+  <h2>Paso 6: Configurar Frames (Opcional)</h2>
+  <p>
+    La estructura autogenerada cubre la mayoria de los casos, pero puedes ajustarla:
+  </p>
+  <ul>
+    <li>Abre los frames dentro de cada radial en <a href="../components/mr-menu-control.html">MRMenuControl</a>.</li>
+    <li>Ajusta que objetos estan activos o inactivos en cada <a href="../components/mr-agrupar-objetos.html">frame</a>.</li>
+    <li>Configura materiales alternativos y valores de blendshapes si lo necesitas.</li>
+    <li>Usa los botones de <strong>preview</strong> para verificar como se vera cada estado en la escena antes de subir el avatar.</li>
+  </ul>
+
+  <!-- Paso 7 -->
+  <h2>Paso 7: Build del Avatar</h2>
+  <p>
+    Sube tu avatar normalmente usando el VRChat SDK o el build de NDMF. Durante el build, NDMF ejecuta todos los plugins de MR en orden:
+  </p>
+  <ol>
+    <li><strong>Desactiva conflictos</strong> de Modular Avatar y organiza PhysBones.</li>
+    <li><strong>Cose los armatures</strong> de ropa al esqueleto del avatar.</li>
+    <li><strong>Genera los archivos VRChat</strong>: FX Controller, Expression Parameters, Expressions Menu.</li>
+    <li><strong>Mezcla con los archivos existentes</strong> del avatar (no reemplaza, agrega).</li>
+    <li>Modular Avatar procesa sus componentes (MergeArmature, BoneProxy, ShapeChanger).</li>
+    <li><strong>Aplica bounds unificados</strong> y limpia los componentes de MR del avatar final.</li>
+  </ol>
+
+  <div class="info-box info">
+    <span class="icon">&#9432;</span>
+    <span><strong>Todo el proceso es no-destructivo.</strong> Tu avatar original no se modifica. Los cambios solo existen durante el build. Puedes agregar, quitar o modificar componentes de MR en cualquier momento sin preocuparte por danar tu escena.</span>
+  </div>
+
+  <!-- Flujo Alternativo -->
+  <h2>Flujo Alternativo: Agregar Ropa Despues</h2>
+  <p>
+    Si compras ropa nueva o quieres agregar piezas adicionales despues de la configuracion inicial, no necesitas empezar de cero:
+  </p>
+
+  <ol class="steps">
+    <li>
+      <strong>Agrega la ropa nueva</strong> como hijo del avatar en la jerarquia de Unity.
+    </li>
+    <li>
+      <strong>Haz clic en "Escanear"</strong> en el componente <a href="../components/mr-coser-ropa.html">MRCoserRopa</a> para que detecte las nuevas piezas.
+    </li>
+    <li>
+      <strong>Haz clic en "Sincronizar Estructura"</strong> en <a href="../components/mr-menu-radial.html">MRMenuRadial</a>. El sistema agrega las nuevas piezas al menu existente <strong>sin perder</strong> la configuracion de las piezas anteriores.
+    </li>
+    <li>
+      <strong>Revisa y ajusta</strong> los frames nuevos si lo necesitas.
+    </li>
+    <li>
+      <strong>Haz build</strong> del avatar normalmente. Las nuevas piezas se integran automaticamente.
+    </li>
+  </ol>
+
+  <div class="info-box tip">
+    <span class="icon">&#9432;</span>
+    <span>La sincronizacion es <strong>incremental</strong>: solo agrega lo nuevo, nunca borra ni modifica lo que ya configuraste. Es seguro ejecutarla multiples veces.</span>
+  </div>
+
+  <!-- Page Nav -->
+  <div class="page-nav">
+    <a href="../components/mr-iluminacion-radial.html" class="prev">
+      <div class="nav-label">Anterior</div>
+      <div class="nav-title">MRIluminacionRadial</div>
+    </a>
+    <a href="./relationships.html" class="next">
+      <div class="nav-label">Siguiente</div>
+      <div class="nav-title">Relacion entre Componentes</div>
+    </a>
+  </div>
+
+  <footer class="footer">
+    <span>Menu Radial &copy; 2024-2026 Bender_Dios</span>
+    <a href="https://github.com/emerytheec/MenuRadial">GitHub</a>
+  </footer>
+</main>
+
+<script src="../assets/js/main.js"></script>
+</body>
+</html>
